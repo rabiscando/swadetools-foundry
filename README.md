@@ -2,6 +2,12 @@
 
 Módulo integrador oficial entre a API do **SWADEtools** (`https://apiswadetools.rpgnautas.com.br/` / `http://localhost:3030/api/v1/`) e o Foundry VTT v14 com sistema SWADE v6+.
 
+## Instalação no Foundry VTT
+1. No Foundry VTT, abra **Add-on Modules** (Módulos) -> **Install Module** (Instalar Módulo).
+2. No campo **Manifest URL**, cole:
+   https://github.com/rabiscando/swadetools-foundry/releases/latest/download/module.json
+3. Clique em **Install** e ative **RPGnautas - SWADETools** no mundo desejado (desative o antigo módulo `sfc` / `SWADE Fantasy Currencies`, caso esteja instalado, pois a economia nativa já está integrada).
+
 ## Recursos
 - Login autenticado (JWT) com seleção de servidor (Produção ou Local).
 - Navegação hierárquica na aba **Compêndios**: **Fonte / Cenário -> Tipo -> Seleção total ou individual**.

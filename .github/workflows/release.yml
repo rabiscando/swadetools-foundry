@@ -1,0 +1,128 @@
+name: Release Foundry Module
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da release (ex.: v1.1.0). Deixe vazio para usar v<version> do module.json.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JS syntax & module metadata
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { execFileSync } = require("node:child_process");
+
+            const jsFiles = [];
+            const walk = (dir) => {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.isDirectory()) walk(full);
+                else if (full.endsWith(".mjs")) jsFiles.push(full);
+              }
+            };
+            walk("scripts");
+            for (const file of jsFiles) {
+              execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+            }
+
+            const jsonFiles = [
+              "module.json",
+              "lang/pt-BR.json",
+              "lang/en.json",
+              "data/fx-sound-manifest.json",
+              "data/icon-keyword-index.json",
+            ];
+            for (const file of jsonFiles) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+            }
+
+            const m = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            for (const key of ["id", "title", "version", "manifest", "download"]) {
+              if (!m[key]) throw new Error(`module.json missing required field: ${key}`);
+            }
+            const declared = [
+              ...(m.esmodules || []),
+              ...(m.styles || []),
+              ...(m.languages || []).map((l) => l.path),
+            ];
+            for (const rel of declared) {
+              if (!fs.existsSync(rel)) throw new Error(`Missing declared file: ${rel}`);
+            }
+            console.log(`Validated ${jsFiles.length} .mjs files and ${jsonFiles.length} JSON files.`);
+          '
+
+      - name: Stage release artifacts & build swadetools.zip
+        id: pkg
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            const manifest = JSON.parse(fs.readFileSync("module.json", "utf8"));
+            const rawRef = process.env.GITHUB_REF_TYPE === "tag"
+              ? process.env.GITHUB_REF_NAME
+              : (process.env.INPUT_TAG || "").trim();
+            const tag = rawRef ? (rawRef.startsWith("v") ? rawRef : `v${rawRef}`) : `v${manifest.version}`;
+            const version = tag.replace(/^v/, "");
+            const repo = process.env.GITHUB_REPOSITORY;
+
+            manifest.version = version;
+            manifest.url = `https://github.com/${repo}`;
+            manifest.bugs = `https://github.com/${repo}/issues`;
+            manifest.manifest = `https://github.com/${repo}/releases/latest/download/module.json`;
+            manifest.download = `https://github.com/${repo}/releases/download/${tag}/swadetools.zip`;
+
+            fs.mkdirSync("dist/stage", { recursive: true });
+            for (const item of ["README.md", "data", "lang", "scripts", "styles", "templates"]) {
+              if (fs.existsSync(item)) {
+                fs.cpSync(item, path.join("dist/stage", item), { recursive: true });
+              }
+            }
+
+            const serialized = JSON.stringify(manifest, null, 2) + "\n";
+            fs.writeFileSync("dist/module.json", serialized, "utf8");
+            fs.writeFileSync("dist/stage/module.json", serialized, "utf8");
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nversion=${version}\n`);
+          '
+          (cd dist/stage && zip -rq ../swadetools.zip *)
+          unzip -t dist/swadetools.zip >/dev/null
+          unzip -l dist/swadetools.zip | head -n 55
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.pkg.outputs.tag }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" dist/module.json dist/swadetools.zip --clobber
+          else
+            gh release create "${TAG}" dist/module.json dist/swadetools.zip \
+              --title "RPGnautas - SWADETools v${VERSION}" \
+              --notes "Release ${TAG} do módulo **RPGnautas - SWADETools** para Foundry VTT v14 (SWADE v6+).\n\nLink do manifesto para instalar no Foundry VTT:\nhttps://github.com/${REPO}/releases/latest/download/module.json"
+          fi
