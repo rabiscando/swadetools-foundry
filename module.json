@@ -1,0 +1,94 @@
+{
+  "id": "swadetools",
+  "title": "RPGnautas - SWADETools",
+  "description": "Importador oficial integrado à API do SWADEtools para o Foundry VTT v14 (SWADE v6+): equipamentos, poderes, vantagens, complicações, perícias, ancestralidades, habilidades, veículos, NPCs, personagens, homebrew, tabelas, regras e baralhos.",
+  "version": "1.1.0",
+  "authors": [
+    {
+      "name": "RPGNautas / SWADEtools",
+      "url": "https://swadetools.rpgnautas.com.br/"
+    }
+  ],
+  "url": "https://swadetools.rpgnautas.com.br/",
+  "readme": "README.md",
+  "license": "MIT",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "swade",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0.0",
+          "verified": "6.0.4"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "autoanimations",
+        "type": "module",
+        "manifest": "https://github.com/theripper93/autoanimations/releases/latest/download/module.json"
+      },
+      {
+        "id": "sequencer",
+        "type": "module",
+        "manifest": "https://github.com/fantasycalendar/FoundryVTT-Sequencer/releases/latest/download/module.json"
+      },
+      {
+        "id": "socketlib",
+        "type": "module",
+        "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/latest/download/module.json"
+      }
+    ],
+    "recommends": [
+      {
+        "id": "JB2A_DnD5e",
+        "type": "module",
+        "manifest": "https://github.com/Jules-Bens-Aa/JB2A_DnD5e/releases/latest/download/module.json"
+      },
+      {
+        "id": "eskie-effects-free",
+        "type": "module",
+        "manifest": "https://github.com/Eskie-dog/eskie-effects-free/releases/latest/download/module.json"
+      },
+      {
+        "id": "psfx",
+        "type": "module",
+        "manifest": "https://github.com/JimHPerry/psfx/releases/latest/download/module.json"
+      },
+      {
+        "id": "portal-lib",
+        "type": "module",
+        "manifest": "https://github.com/theripper93/portal-lib/releases/latest/download/module.json"
+      },
+      {
+        "id": "automated-evocations",
+        "type": "module",
+        "manifest": "https://github.com/theripper93/automated-evocations/releases/latest/download/module.json"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "styles": [
+    "styles/swadetools.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

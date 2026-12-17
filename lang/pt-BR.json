@@ -1,0 +1,143 @@
+{
+  "SWADETOOLS_API": {
+    "ModuleTitle": "RPGnautas - SWADETools",
+    "OpenImporter": "SwadeTools Importer",
+    "GMOnly": "Apenas o Mestre (GM) pode usar o importador SwadeTools.",
+    "Login": {
+      "Title": "Conectar ao SWADEtools",
+      "Subtitle": "Entre com sua conta SWADEtools para acessar compêndios, personagens, NPCs, campanhas e homebrews.",
+      "Server": "Servidor da API",
+      "ServerProd": "Produção (apiswadetools.rpgnautas.com.br)",
+      "ServerLocal": "Local (localhost:3030)",
+      "ServerCustom": "URL Customizada",
+      "CustomUrl": "URL Base Customizada",
+      "Username": "Usuário ou E-mail",
+      "Password": "Senha",
+      "Submit": "Entrar",
+      "Logout": "Sair",
+      "ConnectedAs": "Conectado como",
+      "SessionExpired": "Sua sessão no SWADEtools expirou. Faça login novamente.",
+      "LoginFailed": "Falha ao autenticar no SWADEtools."
+    },
+    "Tabs": {
+      "Compendiums": "Compêndios",
+      "Actors": "Meus Personagens & NPCs",
+      "Campaigns": "Campanhas",
+      "Homebrew": "Homebrew",
+      "Settings": "Configurações"
+    },
+    "Compendiums": {
+      "SelectSource": "1. Fonte / Cenário",
+      "SelectType": "2. Tipo de Conteúdo",
+      "SelectItems": "3. Itens para Importar",
+      "SelectAllType": "Selecionar todos deste tipo",
+      "SelectFiltered": "Selecionar filtrados",
+      "ClearSelection": "Limpar seleção",
+      "SearchPlaceholder": "Buscar por nome, descrição ou subcategoria...",
+      "NoItems": "Nenhum item encontrado para esta combinação de Fonte e Tipo."
+    },
+    "Status": {
+      "New": "Novo",
+      "Exists": "Já no Mundo"
+    },
+    "Import": {
+      "Destination": "Destino",
+      "DestWorld": "Pastas do Mundo",
+      "DestCompendium": "Compêndio do Mundo",
+      "CompendiumSelect": "Compêndio",
+      "CompendiumAuto": "Criar/usar compêndio SWADEtools automático",
+      "ConflictPolicy": "Se já existir",
+      "PolicyUpdate": "Atualizar existente",
+      "PolicySkip": "Pular existente",
+      "PolicyDuplicate": "Criar cópia",
+      "ImportSelected": "Importar Selecionados",
+      "ImportSingle": "Importar este item",
+      "PreviewTitle": "Pré-visualização",
+      "SelectItemHint": "Clique em um item da lista para visualizar propriedades, descrição e imagem.",
+      "QueueSummary": "Selecionados na fila",
+      "Completed": "Importação concluída: {created} criado(s), {updated} atualizado(s), {skipped} pulado(s), {failed} falha(s)."
+    },
+    "Types": {
+      "equipment": "Equipamentos",
+      "powers": "Poderes",
+      "edges": "Vantagens",
+      "hindrances": "Complicações",
+      "skills": "Perícias",
+      "races": "Ancestralidades",
+      "abilities": "Habilidades Especiais",
+      "vehicles": "Veículos",
+      "bestiary": "Bestiário / NPCs",
+      "tables": "Tabelas de Rolagem",
+      "rules": "Regras / Diários",
+      "decks": "Baralhos"
+    },
+    "Sync": {
+      "EnableSetting": "Sincronização em Tempo Real (PJs / NPCs de Jogadores)",
+      "EnableHint": "Mantém fichas vinculadas de PJs e NPCs de campanha sincronizadas em tempo real entre SWADEtools e Foundry VTT (Última alteração vence).",
+      "StatusConnected": "Sync ao vivo",
+      "StatusConnecting": "Conectando sync...",
+      "StatusDisconnected": "Sync offline",
+      "StatusDisabled": "Sync desativado",
+      "StatusError": "Erro no sync",
+      "Reconnect": "Reconectar Sync",
+      "ReconcileNow": "Sincronizar Agora",
+      "PanelTitle": "Sincronização em Tempo Real (PJs & NPCs vinculados)",
+      "EnableCheckbox": "Ativar sincronização bidirecional automática (Última alteração vence)",
+      "LinkedSummary": "Fichas vinculadas no Mundo",
+      "LastSync": "Última sincronização",
+      "PullFromSwadeTools": "Puxar do SWADEtools",
+      "PushToSwadeTools": "Enviar ao SWADEtools"
+    },
+    "Rules": {
+      "ComfortableContainerName": "Recipiente Confortável",
+      "ComfortableContainerHint": "Recipientes marcados como Confortáveis reduzem em 50% o peso dos itens armazenados dentro.",
+      "BankingSystemName": "Sistema Bancário",
+      "BankingSystemHint": "Personagens podem depositar moedas no banco virtual sem contribuir para o peso carregado.",
+      "AmmoDieName": "Dado de Munição",
+      "AmmoDieHint": "Recargas rolam o Dado de Munição (d12>d10>d8>d6>d4>Vazio) e caem um degrau em 1-2 sem consumir munição fixa.",
+      "BackgroundEdgesAdvanceName": "Vantagens de Antecedente nos Avanços",
+      "BackgroundEdgesAdvanceHint": "Permite adquirir Vantagens de Antecedente após a criação do personagem (avisa caso desativado).",
+      "PtBrCoreSkillsName": "Perícias Básicas & Aparar em Português",
+      "PtBrCoreSkillsHint": "Configura coreSkills (Atletismo, Conhecimento Comum, Perceber, Persuasão, Furtividade) e parryBaseSwid = 'lutar' ao sincronizar regras.",
+      "PhysicalCoinsName": "Moedas como Itens Físicos (Peso no Inventário)",
+      "PhysicalCoinsHint": "Quando ativo e as moedas do mundo têm peso (> 0), cria itens de equipamento sincronizados no inventário (compatível com Carga e Recipiente Confortável).",
+      "AutoConsumeAmmoName": "Munição Vinculada & Gasto Automático",
+      "AutoConsumeAmmoHint": "Vincula automaticamente armas à distância às munições no inventário e desconta tiros por ataque/CdT.",
+      "TargetEffectsChatName": "Efeitos nos Alvos (Botões no Chat)",
+      "TargetEffectsChatHint": "Exibe botões de 1 clique nos cards do chat para aplicar buffs, debuffs, status e evocações aos tokens alvo.",
+      "NativeAuraEngineName": "Auras Híbridas Nativas (v14)",
+      "NativeAuraEngineHint": "Executa auras de perímetro para vantagens e poderes mesmo quando módulos legados (ActiveAuras) estão desativados na v14.",
+      "AutoAnimationsFxName": "Predefinições de Animações & Áudios (AA/Sequencer)",
+      "AutoAnimationsFxHint": "Compila automaticamente flags v5 do Automated Animations e áudios locais (JB2A/Eskie/PSFX) ao importar armas e poderes.",
+      "SmartIconsName": "Ícones Inteligentes (Game-Icons)",
+      "SmartIconsHint": "Substitui ícones genéricos por ícones temáticos verificados da biblioteca ao converter equipamentos, vantagens e poderes.",
+      "SanitySystemName": "Sistema de Sanidade (Sombras de Cthulhu / Horror)",
+      "SanitySystemHint": "Calcula Sanidade máxima (2 + Espírito/2 − Corrupção > d6 − avanços em Ocultismo), exibe tracker na ficha e rola testes com Espírito.",
+      "WealthSystemName": "Sistema de Riqueza (Dado de Riqueza)",
+      "WealthSystemHint": "Ativa o Dado de Riqueza nativo do SWADE v6+ (d6 padrão, d4 Pobreza, d8 Rico, d10 Podre de Rico, +1/+2 Famoso) com sincronização bidirecional."
+    },
+    "Currency": {
+      "ManageButton": "Câmbio / Moedas",
+      "OpenTitle": "Gerenciar & Converter Moedas",
+      "SfcConflictWarning": "Conflito: desative o módulo SWADE Fantasy Currencies (sfc) — moedas agora são nativas no SWADEtools."
+    },
+    "Bank": {
+      "OpenButton": "Banco Virtual"
+    },
+    "World": {
+      "ImportAll": "Importar Campanha Completa",
+      "StoriesTab": "História & Capítulos",
+      "EncountersTab": "Encontros",
+      "WorldToolsTab": "Mapas (Cenas), Áudios & GM",
+      "LaunchEncounter": "Lançar na Mesa / Combate",
+      "ImportEncounter": "Importar Encontro"
+    },
+    "Builder": {
+      "OpenBuilder": "Construtor SWADEtools",
+      "CreateActorBtn": "Criar Personagem",
+      "EditInBuilder": "Editar no SWADEtools",
+      "AdvanceInBuilder": "Avanços (SWADEtools)",
+      "OwnerOnly": "Apenas o Mestre ou o jogador dono da ficha pode editar este personagem."
+    }
+  }
+}

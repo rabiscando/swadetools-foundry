@@ -1,0 +1,610 @@
+<div class="st-root">
+  {{#unless isAuthenticated}}
+    <div class="st-login-wrap">
+      <div class="st-login-card">
+        <div class="st-brand">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <h2>{{localize "SWADETOOLS_API.Login.Title"}}</h2>
+        </div>
+        <p class="st-muted">{{localize "SWADETOOLS_API.Login.Subtitle"}}</p>
+
+        {{#if errorMsg}}
+          <div class="st-alert st-alert-error">{{errorMsg}}</div>
+        {{/if}}
+
+        <form data-role="login-form" class="st-login-form">
+          <label>
+            <span>{{localize "SWADETOOLS_API.Login.Server"}}</span>
+            <select data-role="server-preset" name="serverPreset">
+              <option value="prod" {{#if isServerProd}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerProd"}}</option>
+              <option value="local" {{#if isServerLocal}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerLocal"}}</option>
+              <option value="custom" {{#if isServerCustom}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerCustom"}}</option>
+            </select>
+          </label>
+
+          {{#if isServerCustom}}
+            <label>
+              <span>{{localize "SWADETOOLS_API.Login.CustomUrl"}}</span>
+              <input type="url" data-role="custom-url" name="customBaseUrl" value="{{customBaseUrl}}" placeholder="https://apiswadetools.rpgnautas.com.br" />
+            </label>
+          {{/if}}
+
+          <label>
+            <span>{{localize "SWADETOOLS_API.Login.Username"}}</span>
+            <input type="text" name="username" required autocomplete="username" />
+          </label>
+
+          <label>
+            <span>{{localize "SWADETOOLS_API.Login.Password"}}</span>
+            <input type="password" name="password" required autocomplete="current-password" />
+          </label>
+
+          <button type="submit" class="st-btn st-btn-primary" {{#if loading}}disabled{{/if}}>
+            <i class="fa-solid fa-right-to-bracket"></i> {{localize "SWADETOOLS_API.Login.Submit"}}
+          </button>
+        </form>
+      </div>
+    </div>
+  {{else}}
+    <header class="st-header">
+      <nav class="st-tabs">
+        <button type="button" class="st-tab {{#if isCompendiumsTab}}active{{/if}}" data-action="switchTab" data-tab="compendiums">
+          <i class="fa-solid fa-book-atlas"></i> {{localize "SWADETOOLS_API.Tabs.Compendiums"}}
+        </button>
+        <button type="button" class="st-tab {{#if isActorsTab}}active{{/if}}" data-action="switchTab" data-tab="actors">
+          <i class="fa-solid fa-users"></i> {{localize "SWADETOOLS_API.Tabs.Actors"}}
+        </button>
+        <button type="button" class="st-tab {{#if isCampaignsTab}}active{{/if}}" data-action="switchTab" data-tab="campaigns">
+          <i class="fa-solid fa-map"></i> {{localize "SWADETOOLS_API.Tabs.Campaigns"}}
+        </button>
+        <button type="button" class="st-tab {{#if isHomebrewTab}}active{{/if}}" data-action="switchTab" data-tab="homebrew">
+          <i class="fa-solid fa-flask"></i> {{localize "SWADETOOLS_API.Tabs.Homebrew"}}
+        </button>
+        <button type="button" class="st-tab {{#if isSettingsTab}}active{{/if}}" data-action="switchTab" data-tab="settings">
+          <i class="fa-solid fa-gear"></i> {{localize "SWADETOOLS_API.Tabs.Settings"}}
+        </button>
+      </nav>
+      <div class="st-user-bar">
+        <span class="st-sync-pill st-sync-{{syncStatus.status}}" title="{{syncStatusTitle}}">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span class="st-sync-pill-text">{{syncStatusLabel}} ({{syncStatus.linkedCount}})</span>
+        </span>
+        <span class="st-user-pill" title="{{baseUrl}}">
+          <i class="fa-solid fa-circle-check"></i> {{authUsername}}
+        </span>
+        <button type="button" class="st-icon-btn" data-action="refreshData" title="Atualizar dados da API">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+        <button type="button" class="st-icon-btn" data-action="logout" title="{{localize 'SWADETOOLS_API.Login.Logout'}}">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    {{#if errorMsg}}
+      <div class="st-alert st-alert-error">{{errorMsg}}</div>
+    {{/if}}
+    {{#if statusMsg}}
+      <div class="st-alert st-alert-ok">{{statusMsg}}</div>
+    {{/if}}
+
+    {{#if isSettingsTab}}
+      <section class="st-settings-panel">
+        <h3>Conexão com SWADEtools</h3>
+        <p class="st-muted">Servidor ativo: <code>{{baseUrl}}</code></p>
+        <div class="st-settings-grid">
+          <label>
+            <span>{{localize "SWADETOOLS_API.Login.Server"}}</span>
+            <select data-role="server-preset">
+              <option value="prod" {{#if isServerProd}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerProd"}}</option>
+              <option value="local" {{#if isServerLocal}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerLocal"}}</option>
+              <option value="custom" {{#if isServerCustom}}selected{{/if}}>{{localize "SWADETOOLS_API.Login.ServerCustom"}}</option>
+            </select>
+          </label>
+          {{#if isServerCustom}}
+            <label>
+              <span>{{localize "SWADETOOLS_API.Login.CustomUrl"}}</span>
+              <input type="url" data-role="custom-url" value="{{customBaseUrl}}" />
+            </label>
+          {{/if}}
+        </div>
+        <div class="st-actions-row">
+          <button type="button" class="st-btn st-btn-primary" data-action="testConnection">
+            <i class="fa-solid fa-plug"></i> Testar Conexão
+          </button>
+          <button type="button" class="st-btn" data-action="refreshData">
+            <i class="fa-solid fa-broom"></i> Limpar Cache e Recarregar
+          </button>
+          <button type="button" class="st-btn st-btn-danger" data-action="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> {{localize "SWADETOOLS_API.Login.Logout"}}
+          </button>
+        </div>
+
+        <hr class="st-divider" />
+        <h3>{{localize "SWADETOOLS_API.Sync.PanelTitle"}}</h3>
+        <label class="st-checkbox-row">
+          <input type="checkbox" data-role="toggle-realtime-sync" {{#if enableRealtimeSync}}checked{{/if}} />
+          <span>{{localize "SWADETOOLS_API.Sync.EnableCheckbox"}}</span>
+        </label>
+        <p class="st-muted">
+          {{localize "SWADETOOLS_API.Sync.LinkedSummary"}}: <strong>{{syncStatus.linkedCount}}</strong> ·
+          Salas de campanha: <strong>{{syncStatus.campaignsJoined}}</strong> ·
+          Status: <strong class="st-sync-text-{{syncStatus.status}}">{{syncStatusLabel}}</strong>
+          {{#if syncStatus.lastError}}<br /><span class="st-text-error">{{syncStatus.lastError}}</span>{{/if}}
+        </p>
+        <div class="st-actions-row">
+          <button type="button" class="st-btn" data-action="reconnectSync">
+            <i class="fa-solid fa-link"></i> {{localize "SWADETOOLS_API.Sync.Reconnect"}}
+          </button>
+          <button type="button" class="st-btn st-btn-primary" data-action="reconcileSync">
+            <i class="fa-solid fa-arrows-rotate"></i> {{localize "SWADETOOLS_API.Sync.ReconcileNow"}}
+          </button>
+        </div>
+
+        <hr class="st-divider" />
+        <h3><i class="fa-solid fa-house"></i> Regras da Casa &amp; Campanha do Mundo</h3>
+        <div class="st-settings-grid">
+          <label>
+            <span>Campanha SWADEtools vinculada ao Mundo (somente mundos onde você é Mestre)</span>
+            <select data-role="linked-campaign-id">
+              <option value="">— Nenhuma (apenas local no Foundry) —</option>
+              {{#each linkableCampaigns}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}} ({{this.setting}})</option>
+              {{/each}}
+            </select>
+          </label>
+        </div>
+        <div class="st-actions-row">
+          <button type="button" class="st-btn" data-action="pullCampaignRules" {{#unless canPullLinkedCampaign}}disabled{{/unless}}>
+            <i class="fa-solid fa-cloud-arrow-down"></i> Importar Regras e Moedas desta Campanha
+          </button>
+        </div>
+
+        <div class="st-rules-grid" data-role="world-rules-form">
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-comfortable-container" {{#if worldRules.houseRules.comfortableContainer}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.ComfortableContainerName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.ComfortableContainerHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-banking-system" {{#if worldRules.houseRules.bankingSystem}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.BankingSystemName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.BankingSystemHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-ammo-die" {{#if worldRules.houseRules.ammoDie}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.AmmoDieName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.AmmoDieHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-allow-background-edges" {{#if worldRules.houseRules.allowBackgroundEdgesOnAdvance}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.BackgroundEdgesAdvanceName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.BackgroundEdgesAdvanceHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-physical-coins" {{#if worldRules.houseRules.physicalCurrencyItems}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.PhysicalCoinsName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.PhysicalCoinsHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-auto-consume-ammo" {{#if worldRules.houseRules.autoConsumeAmmo}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.AutoConsumeAmmoName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.AutoConsumeAmmoHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-target-effects-chat" {{#if worldRules.houseRules.targetEffectsChat}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.TargetEffectsChatName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.TargetEffectsChatHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-native-aura-engine" {{#if worldRules.houseRules.nativeAuraEngine}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.NativeAuraEngineName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.NativeAuraEngineHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-auto-animations-fx" {{#if worldRules.houseRules.autoAnimationsFx}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.AutoAnimationsFxName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.AutoAnimationsFxHint"}}</div>
+            </div>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-smart-icons" {{#if worldRules.houseRules.smartIcons}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.SmartIconsName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.SmartIconsHint"}}</div>
+            </div>
+          </label>
+        </div>
+
+        <h4>Regras de Ambientação SWADE v6</h4>
+        <div class="st-rules-grid">
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-no-power-points" {{#if worldRules.swadeRules.noPowerPoints}}checked{{/if}} />
+            <span>Sem Pontos de Poder</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-always-general-pp" {{#if worldRules.swadeRules.alwaysGeneralPP}}checked{{/if}} />
+            <span>PP Gerais Sempre Ativos</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-jokers-wild" {{#if worldRules.swadeRules.jokersWild}}checked{{/if}} />
+            <span>Curinga é a Festa</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-conviction" {{#if worldRules.swadeRules.conviction}}checked{{/if}} />
+            <span>Convicção</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-gritty-damage" {{#if worldRules.swadeRules.grittyDamage}}checked{{/if}} />
+            <span>Dano Crítico / Cruel</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-wound-cap" {{#if worldRules.swadeRules.woundCap}}checked{{/if}} />
+            <span>Limite de Ferimentos (Máx. 4)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-enable-wound-pace" {{#if worldRules.swadeRules.enableWoundPace}}checked{{/if}} />
+            <span>Ferimentos Afetam Movimentação</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-apply-encumbrance" {{#if worldRules.swadeRules.applyEncumbrance}}checked{{/if}} />
+            <span>Aplicar Penalidade de Carga (Peso)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-hard-choices" {{#if worldRules.swadeRules.hardChoices}}checked{{/if}} />
+            <span>Escolhas Difíceis</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-dumb-luck" {{#if worldRules.swadeRules.dumbLuck}}checked{{/if}} />
+            <span>Sorte Tola (Dumb Luck)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-unarmored-hero" {{#if worldRules.swadeRules.unarmoredHero}}checked{{/if}} />
+            <span>Herói Sem Armadura</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="swade-heroes-never-die" {{#if worldRules.swadeRules.heroesNeverDie}}checked{{/if}} />
+            <span>Heróis Nunca Morrem</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="rule-ptbr-coreskills" {{#if worldRules.ptBrCoreSkills}}checked{{/if}} />
+            <div>
+              <strong>{{localize "SWADETOOLS_API.Rules.PtBrCoreSkillsName"}}</strong>
+              <div class="st-rule-desc">{{localize "SWADETOOLS_API.Rules.PtBrCoreSkillsHint"}}</div>
+            </div>
+          </label>
+        </div>
+
+        <h4>Regras Adicionais de Campanha (SWADEtools)</h4>
+        <div class="st-rules-grid">
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-blood-guts" {{#if worldRules.campaignRules.bloodGuts}}checked{{/if}} />
+            <span>Sangue e Tripas</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-hard-to-kill" {{#if worldRules.campaignRules.hardToKill}}checked{{/if}} />
+            <span>Duro de Matar</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-fanatics" {{#if worldRules.campaignRules.fanatics}}checked{{/if}} />
+            <span>Fanáticos</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-no-bennies" {{#if worldRules.campaignRules.noBennies}}checked{{/if}} />
+            <span>Sem Benes</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-high-adventure" {{#if worldRules.campaignRules.highAdventure}}checked{{/if}} />
+            <span>Alta Aventura</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-duels" {{#if worldRules.campaignRules.duels}}checked{{/if}} />
+            <span>Duelos (Deadlands)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-shoddy-equipment" {{#if worldRules.campaignRules.shoddyEquipment}}checked{{/if}} />
+            <span>Equipamento Mixuruca</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-sanity-system" {{#if worldRules.campaignRules.sanitySystem}}checked{{/if}} />
+            <span>Sistema de Sanidade (Sombras de Cthulhu / Horror)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-wealth-system" {{#if worldRules.campaignRules.wealthSystem}}checked{{/if}} />
+            <span>Sistema de Riqueza (Dado de Riqueza)</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-knockback" {{#if worldRules.campaignRules.knockback}}checked{{/if}} />
+            <span>Retrocesso de Impacto</span>
+          </label>
+          <label class="st-rule-card">
+            <input type="checkbox" data-role="camp-swpf-classes" {{#if worldRules.campaignRules.swpfClassFeatures}}checked{{/if}} />
+            <span>Classes SWPF (Armadura SWPF)</span>
+          </label>
+        </div>
+
+        <div class="st-currency-pills">
+          <span class="st-badge">Sistema de Moedas: {{#if worldRules.isMultiCurrency}}Múltiplas Moedas ({{worldRules.activeCurrencies.length}}){{else}}Moeda Única{{/if}}</span>
+          {{#if worldRules.isMultiCurrency}}
+            <span class="st-badge">Itens Físicos: {{#if worldRules.usePhysicalCoins}}Ativo (peso no inventário){{else}}Desativado{{/if}}</span>
+          {{/if}}
+          {{#if worldRules.sfcConflictActive}}
+            <span class="st-badge st-badge-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "SWADETOOLS_API.Currency.SfcConflictWarning"}}</span>
+          {{/if}}
+          {{#if worldRules.actionDeckName}}
+            <span class="st-badge">Baralho de Ação: {{worldRules.actionDeckName}}</span>
+          {{/if}}
+          {{#if worldRules.campaignRules.adventureCards}}
+            <span class="st-badge">Cartas de Aventura: {{#each worldRules.campaignRules.adventureDecks}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+          {{/if}}
+          {{#each worldRules.activeCurrencies}}
+            <span class="st-badge">{{this.name}} ({{this.symbol}}) · val {{this.value}} · peso {{this.weight}}</span>
+          {{/each}}
+        </div>
+
+        <div class="st-actions-row">
+          <button type="button" class="st-btn st-btn-primary" data-action="saveWorldRules">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Regras no Foundry &amp; SWADEtools
+          </button>
+        </div>
+      </section>
+    {{else}}
+      <div class="st-workspace {{#if isTwoColLayout}}st-workspace-2col{{/if}}">
+        {{#if isCompendiumsTab}}
+          <aside class="st-col-sources">
+            <div class="st-col-title">{{localize "SWADETOOLS_API.Compendiums.SelectSource"}}</div>
+            <input type="search" class="st-input" data-role="source-search" value="{{sourceSearchQuery}}" placeholder="Filtrar cenário..." />
+            <div class="st-source-list">
+              {{#each sources}}
+                <button type="button" class="st-source-btn {{#if this.active}}active{{/if}}" data-action="selectSource" data-source="{{this.code}}" data-search="{{this.name}} {{this.code}}">
+                  <span class="st-source-name">{{this.name}}</span>
+                  <span class="st-badge">{{this.abbrev}}</span>
+                </button>
+              {{/each}}
+            </div>
+          </aside>
+        {{/if}}
+
+        {{#if isCampaignsTab}}
+          <aside class="st-col-sources">
+            <div class="st-col-title">Minhas Campanhas</div>
+            <div class="st-source-list">
+              {{#each campaigns}}
+                <button type="button" class="st-source-btn {{#if this.active}}active{{/if}}" data-action="selectCampaign" data-campaign-id="{{this.id}}">
+                  <span class="st-source-name">{{this.name}}</span>
+                  <span class="st-badge">{{#if this.isGm}}MJ{{else}}Jogador{{/if}}</span>
+                </button>
+              {{else}}
+                <div class="st-empty-small">Nenhuma campanha encontrada.</div>
+              {{/each}}
+            </div>
+          </aside>
+        {{/if}}
+
+        <section class="st-col-items">
+          {{#if isCompendiumsTab}}
+            <div class="st-col-title">{{localize "SWADETOOLS_API.Compendiums.SelectType"}}</div>
+            <div class="st-type-pills">
+              {{#each types}}
+                <button type="button" class="st-pill {{#if this.active}}active{{/if}}" data-action="selectType" data-type="{{this.key}}">
+                  <i class="{{this.icon}}"></i> {{this.fallbackLabel}}
+                </button>
+              {{/each}}
+            </div>
+          {{/if}}
+
+          {{#if isActorsTab}}
+            <div class="st-type-pills">
+              <button type="button" class="st-pill {{#if isActorAll}}active{{/if}}" data-action="setSubFilter" data-scope="actorFilter" data-value="all">Todos</button>
+              <button type="button" class="st-pill {{#if isActorChar}}active{{/if}}" data-action="setSubFilter" data-scope="actorFilter" data-value="character">Personagens (PJ)</button>
+              <button type="button" class="st-pill {{#if isActorNpc}}active{{/if}}" data-action="setSubFilter" data-scope="actorFilter" data-value="npc">NPCs</button>
+              <button type="button" class="st-pill {{#if isActorExtra}}active{{/if}}" data-action="setSubFilter" data-scope="actorFilter" data-value="extra">Extras</button>
+              <button type="button" class="st-btn-xs st-btn-accent" data-action="openCharacterBuilder" data-mode="create">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Novo Personagem (Construtor)
+              </button>
+            </div>
+          {{/if}}
+
+          {{#if isCampaignsTab}}
+            <div class="st-type-pills">
+              {{#if selectedCampaignIsGm}}
+                <button type="button" class="st-pill {{#if isCampActors}}active{{/if}}" data-action="setSubFilter" data-scope="campaignSection" data-value="actors">Personagens &amp; NPCs</button>
+                <button type="button" class="st-pill {{#if isCampItems}}active{{/if}}" data-action="setSubFilter" data-scope="campaignSection" data-value="items">Itens</button>
+                <button type="button" class="st-pill {{#if isCampChapters}}active{{/if}}" data-action="setSubFilter" data-scope="campaignSection" data-value="chapters">{{localize "SWADETOOLS_API.World.StoriesTab"}}</button>
+                <button type="button" class="st-pill {{#if isCampEncounters}}active{{/if}}" data-action="setSubFilter" data-scope="campaignSection" data-value="encounters">{{localize "SWADETOOLS_API.World.EncountersTab"}}</button>
+                <button type="button" class="st-pill {{#if isCampWorld}}active{{/if}}" data-action="setSubFilter" data-scope="campaignSection" data-value="world">{{localize "SWADETOOLS_API.World.WorldToolsTab"}}</button>
+                {{#if selectedCampaignId}}
+                  <button type="button" class="st-btn-xs" data-action="openCharacterBuilder" data-mode="create" data-campaign-id="{{selectedCampaignId}}" title="Criar novo PJ usando livros e regras desta campanha">
+                    <i class="fa-solid fa-user-plus"></i> Novo PJ no Mundo
+                  </button>
+                  <button type="button" class="st-btn-xs" data-action="pullCampaignRules" data-campaign-id="{{selectedCampaignId}}" title="Vincular campanha ao Mundo e importar regras + moedas do mundo + baralho">
+                    <i class="fa-solid fa-house-circle-check"></i> Regras &amp; Moedas
+                  </button>
+                  <button type="button" class="st-btn-xs st-btn-accent" data-action="importFullCampaign" data-campaign-id="{{selectedCampaignId}}" title="Importar regras, moedas, PJs, aliados, itens, história, encontros, mapa e áudios">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "SWADETOOLS_API.World.ImportAll"}}
+                  </button>
+                {{/if}}
+              {{else if selectedCampaignId}}
+                <button type="button" class="st-pill active" data-action="setSubFilter" data-scope="campaignSection" data-value="actors">Minhas Criações no Mundo</button>
+                <span class="st-badge" title="Conteúdos do Mestre são secretos; exibindo apenas itens/personagens criados por você"><i class="fa-solid fa-user-shield"></i> Jogador (somente suas criações)</span>
+              {{/if}}
+            </div>
+          {{/if}}
+
+          {{#if isHomebrewTab}}
+            <div class="st-type-pills">
+              <button type="button" class="st-pill {{#if isHomebrewAll}}active{{/if}}" data-action="setSubFilter" data-scope="homebrewFilter" data-value="all">Todos</button>
+              {{#each homebrewTypes}}
+                <button type="button" class="st-pill {{#if this.active}}active{{/if}}" data-action="setSubFilter" data-scope="homebrewFilter" data-value="{{this.name}}">{{this.name}}</button>
+              {{/each}}
+            </div>
+          {{/if}}
+
+          <div class="st-toolbar">
+            <input type="search" class="st-input" data-role="item-search" value="{{searchQuery}}" placeholder="{{localize 'SWADETOOLS_API.Compendiums.SearchPlaceholder'}}" />
+            {{#if subCategories.length}}
+              <select class="st-select-sm" data-role="sub-filter">
+                <option value="all" {{#if isSubFilterAll}}selected{{/if}}>Todas subcategorias</option>
+                {{#each subCategories}}
+                  <option value="{{this.name}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                {{/each}}
+              </select>
+            {{/if}}
+          </div>
+
+          <div class="st-bulk-bar">
+            <button type="button" class="st-btn-xs" data-action="selectAllVisible" data-mode="all">
+              <i class="fa-solid fa-check-double"></i> {{localize "SWADETOOLS_API.Compendiums.SelectAllType"}}
+            </button>
+            <button type="button" class="st-btn-xs" data-action="selectAllVisible" data-mode="filtered">
+              <i class="fa-solid fa-filter"></i> {{localize "SWADETOOLS_API.Compendiums.SelectFiltered"}}
+            </button>
+            <button type="button" class="st-btn-xs" data-action="clearActiveTypeSelection">
+              <i class="fa-regular fa-square"></i> {{localize "SWADETOOLS_API.Compendiums.ClearSelection"}}
+            </button>
+          </div>
+
+          <div class="st-item-list">
+            {{#if loading}}
+              <div class="st-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando...</div>
+            {{else}}
+              {{#each items}}
+                <div class="st-item-row {{#if this.activePreview}}previewing{{/if}}" data-action="previewItem" data-key="{{this.key}}" data-search="{{this.name}} {{this.subCategory}}">
+                  <input type="checkbox" class="st-check" data-action="toggleSelectItem" data-key="{{this.key}}" {{#if this.selected}}checked{{/if}} />
+                  <img class="st-thumb" src="{{this.thumbImg}}" data-fallback-img="{{this.fallbackImg}}" data-secondary-fallback="{{this.secondaryFallback}}" alt="" loading="lazy" />
+                  <div class="st-item-info">
+                    <div class="st-item-name">{{this.name}}</div>
+                    <div class="st-item-meta">{{this.subCategory}}</div>
+                  </div>
+                  {{#if this.exists}}
+                    <span class="st-status st-status-exists">{{localize "SWADETOOLS_API.Status.Exists"}}</span>
+                  {{else}}
+                    <span class="st-status st-status-new">{{localize "SWADETOOLS_API.Status.New"}}</span>
+                  {{/if}}
+                </div>
+              {{else}}
+                <div class="st-empty">{{localize "SWADETOOLS_API.Compendiums.NoItems"}}</div>
+              {{/each}}
+            {{/if}}
+          </div>
+        </section>
+
+        <aside class="st-col-preview">
+          <div class="st-col-title">{{localize "SWADETOOLS_API.Import.PreviewTitle"}}</div>
+          {{#if preview}}
+            <div class="st-preview-card">
+              <div class="st-preview-head">
+                <img src="{{preview.img}}" data-fallback-img="{{preview.fallbackImg}}" data-secondary-fallback="{{preview.secondaryFallback}}" alt="" class="st-preview-img" />
+                <div>
+                  <h3>{{preview.name}}</h3>
+                  <div class="st-preview-badges">
+                    <span class="st-badge">{{preview.foundryType}}</span>
+                    <span class="st-badge">{{preview.sourceLabel}}</span>
+                  </div>
+                </div>
+              </div>
+
+              {{#if preview.props.length}}
+                <dl class="st-prop-grid">
+                  {{#each preview.props}}
+                    <div>
+                      <dt>{{this.label}}</dt>
+                      <dd>{{this.value}}</dd>
+                    </div>
+                  {{/each}}
+                </dl>
+              {{/if}}
+
+              <div class="st-preview-desc">{{{preview.descriptionHtml}}}</div>
+
+              <div class="st-preview-actions">
+                <button type="button" class="st-btn st-btn-primary st-btn-full" data-action="importSingle" data-key="{{preview.key}}">
+                  <i class="fa-solid fa-download"></i> {{localize "SWADETOOLS_API.Import.ImportSingle"}}
+                </button>
+                {{#if preview.isEditableActor}}
+                  <button type="button" class="st-btn st-btn-full" data-action="openCharacterBuilder" data-mode="edit" data-actor-id="{{preview.remoteActorId}}" data-campaign-id="{{preview.actorCampaignId}}">
+                    <i class="fa-solid fa-pen-to-square"></i> {{localize "SWADETOOLS_API.Builder.EditInBuilder"}}
+                  </button>
+                  <button type="button" class="st-btn st-btn-full" data-action="openCharacterBuilder" data-mode="advance" data-actor-id="{{preview.remoteActorId}}" data-campaign-id="{{preview.actorCampaignId}}">
+                    <i class="fa-solid fa-angles-up"></i> {{localize "SWADETOOLS_API.Builder.AdvanceInBuilder"}}
+                  </button>
+                {{/if}}
+                {{#if preview.isEncounter}}
+                  <button type="button" class="st-btn st-btn-accent st-btn-full" data-action="launchEncounter" data-key="{{preview.key}}">
+                    <i class="fa-solid fa-swords"></i> {{localize "SWADETOOLS_API.World.LaunchEncounter"}}
+                  </button>
+                {{/if}}
+              </div>
+            </div>
+          {{else}}
+            <div class="st-empty">{{localize "SWADETOOLS_API.Import.SelectItemHint"}}</div>
+          {{/if}}
+        </aside>
+      </div>
+
+      <footer class="st-footer">
+        <div class="st-footer-options">
+          <label class="st-inline-field">
+            <span>{{localize "SWADETOOLS_API.Import.Destination"}}</span>
+            <select data-role="destination">
+              <option value="world" {{#if isDestWorld}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.DestWorld"}}</option>
+              <option value="compendium" {{#if isDestCompendium}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.DestCompendium"}}</option>
+            </select>
+          </label>
+
+          {{#if isDestCompendium}}
+            <label class="st-inline-field">
+              <span>{{localize "SWADETOOLS_API.Import.CompendiumSelect"}}</span>
+              <select data-role="compendium-id">
+                <option value="__auto__" {{#if isAutoCompendium}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.CompendiumAuto"}}</option>
+                {{#each worldCompendiums}}
+                  <option value="{{this.collection}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </label>
+          {{/if}}
+
+          <label class="st-inline-field">
+            <span>{{localize "SWADETOOLS_API.Import.ConflictPolicy"}}</span>
+            <select data-role="conflict-policy">
+              <option value="update" {{#if isPolicyUpdate}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.PolicyUpdate"}}</option>
+              <option value="skip" {{#if isPolicySkip}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.PolicySkip"}}</option>
+              <option value="duplicate" {{#if isPolicyDuplicate}}selected{{/if}}>{{localize "SWADETOOLS_API.Import.PolicyDuplicate"}}</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="st-footer-actions">
+          <span class="st-progress-text">
+            {{#if progress}}Importando {{progress.index}}/{{progress.total}}: {{progress.currentName}}{{/if}}
+          </span>
+          {{#if queueCount}}
+            <button type="button" class="st-btn" data-action="clearQueue">
+              Limpar fila ({{queueCount}})
+            </button>
+          {{/if}}
+          <button type="button" class="st-btn st-btn-primary" data-action="importSelected" {{#unless queueCount}}disabled{{/unless}}>
+            <i class="fa-solid fa-file-import"></i> {{localize "SWADETOOLS_API.Import.ImportSelected"}} ({{queueCount}})
+          </button>
+        </div>
+      </footer>
+    {{/if}}
+  {{/unless}}
+</div>

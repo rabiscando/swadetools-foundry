@@ -1,0 +1,1140 @@
+<div class="st-root st-builder-root">
+  {{#unless isAuthenticated}}
+    <div class="st-login-wrap">
+      <div class="st-login-card">
+        <div class="st-brand">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <h2>Construtor SWADEtools</h2>
+        </div>
+        <p class="st-subtitle">Conecte sua conta SWADEtools (GM ou Jogador) para criar, editar e evoluir personagens.</p>
+        {{#if errorMsg}}<div class="st-alert st-alert-error">{{errorMsg}}</div>{{/if}}
+        <form class="st-login-form" data-role="builder-login-form">
+          <label>
+            <span>Servidor</span>
+            <select name="serverPreset">
+              <option value="prod" {{#if isServerProd}}selected{{/if}}>Produção (apiswadetools.rpgnautas.com.br)</option>
+              <option value="local" {{#if isServerLocal}}selected{{/if}}>Local (localhost:3030)</option>
+              <option value="custom" {{#if isServerCustom}}selected{{/if}}>Customizado</option>
+            </select>
+          </label>
+          <label>
+            <span>URL Customizada</span>
+            <input type="text" name="customBaseUrl" value="{{customBaseUrl}}" />
+          </label>
+          <label>
+            <span>Usuário ou E-mail</span>
+            <input type="text" name="username" required />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input type="password" name="password" required />
+          </label>
+          <button type="submit" class="st-btn st-btn-primary">
+            <i class="fa-solid fa-right-to-bracket"></i> Entrar no SWADEtools
+          </button>
+        </form>
+      </div>
+    </div>
+  {{else}}
+    {{#if offlineBlocked}}
+      <div class="st-builder-offline">
+        <div class="st-alert st-alert-error">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <strong>Conexão Obrigatória com o SWADEtools:</strong> {{errorMsg}}
+        </div>
+        <button type="button" class="st-btn st-btn-primary" data-action="retryServerLoad">
+          <i class="fa-solid fa-rotate"></i> Tentar Reconectar ao Servidor
+        </button>
+      </div>
+    {{else}}
+      <header class="st-topbar st-builder-topbar">
+        <div class="st-builder-title-group">
+          <strong>{{#if char.name}}{{char.name}}{{else}}Novo Personagem{{/if}}</strong>
+          {{#if hasCampaign}}
+            <span class="st-badge st-badge-gold">Mundo: {{cfg.campaignName}} · Máx: {{cfg.maxRank}} · Início: {{cfg.startingAdvances}} av.</span>
+          {{else}}
+            <span class="st-badge">Modo Livre ({{cfg.setting}})</span>
+          {{/if}}
+        </div>
+        <div class="st-topbar-right">
+          <span class="st-user-pill"><i class="fa-solid fa-user-check"></i> {{authUsername}}</span>
+          <button type="button" class="st-btn st-btn-xs" data-action="logoutBuilder" title="Trocar ou desconectar conta SWADEtools">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </button>
+          <button type="button" class="st-btn st-btn-primary" data-action="saveCharacter" {{#if saving}}disabled{{/if}} {{#unless canSaveCharacter}}disabled title="{{curStepReason}}"{{/unless}}>
+            <i class="fa-solid fa-floppy-disk"></i> {{#if saving}}Salvando...{{else}}Salvar &amp; Sincronizar{{/if}}
+          </button>
+        </div>
+      </header>
+
+      {{#if errorMsg}}<div class="st-alert st-alert-error">{{errorMsg}}</div>{{/if}}
+      {{#if statusMsg}}<div class="st-alert st-alert-info">{{statusMsg}}</div>{{/if}}
+
+      {{#if loading}}
+        <div class="st-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando regras vivas do SWADEtools...</div>
+      {{else}}
+        <div class="st-builder-budgets">
+          <span class="st-badge">Estágio: <strong>{{budgets.stage.name}}</strong> ({{budgets.currentAdvances}} av.{{#if budgets.requiredAdvances}} / req {{budgets.requiredAdvances}}{{/if}})</span>
+          <span class="st-badge {{#unless budgets.remainingAttributesPoints}}is-complete{{/unless}}">Atributos: <strong>{{budgets.remainingAttributesPoints}}</strong> / {{budgets.maxAttributesPoints}}</span>
+          <span class="st-badge {{#unless budgets.remainingSkillsPoints}}is-complete{{/unless}}">Perícias: <strong>{{budgets.remainingSkillsPoints}}</strong> / {{budgets.maxSkillsPoints}}</span>
+          <span class="st-badge {{#unless budgets.remainingEdges}}is-complete{{/unless}}">Vantagens: <strong>{{budgets.remainingEdges}}</strong> / {{budgets.maxEdges}}</span>
+          <span class="st-badge">Complicações: <strong>{{budgets.remainingHindrancePoints}}</strong> / {{budgets.hindrancePoints}} pts</span>
+          <span class="st-badge">{{cfg.currencySymbol}}: <strong>{{budgets.remainingGold}}</strong> / {{budgets.maxGold}}</span>
+        </div>
+
+        <nav class="st-tabs st-builder-steps">
+          {{#each steps}}
+            <button type="button"
+                    class="st-tab {{#if this.active}}active{{/if}} {{#if this.valid}}is-valid{{/if}} {{#if this.isSkipped}}is-skipped{{/if}} {{#unless this.unlocked}}is-locked{{/unless}}"
+                    data-action="switchStep"
+                    data-step="{{this.id}}"
+                    {{#unless this.unlocked}}disabled title="{{this.lockReason}}"{{else}}title="{{this.label}}"{{/unless}}>
+              <i class="fa-solid {{#if this.isSkipped}}fa-ban{{else}}{{#if this.unlocked}}{{this.icon}}{{else}}fa-lock{{/if}}{{/if}}"></i>
+              <span>{{this.label}}</span>
+              {{#if this.badgeText}}<span class="st-tab-pill">{{this.badgeText}}</span>{{/if}}
+            </button>
+          {{/each}}
+        </nav>
+
+        <div class="st-builder-body">
+          {{#if isConceptStep}}
+            <div class="st-builder-form-grid">
+              <label>
+                <span>Modo de Regras (Campanha / Mundo ou Livre)</span>
+                <select class="st-select" data-role="builder-campaign">
+                  <option value="">Sem Mundo — Seguir regras padrão do SWADEtools</option>
+                  {{#each campaigns}}
+                    <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}} ({{this.setting}})</option>
+                  {{/each}}
+                </select>
+              </label>
+
+              {{#unless hasCampaign}}
+                <label>
+                  <span>Cenário Base (Modo Livre)</span>
+                  <select class="st-select" data-role="builder-setting">
+                    {{#each settingsList}}
+                      <option value="{{this.code}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                    {{/each}}
+                  </select>
+                </label>
+              {{/unless}}
+
+              <label>
+                <span>Nome do Personagem *</span>
+                <input type="text" class="st-input" data-field="name" value="{{char.name}}" placeholder="Ex: Irmã Guadalupe" />
+              </label>
+              <label>
+                <span>Conceito / Arquétipo *</span>
+                <input type="text" class="st-input" data-field="concept" value="{{char.concept}}" placeholder="Ex: Pistoleira Exorcista" />
+              </label>
+              <label class="st-builder-full">
+                <span>Biografia / História</span>
+                <textarea class="st-input" rows="3" data-field="biography" placeholder="Resumo da trajetória, motivações e origens...">{{char.biography}}</textarea>
+              </label>
+              <label>
+                <span>Aparência</span>
+                <textarea class="st-input" rows="2" data-field="appearance" placeholder="Traços físicos, vestimentas e marcas...">{{char.appearance}}</textarea>
+              </label>
+              <label>
+                <span>Objetivos &amp; Anotações</span>
+                <textarea class="st-input" rows="2" data-field="notes" placeholder="Metas do personagem ou notas extras...">{{char.notes}}</textarea>
+              </label>
+
+              <div class="st-builder-full">
+                <strong>Livros / Fontes {{#if cfg.restrictBooks}}(Definidos pelo Mundo){{else}}(Personalizáveis no Modo Livre){{/if}}</strong>
+                <div class="st-builder-sources-grid">
+                  {{#each selectableSources}}
+                    <label class="st-checkbox-row">
+                      <input type="checkbox" data-role="builder-source" value="{{this.code}}" {{#if this.checked}}checked{{/if}} {{#if this.locked}}disabled{{/if}} />
+                      <span>{{this.name}} ({{this.abbrev}})</span>
+                    </label>
+                  {{/each}}
+                </div>
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isRaceStep}}
+            <div class="st-toolbar st-race-toolbar">
+              <input type="search" class="st-input" data-filter="race" value="{{filters.race}}" placeholder="Filtrar ancestralidade..." />
+              <span class="st-badge st-badge-gold"><i class="fa-solid fa-filter"></i> {{worldRaceFilterLabel}}</span>
+              {{#if canToggleWorldRaces}}
+                <button type="button" class="st-btn st-btn-xs {{#if filters.worldRacesOnly}}st-btn-accent{{/if}}" data-action="toggleWorldRacesFilter">
+                  <i class="fa-solid fa-globe"></i> {{#if filters.worldRacesOnly}}Só do Cenário (Ativo){{else}}Incluir Core SWADE{{/if}}
+                </button>
+              {{/if}}
+              {{#if char.race}}
+                <span class="st-badge is-complete"><i class="fa-solid fa-check"></i> Selecionada: {{char.race.name}}</span>
+                <button type="button" class="st-btn st-btn-xs" data-action="selectRace" data-id="">Limpar</button>
+              {{/if}}
+            </div>
+
+            <div class="st-master-detail">
+              <div class="st-master-list">
+                {{#each races}}
+                  <button type="button"
+                          class="st-master-item {{#if this.isInspected}}is-inspected{{/if}} {{#if this.selected}}is-selected{{/if}}"
+                          data-action="inspectItem"
+                          data-type="race"
+                          data-key="{{this.key}}">
+                    <div class="st-master-item-top">
+                      <span class="st-master-item-title">{{this.name}}</span>
+                      <span class="st-master-item-badges">
+                        {{#if this.selected}}<span class="st-slot-pill">Selecionada</span>{{/if}}
+                        {{#if this._worldPrioritized}}<span class="st-badge st-badge-gold">Mundo</span>{{/if}}
+                        <span class="st-badge">{{this.source}}</span>
+                      </span>
+                    </div>
+                    {{#if this.shortDesc}}<div class="st-master-item-sub">{{this.shortDesc}}</div>{{/if}}
+                  </button>
+                {{else}}
+                  <div class="st-empty">Nenhuma ancestralidade disponível para este filtro/cenário.</div>
+                {{/each}}
+              </div>
+
+              <div class="st-detail-pane">
+                {{#if inspectedRace}}
+                  <div class="st-detail-header">
+                    <div>
+                      <h3 class="st-detail-title">{{inspectedRace.name}}</h3>
+                      <div class="st-detail-badges">
+                        <span class="st-detail-chip accent">{{inspectedRace.sourceLabel}}</span>
+                        {{#if inspectedRace._worldPrioritized}}<span class="st-detail-chip">Mundo</span>{{/if}}
+                        {{#if inspectedRace.selected}}<span class="st-detail-chip complete">Ancestralidade Atual</span>{{/if}}
+                      </div>
+                    </div>
+                    <button type="button"
+                            class="st-btn {{#if inspectedRace.selected}}st-btn-primary{{else}}st-btn-accent{{/if}}"
+                            data-action="selectRace"
+                            data-key="{{inspectedRace.key}}"
+                            data-id="{{inspectedRace.id}}">
+                      {{#if inspectedRace.selected}}<i class="fa-solid fa-check"></i> Selecionada{{else}}<i class="fa-solid fa-user-check"></i> Escolher Ancestralidade{{/if}}
+                    </button>
+                  </div>
+
+                  {{#if inspectedRace.hasChoices}}
+                    <div class="st-detail-subcard">
+                      <strong>Escolha de Herança Racial</strong>
+                      <div class="st-builder-btn-pair" style="margin-top:6px; flex-wrap:wrap; gap:6px;">
+                        {{#each inspectedRace.choices}}
+                          <button type="button"
+                                  class="st-btn st-btn-xs {{#if this.selected}}st-btn-accent{{/if}}"
+                                  data-action="selectRaceChoice"
+                                  data-choice-id="{{this.id}}">
+                            {{#if this.selected}}<i class="fa-solid fa-check"></i> {{/if}}{{this.label}}
+                          </button>
+                        {{/each}}
+                      </div>
+                    </div>
+                  {{/if}}
+
+                  {{#if inspectedRace.abilities.length}}
+                    <div class="st-detail-subcard">
+                      <strong>Traços &amp; Habilidades Raciais</strong>
+                      <ul class="st-detail-bullets">
+                        {{#each inspectedRace.abilities}}
+                          <li><strong>{{this.name}}:</strong> {{this.desc}}</li>
+                        {{/each}}
+                      </ul>
+                    </div>
+                  {{/if}}
+
+                  <div class="st-rich-desc">
+                    {{#if inspectedRace.descriptionHtml}}
+                      {{{inspectedRace.descriptionHtml}}}
+                    {{else}}
+                      <p class="st-muted">Sem descrição detalhada no compêndio.</p>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <div class="st-empty">Selecione uma ancestralidade na lista para ver habilidades e detalhes.</div>
+                {{/if}}
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isHindrancesStep}}
+            <div class="st-builder-split st-compact-top">
+              <div class="st-builder-pane">
+                <h4>Selecionadas ({{char.hindrances.length}})</h4>
+                <div class="st-chip-wrap">
+                  {{#each selectedHindrances}}
+                    <span class="st-selected-chip">
+                      <button type="button" class="st-chip-link" data-action="inspectItem" data-type="hindrance" data-key="{{this.name}}">
+                        <strong>{{this.name}}</strong> ({{this.type}}{{#if this.isRaceLocked}} · Racial{{else if this.isVeteranLocked}} · Permanente / Veterano{{/if}})
+                      </button>
+                      {{#unless this.isLocked}}
+                        <button type="button" class="st-chip-remove" data-action="removeHindrance" data-index="{{this.index}}" title="Remover">×</button>
+                      {{/unless}}
+                    </span>
+                  {{else}}
+                    <span class="st-muted">Nenhuma complicação adicionada (opcional).</span>
+                  {{/each}}
+                </div>
+              </div>
+              <div class="st-builder-pane">
+                <h4>Trocar Pontos ({{budgets.remainingHindrancePoints}} disponíveis)</h4>
+                <div class="st-benefits-grid">
+                  {{#each benefitRows}}
+                    <div class="st-builder-row">
+                      <span>{{this.label}} · <strong>{{this.current}}</strong></span>
+                      <div class="st-builder-btn-pair">
+                        <button type="button" class="st-btn-xs" data-action="adjustBenefit" data-benefit="{{this.key}}" data-delta="-1" {{#unless this.canDec}}disabled title="Nenhum ponto gasto nesta opção"{{/unless}}>-</button>
+                        <button type="button" class="st-btn-xs" data-action="adjustBenefit" data-benefit="{{this.key}}" data-delta="1" {{#unless this.canInc}}disabled title="Pontos de complicação insuficientes"{{/unless}}>+</button>
+                      </div>
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            </div>
+
+            <div class="st-toolbar">
+              <input type="search" class="st-input" data-filter="hindrance" value="{{filters.hindrance}}" placeholder="Buscar complicação por nome ou descrição..." />
+              <select class="st-select st-select-compact" data-filter="hindranceSeverity">
+                {{#each hindranceSeverityOptions}}
+                  <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                {{/each}}
+              </select>
+            </div>
+
+            <div class="st-master-detail">
+              <div class="st-master-list">
+                {{#each hindrances}}
+                  <button type="button"
+                          class="st-master-item {{#if this.isInspected}}is-inspected{{/if}} {{#if this.alreadyAdded}}is-selected{{/if}}"
+                          data-action="inspectItem"
+                          data-type="hindrance"
+                          data-key="{{this.key}}">
+                    <div class="st-master-item-top">
+                      <span class="st-master-item-title">{{this.name}}</span>
+                      <span class="st-master-item-badges">
+                        <span class="st-badge">{{this.severityLabel}}</span>
+                        <span class="st-badge">{{this.source}}</span>
+                        {{#if this.alreadyAdded}}<span class="st-slot-pill">Adicionada</span>{{/if}}
+                      </span>
+                    </div>
+                    {{#if this.shortDesc}}<div class="st-master-item-sub">{{this.shortDesc}}</div>{{/if}}
+                  </button>
+                {{else}}
+                  <div class="st-empty">Nenhuma complicação encontrada.</div>
+                {{/each}}
+              </div>
+
+              <div class="st-detail-pane">
+                {{#if inspectedHindrance}}
+                  <div class="st-detail-header">
+                    <div>
+                      <h3 class="st-detail-title">{{inspectedHindrance.name}}</h3>
+                      <div class="st-detail-badges">
+                        <span class="st-detail-chip accent">{{inspectedHindrance.severityLabel}}</span>
+                        <span class="st-detail-chip">{{inspectedHindrance.sourceLabel}}</span>
+                        {{#if inspectedHindrance.alreadyAdded}}<span class="st-detail-chip complete">Adicionada</span>{{/if}}
+                      </div>
+                    </div>
+                    <div class="st-builder-btn-pair">
+                      {{#if inspectedHindrance.canMinor}}
+                        <button type="button" class="st-btn st-btn-xs" data-action="addHindrance" data-id="{{inspectedHindrance.id}}" data-major="false">+ Menor (1 pt)</button>
+                      {{/if}}
+                      {{#if inspectedHindrance.canMajor}}
+                        <button type="button" class="st-btn st-btn-xs st-btn-accent" data-action="addHindrance" data-id="{{inspectedHindrance.id}}" data-major="true">+ Maior (2 pts)</button>
+                      {{/if}}
+                      {{#if inspectedHindrance.alreadyAdded}}
+                        <span class="st-badge is-complete">Já Adicionada</span>
+                      {{/if}}
+                    </div>
+                  </div>
+                  <div class="st-rich-desc">
+                    {{#if inspectedHindrance.descriptionHtml}}
+                      {{{inspectedHindrance.descriptionHtml}}}
+                    {{else}}
+                      <p class="st-muted">Sem descrição detalhada.</p>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <div class="st-empty">Selecione uma complicação na lista para ver os detalhes completos.</div>
+                {{/if}}
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isAttributesStep}}
+            <div class="st-alert st-alert-info">
+              Distribua todos os pontos de Atributo disponíveis: <strong>{{budgets.remainingAttributesPoints}}</strong> / {{budgets.maxAttributesPoints}} restante(s).
+            </div>
+            <div class="st-builder-attrs-grid">
+              {{#each attributes}}
+                <div class="st-builder-card st-attr-card">
+                  <strong>{{this.label}}</strong>
+                  <div class="st-builder-die-val">{{this.die}}</div>
+                  {{#if this.raceNote}}<span class="st-badge st-badge-gold">{{this.raceNote}}</span>{{/if}}
+                  <div class="st-rule-desc">{{this.desc}}</div>
+                  <div class="st-builder-btn-pair">
+                    <button type="button" class="st-btn-xs" data-action="adjustAttr" data-attr="{{this.key}}" data-delta="-1" {{#unless this.canDec}}disabled title="No mínimo permitido"{{/unless}}>-</button>
+                    <button type="button" class="st-btn-xs" data-action="adjustAttr" data-attr="{{this.key}}" data-delta="1" {{#unless this.canInc}}disabled title="Sem pontos de atributo ou no máximo"{{/unless}}>+</button>
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          {{/if}}
+
+          {{#if isSkillsStep}}
+            <div class="st-skills-layout">
+              <div class="st-builder-pane">
+                <h4>Minhas Perícias (Restantes: {{budgets.remainingSkillsPoints}})</h4>
+                <div class="st-builder-scroll-pane st-tall-scroll">
+                  {{#each currentSkills}}
+                    <div class="st-builder-row {{#if this.isInspected}}is-inspected{{/if}}">
+                      <button type="button" class="st-row-link" data-action="inspectItem" data-type="skill" data-key="{{this.key}}">
+                        <strong>{{this.name}}</strong> <span class="st-muted">({{this.linkedLabel}})</span> · <strong>{{this.die}}</strong>
+                      </button>
+                      <div class="st-builder-btn-pair">
+                        <button type="button" class="st-btn-xs" data-action="adjustSkill" data-name="{{this.name}}" data-delta="-1" {{#unless this.canDec}}disabled title="Mínimo d4 para perícia básica"{{/unless}}>-</button>
+                        <button type="button" class="st-btn-xs" data-action="adjustSkill" data-name="{{this.name}}" data-delta="1" {{#unless this.canInc}}disabled title="Pontos de perícia insuficientes ou d12 atingido"{{/unless}}>+{{#if this.nextCost}} ({{this.nextCost}}){{/if}}</button>
+                        {{#if this.canRemove}}<button type="button" class="st-btn-xs" data-action="removeSkill" data-name="{{this.name}}" title="Remover perícia">×</button>{{/if}}
+                      </div>
+                    </div>
+                  {{/each}}
+                  {{#if fixedUnskilledSkill}}
+                    <div class="st-builder-row is-fixed {{#if fixedUnskilledSkill.isInspected}}is-inspected{{/if}}" data-role="fixed-unskilled-skill">
+                      <button type="button" class="st-row-link" data-action="inspectItem" data-type="skill" data-key="{{fixedUnskilledSkill.key}}">
+                        <strong>{{fixedUnskilledSkill.name}}</strong> <span class="st-muted">({{fixedUnskilledSkill.linkedLabel}})</span> · <strong>{{fixedUnskilledSkill.die}}</strong>
+                      </button>
+                      <div class="st-builder-btn-pair">
+                        <span class="st-badge st-badge-fixed" title="Presente em todas as fichas. Não pode ser comprada, melhorada nem piorada.">Fixa · 0 pt</span>
+                      </div>
+                    </div>
+                  {{/if}}
+                </div>
+              </div>
+
+              <div class="st-builder-pane">
+                <input type="search" class="st-input" data-filter="skill" value="{{filters.skill}}" placeholder="Buscar nova perícia..." />
+                <div class="st-master-list st-tall-scroll">
+                  {{#each availableSkills}}
+                    <button type="button"
+                            class="st-master-item {{#if this.isInspected}}is-inspected{{/if}}"
+                            data-action="inspectItem"
+                            data-type="skill"
+                            data-key="{{this.key}}">
+                      <div class="st-master-item-top">
+                        <span class="st-master-item-title">{{this.name}}</span>
+                        <span class="st-master-item-badges">
+                          <span class="st-badge">{{this.linkedAttr}}</span>
+                          <span class="st-badge">{{this.buyCost}} pt</span>
+                        </span>
+                      </div>
+                      {{#if this.shortDesc}}<div class="st-master-item-sub">{{this.shortDesc}}</div>{{/if}}
+                    </button>
+                  {{else}}
+                    <div class="st-empty">Nenhuma perícia disponível para este filtro.</div>
+                  {{/each}}
+                </div>
+              </div>
+
+              <div class="st-detail-pane">
+                {{#if inspectedSkill}}
+                  <div class="st-detail-header">
+                    <div>
+                      <h3 class="st-detail-title">{{inspectedSkill.name}}</h3>
+                      <div class="st-detail-badges">
+                        <span class="st-detail-chip accent">Atributo: {{inspectedSkill.linkedAttr}}</span>
+                        <span class="st-detail-chip">{{inspectedSkill.sourceLabel}}</span>
+                        {{#if inspectedSkill.owned}}<span class="st-detail-chip complete">Atual: {{inspectedSkill.currentDie}}</span>{{/if}}
+                        {{#if inspectedSkill.isFixed}}<span class="st-detail-chip">Fixa em todas as fichas</span>{{/if}}
+                        {{#if inspectedSkill.isCore}}<span class="st-detail-chip">Perícia Básica</span>{{/if}}
+                      </div>
+                    </div>
+                    {{#unless inspectedSkill.owned}}
+                      <button type="button"
+                              class="st-btn st-btn-accent"
+                              data-action="addSkill"
+                              data-name="{{inspectedSkill.name}}"
+                              {{#unless inspectedSkill.canBuy}}disabled title="Pontos de perícia insuficientes"{{/unless}}>
+                        <i class="fa-solid fa-plus"></i> Comprar d4 ({{inspectedSkill.buyCost}} pt)
+                      </button>
+                    {{/unless}}
+                  </div>
+                  <div class="st-rich-desc">
+                    {{#if inspectedSkill.descriptionHtml}}
+                      {{{inspectedSkill.descriptionHtml}}}
+                    {{else}}
+                      <p class="st-muted">Sem descrição detalhada no compêndio.</p>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <div class="st-empty">Clique em qualquer perícia para ver seu atributo ligado e descrição completa.</div>
+                {{/if}}
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isEdgesStep}}
+            <div class="st-builder-pane st-compact-top">
+              <div class="st-detail-header">
+                <h4>Vantagens Escolhidas ({{budgets.spentEdges}} / {{budgets.maxEdges}})</h4>
+                {{#if hasArcane}}
+                  <div class="st-inline-actions">
+                    <span class="st-badge {{#if powersComplete}}is-complete{{else}}st-badge-gold{{/if}}">
+                      {{abNamesLabel}}: {{powersCount}} / {{maxPowers}} poderes
+                    </span>
+                    <button type="button" class="st-btn st-btn-xs st-btn-accent" data-action="goToPowersStep">
+                      <i class="fa-solid fa-wand-sparkles"></i> Escolher Poderes →
+                    </button>
+                  </div>
+                {{/if}}
+              </div>
+              <div class="st-chip-wrap">
+                {{#each selectedEdges}}
+                  <span class="st-selected-chip {{#unless this.choiceValid}}is-warning{{/unless}}">
+                    <button type="button" class="st-chip-link" data-action="inspectItem" data-type="edge" data-key="{{this.name}}">
+                      <strong>{{this.name}}</strong>
+                      {{#if this.fromRace}} <span class="st-muted">(Racial)</span>{{/if}}
+                      {{#if this.summaryHint}} <span class="st-muted">({{this.summaryHint}})</span>{{/if}}
+                    </button>
+                    {{#unless this.fromRace}}
+                      <button type="button" class="st-chip-remove" data-action="removeEdge" data-index="{{this.index}}" title="Remover vantagem">×</button>
+                    {{/unless}}
+                  </span>
+                {{else}}
+                  <span class="st-muted">Nenhuma vantagem selecionada ainda.</span>
+                {{/each}}
+              </div>
+              {{#each selectedEdges}}
+                {{#if this.isSignatureWeapon}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title">
+                      <i class="fa-solid fa-crosshairs"></i>
+                      <strong>{{this.name}} — Seleção Obrigatória:</strong>
+                    </div>
+                    <div class="st-edge-choice-controls">
+                      {{#if this.invWeapons.length}}
+                        <select class="st-select st-select-compact" data-edge-choice="weaponSelect" data-instance-id="{{this.instanceId}}">
+                          <option value="">-- Arma do inventário --</option>
+                          {{#each this.invWeapons}}
+                            <option value="{{this.name}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                          {{/each}}
+                        </select>
+                      {{/if}}
+                      <input type="text"
+                             class="st-input st-edge-weapon-input"
+                             data-edge-choice="weapon"
+                             data-instance-id="{{this.instanceId}}"
+                             value="{{this.weaponChoice}}"
+                             placeholder="Nome da arma (ex: Colt Peacemaker .45)" />
+                      <select class="st-select st-select-compact" data-edge-choice="skill" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Perícia da Arma (d8+) --</option>
+                        {{#each this.weaponSkills}}
+                          <option value="{{this.skill}}" {{#if this.selected}}selected{{/if}} {{#unless this.met}}disabled{{/unless}}>
+                            {{this.skill}} ({{this.dieLabel}}{{#unless this.met}} — exige d8+{{/unless}})
+                          </option>
+                        {{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isOracle}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-eye"></i> <strong>{{this.name}} — Mistério Obrigatório:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="oracleMystery" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha um Mistério --</option>
+                        {{#each this.oracleMysteryOptions}}
+                          <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                        {{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isScholar}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-graduation-cap"></i> <strong>{{this.name}} — Escolha 2 Perícias (+2):</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="arraySkill0" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- 1ª Perícia --</option>
+                        {{#each this.scholarSkill0Options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                      <select class="st-select st-select-compact" data-edge-choice="arraySkill1" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- 2ª Perícia --</option>
+                        {{#each this.scholarSkill1Options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isLanguages}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-language"></i> <strong>{{this.name}} — Escolha 2 Idiomas Adicionais:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="arraySkill0" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- 1º Idioma --</option>
+                        {{#each this.language0Options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                      <select class="st-select st-select-compact" data-edge-choice="arraySkill1" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- 2º Idioma --</option>
+                        {{#each this.language1Options}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isExpert}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-award"></i> <strong>{{this.name}} — Perícia de Especialidade:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="singleChoice" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha a Perícia --</option>
+                        {{#each this.singleSkillOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isFavoredEnemy}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-skull"></i> <strong>{{this.name}} — Tipo de Inimigo:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="singleChoice" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha o Inimigo --</option>
+                        {{#each this.enemyOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isFavoredTerrain}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-mountain-sun"></i> <strong>{{this.name}} — Terreno Favorecido:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="singleChoice" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha o Terreno --</option>
+                        {{#each this.terrainOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isSignatureGearWeapon}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-shield-halved"></i> <strong>{{this.name}} — Arma Registrada:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="singleChoice" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha a Arma --</option>
+                        {{#each this.gearWeaponOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isPatronSpirit}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}">
+                    <div class="st-edge-choice-title"><i class="fa-solid fa-feather-pointed"></i> <strong>{{this.name}} — Espírito Patrono:</strong></div>
+                    <div class="st-edge-choice-controls">
+                      <select class="st-select st-select-compact" data-edge-choice="singleChoice" data-instance-id="{{this.instanceId}}">
+                        <option value="">-- Escolha o Patrono --</option>
+                        {{#each this.patronOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                      </select>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isCompanionCreature}}
+                  <div class="st-edge-choice-box">
+                    <div class="st-edge-choice-title">
+                      <i class="fa-solid fa-paw"></i>
+                      <strong>{{this.name}}:</strong>
+                      <span>{{#if this.companionName}}{{this.companionName}}{{else}}Nenhum companheiro escolhido{{/if}}</span>
+                    </div>
+                    <div class="st-edge-choice-controls">
+                      <button type="button" class="st-btn-xs st-btn-accent" data-action="openCompanionPicker" data-instance-id="{{this.instanceId}}">
+                        <i class="fa-solid fa-paw"></i> {{#if this.companionName}}Trocar Companheiro{{else}}Escolher Companheiro / Animal{{/if}}
+                      </button>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isFollowers}}
+                  <div class="st-edge-choice-box">
+                    <div class="st-edge-choice-title">
+                      <i class="fa-solid fa-users"></i>
+                      <strong>{{this.name}}:</strong>
+                      <span>{{#if this.followersCount}}{{this.followersCount}} Seguidores gerados{{else}}Nenhum seguidor gerado{{/if}}</span>
+                    </div>
+                    <div class="st-edge-choice-controls">
+                      <button type="button" class="st-btn-xs st-btn-accent" data-action="generateFollowers" data-instance-id="{{this.instanceId}}">
+                        <i class="fa-solid fa-users"></i> {{#if this.followersCount}}Regerar 5 Seguidores{{else}}Gerar 5 Seguidores{{/if}}
+                      </button>
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isVeteranCard}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}" data-role="veteran-card-box">
+                    <div class="st-edge-choice-title">
+                      <i class="fa-solid fa-clover"></i>
+                      <strong>{{this.name}}:</strong>
+                      {{#if this.veteranHasResult}}
+                        <span class="st-badge st-badge-gold">{{this.veteranCardLabel}} — {{this.veteranOutcomeName}}</span>
+                      {{else}}
+                        <span class="st-muted">Carta do Baralho de Ação pendente</span>
+                      {{/if}}
+                    </div>
+                    {{#if this.veteranHasResult}}
+                      <div class="st-veteran-box-meta">
+                        <span>{{this.veteranOutcomeDesc}}</span>
+                        <div class="st-veteran-effects-row">
+                          {{#if this.veteranHindranceSummary}}
+                            <span class="st-badge st-badge-warn"><i class="fa-solid fa-scale-balanced"></i> {{this.veteranHindranceSummary}}</span>
+                          {{/if}}
+                          <span class="st-badge"><i class="fa-solid fa-angles-up"></i> +4 Progressos (etapa 9. Avanços)</span>
+                        </div>
+                      </div>
+                    {{/if}}
+                    <div class="st-edge-choice-controls">
+                      {{#if this.veteranNeedsMentalMinorChoice}}
+                        <select class="st-select st-select-compact" data-edge-choice="veteranMentalMinorHindrance" data-instance-id="{{this.instanceId}}">
+                          <option value="">-- Escolha a Complicação Menor mental --</option>
+                          {{#each this.mentalMinorHindranceOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                        </select>
+                      {{/if}}
+                      {{#if this.veteranHasResult}}
+                        <button type="button" class="st-btn-xs st-btn-accent" data-action="reviewVeteranResult" data-kind="card" data-instance-id="{{this.instanceId}}" data-edge-name="{{this.name}}">
+                          <i class="fa-solid fa-clone"></i> Ver Carta &amp; Resultado
+                        </button>
+                      {{else}}
+                        <button type="button" class="st-btn-xs st-btn-accent" data-action="drawVeteranResult" data-kind="card" data-instance-id="{{this.instanceId}}" data-edge-name="{{this.name}}">
+                          <i class="fa-solid fa-clone"></i> Sortear Carta Agora
+                        </button>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{/if}}
+                {{#if this.isVeteranHorror}}
+                  <div class="st-edge-choice-box {{#unless this.choiceValid}}is-pending{{/unless}}" data-role="veteran-horror-box">
+                    <div class="st-edge-choice-title">
+                      <i class="fa-solid fa-dice-d20"></i>
+                      <strong>{{this.name}}:</strong>
+                      {{#if this.veteranHasResult}}
+                        <span class="st-badge st-badge-gold">{{this.veteranRollLabel}} — {{this.veteranOutcomeName}}</span>
+                      {{else}}
+                        <span class="st-muted">Rolagem 1d20 pendente</span>
+                      {{/if}}
+                    </div>
+                    {{#if this.veteranHasResult}}
+                      <div class="st-veteran-box-meta">
+                        <span>{{this.veteranOutcomeDesc}}</span>
+                        <div class="st-veteran-effects-row">
+                          {{#if this.veteranHindranceSummary}}
+                            <span class="st-badge st-badge-warn"><i class="fa-solid fa-scale-balanced"></i> {{this.veteranHindranceSummary}}</span>
+                          {{/if}}
+                          <span class="st-badge"><i class="fa-solid fa-angles-up"></i> +4 Progressos (etapa 9. Avanços)</span>
+                        </div>
+                      </div>
+                    {{/if}}
+                    <div class="st-edge-choice-controls">
+                      {{#if this.veteranNeedsMajorChoice}}
+                        <select class="st-select st-select-compact" data-edge-choice="veteranMajorHindrance" data-instance-id="{{this.instanceId}}">
+                          <option value="">-- Escolha a Complicação Maior obrigatória --</option>
+                          {{#each this.majorHindranceOptions}}<option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+                        </select>
+                      {{/if}}
+                      {{#if this.veteranHasResult}}
+                        <button type="button" class="st-btn-xs st-btn-accent" data-action="reviewVeteranResult" data-kind="horror" data-instance-id="{{this.instanceId}}" data-edge-name="{{this.name}}">
+                          <i class="fa-solid fa-dice-d20"></i> Ver Resultado 1d20
+                        </button>
+                      {{else}}
+                        <button type="button" class="st-btn-xs st-btn-accent" data-action="drawVeteranResult" data-kind="horror" data-instance-id="{{this.instanceId}}" data-edge-name="{{this.name}}">
+                          <i class="fa-solid fa-dice-d20"></i> Rolar 1d20 Agora
+                        </button>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{/if}}
+              {{/each}}
+            </div>
+
+            <div class="st-toolbar">
+              <input type="search" class="st-input" data-filter="edge" value="{{filters.edge}}" placeholder="Buscar vantagem por nome, requisito ou descrição..." />
+              <label class="st-checkbox-row"><input type="checkbox" data-role="edge-met-only" {{#if filters.edgeMetOnly}}checked{{/if}} /> Só elegíveis</label>
+            </div>
+
+            <div class="st-master-detail">
+              <div class="st-master-list">
+                {{#each edges}}
+                  <button type="button"
+                          class="st-master-item {{#if this.isInspected}}is-inspected{{/if}} {{#if this.owned}}is-selected{{/if}} {{#unless this.reqValid}}is-unmet{{/unless}}"
+                          data-action="inspectItem"
+                          data-type="edge"
+                          data-key="{{this.key}}">
+                    <div class="st-master-item-top">
+                      <span class="st-master-item-title">
+                        {{#if this.owned}}✓ {{else}}{{#if this.reqValid}}• {{else}}⚠ {{/if}}{{/if}}{{this.name}}
+                      </span>
+                      <span class="st-master-item-badges">
+                        <span class="st-badge">{{this.rankLabel}}</span>
+                        {{#if this._worldPrioritized}}<span class="st-badge st-badge-gold">Mundo</span>{{/if}}
+                        <span class="st-badge">{{this.source}}</span>
+                      </span>
+                    </div>
+                    {{#if this.reqSummary}}<div class="st-master-item-sub">Req: {{this.reqSummary}}</div>{{/if}}
+                    {{#unless this.reqValid}}<div class="st-text-error">{{this.reqReason}}</div>{{/unless}}
+                  </button>
+                {{else}}
+                  <div class="st-empty">Nenhuma vantagem encontrada com este filtro.</div>
+                {{/each}}
+              </div>
+
+              <div class="st-detail-pane">
+                {{#if inspectedEdge}}
+                  <div class="st-detail-header">
+                    <div>
+                      <h3 class="st-detail-title">{{inspectedEdge.name}}</h3>
+                      <div class="st-detail-badges">
+                        <span class="st-detail-chip accent">{{inspectedEdge.categoryLabel}}</span>
+                        <span class="st-detail-chip">{{inspectedEdge.rankLabel}}</span>
+                        <span class="st-detail-chip">{{inspectedEdge.sourceLabel}}</span>
+                        {{#if inspectedEdge.isOncePerRank}}<span class="st-detail-chip">1× / Estágio</span>{{/if}}
+                        {{#if inspectedEdge.owned}}
+                          <span class="st-detail-chip complete">Adicionada</span>
+                        {{else}}
+                          {{#unless inspectedEdge.reqValid}}<span class="st-detail-chip danger">Requisitos Pendentes</span>{{/unless}}
+                        {{/if}}
+                      </div>
+                    </div>
+                    <button type="button"
+                            class="st-btn st-btn-accent"
+                            data-action="addEdge"
+                            data-id="{{inspectedEdge.id}}"
+                            {{#unless inspectedEdge.canAdd}}disabled title="{{inspectedEdge.reqReason}}"{{/unless}}>
+                      {{#if inspectedEdge.owned}}<i class="fa-solid fa-check"></i> Já Adicionada{{else}}<i class="fa-solid fa-plus"></i> Adicionar Vantagem{{/if}}
+                    </button>
+                  </div>
+
+                  {{#if inspectedEdge.reqSummary}}
+                    <div class="st-detail-meta"><strong>Requisitos:</strong> {{inspectedEdge.reqSummary}}</div>
+                  {{/if}}
+                  {{#unless inspectedEdge.reqValid}}
+                    <div class="st-alert st-alert-error">{{inspectedEdge.reqReason}}</div>
+                  {{/unless}}
+                  {{#if inspectedEdge.isArcaneGrant}}
+                    <div class="st-alert st-alert-info">
+                      <i class="fa-solid fa-wand-sparkles"></i> {{inspectedEdge.grantHint}}
+                    </div>
+                  {{/if}}
+
+                  <div class="st-rich-desc">
+                    {{#if inspectedEdge.descriptionHtml}}
+                      {{{inspectedEdge.descriptionHtml}}}
+                    {{else}}
+                      <p class="st-muted">Sem descrição detalhada no compêndio.</p>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <div class="st-empty">Selecione uma vantagem na lista para ver requisitos e descrição completa.</div>
+                {{/if}}
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isPowersStep}}
+            {{#unless hasArcane}}
+              <div class="st-alert st-alert-error">
+                Nenhum Antecedente Arcano ou Poderes Místicos ativo. Esta etapa é ignorada automaticamente para personagens sem poderes.
+              </div>
+            {{else}}
+              <div class="st-builder-pane st-compact-top">
+                <div class="st-detail-header">
+                  <div>
+                    <h4>Poderes Iniciais ({{powersCount}} / {{maxPowers}} escolhidos)</h4>
+                    <span class="st-muted">Antecedente(s): <strong>{{abNamesLabel}}</strong> · Obrigatório completar antes de avançar.</span>
+                  </div>
+                  <span class="st-badge {{#if powersComplete}}is-complete{{else}}st-badge-gold{{/if}}">
+                    {{#if powersComplete}}✓ Seleção Completa{{else}}Falta(m) {{remainingPowers}}{{/if}}
+                  </span>
+                </div>
+
+                {{#if hasMissingMandatory}}
+                  <div class="st-alert st-alert-error st-mandatory-bar">
+                    <span><i class="fa-solid fa-triangle-exclamation"></i> <strong>Poderes Obrigatórios pendentes:</strong> {{missingMandatoryLabel}}</span>
+                    <button type="button" class="st-btn st-btn-xs st-btn-accent" data-action="autoAddMandatoryPowers">
+                      <i class="fa-solid fa-wand-sparkles"></i> Auto-adicionar Obrigatório(s)
+                    </button>
+                  </div>
+                {{/if}}
+
+                <div class="st-chip-wrap">
+                  {{#each selectedPowerItems}}
+                    <span class="st-selected-chip">
+                      <button type="button" class="st-chip-link" data-action="inspectItem" data-type="power" data-key="{{this.key}}">
+                        <strong>{{this.name}}</strong> <span class="st-muted">({{this.ppLabel}} PP)</span>
+                      </button>
+                      <button type="button" class="st-chip-remove" data-action="removePower" data-index="{{this.index}}" title="Remover poder">×</button>
+                    </span>
+                  {{else}}
+                    <span class="st-muted">Nenhum poder escolhido ainda. Selecione {{maxPowers}} poder(es) abaixo.</span>
+                  {{/each}}
+                </div>
+              </div>
+
+              <div class="st-toolbar">
+                <input type="search" class="st-input" data-filter="power" value="{{filters.power}}" placeholder="Buscar poder por nome, estágio ou descrição..." />
+                <select class="st-select st-select-compact" data-filter="powerRank">
+                  <option value="">Todos os Estágios</option>
+                  {{#each powerRankOptions}}
+                    <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+
+              <div class="st-master-detail">
+                <div class="st-master-list">
+                  {{#each powers}}
+                    <button type="button"
+                            class="st-master-item {{#if this.isInspected}}is-inspected{{/if}} {{#if this.owned}}is-selected{{/if}} {{#unless this.allowed}}is-unmet{{/unless}}"
+                            data-action="inspectItem"
+                            data-type="power"
+                            data-key="{{this.key}}">
+                      <div class="st-master-item-top">
+                        <span class="st-master-item-title">
+                          {{#if this.owned}}✓ {{else}}{{#if this.isMandatory}}★ {{/if}}{{/if}}{{this.name}}
+                        </span>
+                        <span class="st-master-item-badges">
+                          {{#if this.isMandatory}}<span class="st-slot-pill">Obrigatório</span>{{/if}}
+                          <span class="st-badge">{{this.rankLabel}}</span>
+                          <span class="st-badge">{{this.ppLabel}} PP</span>
+                          <span class="st-badge">{{this.source}}</span>
+                        </span>
+                      </div>
+                      <div class="st-master-item-sub">Alcance: {{this.rangeLabel}} · Duração: {{this.durationLabel}}</div>
+                      {{#unless this.allowed}}<div class="st-text-error">{{this.denyReason}}</div>{{/unless}}
+                    </button>
+                  {{else}}
+                    <div class="st-empty">Nenhum poder disponível com este filtro.</div>
+                  {{/each}}
+                </div>
+
+                <div class="st-detail-pane">
+                  {{#if inspectedPower}}
+                    <div class="st-detail-header">
+                      <div>
+                        <h3 class="st-detail-title">{{inspectedPower.name}}</h3>
+                        <div class="st-detail-badges">
+                          <span class="st-detail-chip accent">{{inspectedPower.rankLabel}}</span>
+                          <span class="st-detail-chip">{{inspectedPower.ppLabel}} PP</span>
+                          <span class="st-detail-chip">Alcance: {{inspectedPower.rangeLabel}}</span>
+                          <span class="st-detail-chip">Duração: {{inspectedPower.durationLabel}}</span>
+                          <span class="st-detail-chip">{{inspectedPower.sourceLabel}}</span>
+                          {{#if inspectedPower.isMandatory}}<span class="st-detail-chip accent">Obrigatório</span>{{/if}}
+                          {{#if inspectedPower.owned}}<span class="st-detail-chip complete">Escolhido</span>{{/if}}
+                        </div>
+                      </div>
+                      <button type="button"
+                              class="st-btn st-btn-accent"
+                              data-action="addPower"
+                              data-id="{{inspectedPower.id}}"
+                              data-name="{{inspectedPower.name}}"
+                              {{#unless inspectedPower.canAdd}}disabled title="{{inspectedPower.denyReason}}"{{/unless}}>
+                        {{#if inspectedPower.owned}}<i class="fa-solid fa-check"></i> Escolhido{{else}}<i class="fa-solid fa-plus"></i> Escolher Poder{{/if}}
+                      </button>
+                    </div>
+
+                    {{#unless inspectedPower.allowed}}
+                      <div class="st-alert st-alert-error">{{inspectedPower.denyReason}}</div>
+                    {{/unless}}
+
+                    {{#if inspectedPower.trappingText}}
+                      <div class="st-detail-meta"><strong>Manifestações:</strong> {{inspectedPower.trappingText}}</div>
+                    {{/if}}
+
+                    <div class="st-rich-desc">
+                      {{#if inspectedPower.descriptionHtml}}
+                        {{{inspectedPower.descriptionHtml}}}
+                      {{else}}
+                        <p class="st-muted">Sem descrição detalhada no compêndio.</p>
+                      {{/if}}
+                    </div>
+
+                    {{#if inspectedPower.modifiers.length}}
+                      <div class="st-detail-subcard">
+                        <strong>Modificadores de Poder</strong>
+                        <ul class="st-detail-bullets">
+                          {{#each inspectedPower.modifiers}}
+                            <li><strong>{{this.name}}{{#if this.cost}} (+{{this.cost}} PP){{/if}}:</strong> {{this.desc}}</li>
+                          {{/each}}
+                        </ul>
+                      </div>
+                    {{/if}}
+                  {{else}}
+                    <div class="st-empty">Selecione um poder na lista para ver PP, alcance, manifestações, modificadores e descrição.</div>
+                  {{/if}}
+                </div>
+              </div>
+            {{/unless}}
+          {{/if}}
+
+          {{#if isEquipmentStep}}
+            <div class="st-builder-pane st-compact-top">
+              <div class="st-detail-header">
+                <h4>Meu Inventário ({{ownedEquipment.length}}) · Gasto: {{char.goldSpent}} · Restante: {{budgets.remainingGold}} {{cfg.currencySymbol}}</h4>
+              </div>
+              <div class="st-owned-equip-strip">
+                {{#each ownedEquipment}}
+                  <div class="st-selected-chip">
+                    <button type="button" class="st-chip-link" data-action="inspectItem" data-type="equipment" data-key="{{this.key}}">
+                      <strong>{{this.name}}</strong> <span class="st-muted">({{this.status}} · {{this.price}} {{../cfg.currencySymbol}})</span>
+                    </button>
+                    <button type="button" class="st-btn-xs" data-action="toggleEquipStatus" data-index="{{this.index}}" title="Alternar estado (carregado / equipado / guardado)">Estado</button>
+                    <button type="button" class="st-chip-remove" data-action="removeEquipment" data-index="{{this.index}}" title="Vender item">×</button>
+                  </div>
+                {{else}}
+                  <span class="st-muted">Nenhum item comprado ainda.</span>
+                {{/each}}
+              </div>
+            </div>
+
+            <div class="st-toolbar">
+              <input type="search" class="st-input" data-filter="equipment" value="{{filters.equipment}}" placeholder="Buscar arma, armadura, escudo, equipamento ou veículo..." />
+              <div class="st-pills">
+                {{#each equipCategories}}
+                  <button type="button"
+                          class="st-pill {{#if this.active}}active{{/if}}"
+                          data-action="setEquipCategory"
+                          data-cat="{{this.id}}">
+                    {{this.label}} <span class="cnt">{{this.count}}</span>
+                  </button>
+                {{/each}}
+              </div>
+            </div>
+
+            <div class="st-master-detail">
+              <div class="st-master-list">
+                {{#each shopEquipment}}
+                  <button type="button"
+                          class="st-master-item {{#if this.isInspected}}is-inspected{{/if}}"
+                          data-action="inspectItem"
+                          data-type="equipment"
+                          data-key="{{this.key}}">
+                    <div class="st-master-item-top">
+                      <span class="st-master-item-title">{{this.name}}</span>
+                      <span class="st-master-item-badges">
+                        <span class="st-badge">{{this.equipCat}}</span>
+                        <span class="st-badge st-badge-gold">{{this.unitPrice}} {{../cfg.currencySymbol}}</span>
+                        <span class="st-badge">{{this.source}}</span>
+                      </span>
+                    </div>
+                    {{#if this.shortDesc}}<div class="st-master-item-sub">{{this.shortDesc}}</div>{{/if}}
+                  </button>
+                {{else}}
+                  <div class="st-empty">Nenhum equipamento encontrado para este filtro/categoria.</div>
+                {{/each}}
+              </div>
+
+              <div class="st-detail-pane">
+                {{#if inspectedEquipment}}
+                  <div class="st-detail-header">
+                    <div>
+                      <h3 class="st-detail-title">{{inspectedEquipment.name}}</h3>
+                      <div class="st-detail-badges">
+                        <span class="st-detail-chip accent">{{inspectedEquipment.equipCat}}</span>
+                        <span class="st-detail-chip accent">{{inspectedEquipment.unitPrice}} {{cfg.currencySymbol}}{{#if inspectedEquipment.discounted}} (Mixuruca -50%){{/if}}</span>
+                        <span class="st-detail-chip">{{inspectedEquipment.sourceLabel}}</span>
+                      </div>
+                    </div>
+                    <button type="button"
+                            class="st-btn st-btn-accent"
+                            data-action="buyEquipment"
+                            data-id="{{inspectedEquipment.id}}"
+                            {{#unless inspectedEquipment.canBuy}}disabled title="Fundos insuficientes"{{/unless}}>
+                      <i class="fa-solid fa-cart-plus"></i> Comprar ({{inspectedEquipment.unitPrice}} {{cfg.currencySymbol}})
+                    </button>
+                  </div>
+
+                  {{#if inspectedEquipment.stats.length}}
+                    <div class="st-stats-grid">
+                      {{#each inspectedEquipment.stats}}
+                        <span class="st-detail-chip"><strong>{{this.label}}:</strong> {{this.value}}</span>
+                      {{/each}}
+                    </div>
+                  {{/if}}
+
+                  <div class="st-rich-desc">
+                    {{#if inspectedEquipment.descriptionHtml}}
+                      {{{inspectedEquipment.descriptionHtml}}}
+                    {{else}}
+                      <p class="st-muted">Sem descrição detalhada no compêndio.</p>
+                    {{/if}}
+                  </div>
+                {{else}}
+                  <div class="st-empty">Selecione um equipamento na loja para ver atributos, estatísticas e descrição completa.</div>
+                {{/if}}
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if isAdvancesStep}}
+            {{#if hasRequiredAdvances}}
+              <div class="st-alert {{#if remainingRequiredAdvances}}st-alert-error{{else}}st-alert-info{{/if}}">
+                <strong>Progressos Iniciais (Mundo / Veterano):</strong> {{appliedAdvances.length}} / {{budgets.requiredAdvances}} aplicados{{#if remainingRequiredAdvances}} — escolha mais {{remainingRequiredAdvances}} abaixo{{else}} ✓ Completo{{/if}}.
+              </div>
+            {{/if}}
+
+            {{#if budgets.validation.errors.length}}
+              <div class="st-alert st-alert-error">
+                <strong>Validação SWADEtools:</strong>
+                <ul>{{#each budgets.validation.errors}}<li>{{this}}</li>{{/each}}</ul>
+              </div>
+            {{else}}
+              <div class="st-alert st-alert-info">Ficha validada pelo motor SWADEtools (0 erros).</div>
+            {{/if}}
+
+            <div class="st-type-pills">
+              {{#each advanceTypes}}
+                <button type="button" class="st-pill {{#if this.active}}active{{/if}}" data-action="setAdvanceType" data-type="{{this.id}}">{{this.label}}</button>
+              {{/each}}
+              <button type="button" class="st-btn-xs" data-action="addPlannedAdvance" data-apply-now="false" {{#if atMaxRank}}disabled{{/if}}>+ Planejar ({{nextAdvanceStage}})</button>
+              <button type="button" class="st-btn-xs st-btn-accent" data-action="addPlannedAdvance" data-apply-now="true" {{#if atMaxRank}}disabled{{/if}} {{#if atCreationAdvanceCap}}disabled title="Limite exato de progressos iniciais atingido"{{/if}}>Aplicar Agora ({{nextAdvanceStage}})</button>
+            </div>
+
+            <div class="st-builder-picker-host" data-role="remote-advance-picker"></div>
+
+            <div class="st-builder-split">
+              <div class="st-builder-pane">
+                <h4>Avanços Aplicados ({{appliedAdvances.length}})</h4>
+                {{#each appliedAdvances}}
+                  <div class="st-builder-row">
+                    <span>#{{this.displayNumber}} <span class="st-badge">{{this.stageLabel}}</span> — <strong>{{this.name}}</strong></span>
+                    <button type="button" class="st-btn-xs" data-action="revertAdvance" data-id="{{this.id}}" data-index="{{this.index}}">Reverter</button>
+                  </div>
+                {{/each}}
+              </div>
+              <div class="st-builder-pane">
+                <h4>Avanços Planejados ({{plannedList.length}})</h4>
+                {{#each plannedList}}
+                  <div class="st-builder-row">
+                    <div>
+                      <strong>#{{this.advanceNumber}} ({{this.stage}}) — {{this.name}}</strong>
+                      {{#unless this.isValid}}<div class="st-text-error">{{this.invalidReason}}</div>{{/unless}}
+                    </div>
+                    <div class="st-builder-btn-pair">
+                      <button type="button" class="st-btn-xs" data-action="applyNextPlannedAdvance" data-index="{{this.index}}" {{#unless this.isValid}}disabled{{/unless}} {{#if ../atCreationAdvanceCap}}disabled{{/if}}>Aplicar</button>
+                      <button type="button" class="st-btn-xs" data-action="discardPlannedAdvance" data-index="{{this.index}}">Descartar</button>
+                    </div>
+                  </div>
+                {{/each}}
+              </div>
+            </div>
+          {{/if}}
+        </div>
+
+        <footer class="st-builder-footer">
+          <button type="button" class="st-btn" data-action="prevStep" {{#if isFirstStep}}disabled{{/if}}>
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <span class="st-step-hint {{#if canAdvanceStep}}is-valid{{/if}}" data-role="step-validation-hint">
+            {{#if curStepReason}}{{curStepReason}}{{else}}Etapa concluída{{/if}}
+          </span>
+          {{#unless isLastStep}}
+            <button type="button" class="st-btn st-btn-primary" data-action="nextStep" {{#unless canAdvanceStep}}disabled title="{{curStepReason}}"{{/unless}}>
+              Avançar <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          {{else}}
+            <button type="button" class="st-btn st-btn-primary" data-action="saveCharacter" {{#if saving}}disabled{{/if}} {{#unless canSaveCharacter}}disabled title="{{curStepReason}}"{{/unless}}>
+              <i class="fa-solid fa-floppy-disk"></i> {{#if saving}}Salvando...{{else}}Salvar &amp; Sincronizar{{/if}}
+            </button>
+          {{/unless}}
+        </footer>
+      {{/if}}
+    {{/if}}
+  {{/unless}}
+</div>

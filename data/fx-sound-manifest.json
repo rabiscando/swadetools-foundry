@@ -1,0 +1,1948 @@
+{
+  "generatedAt": "2026-12-02T02:40:48.208Z",
+  "jb2aCount": 12488,
+  "eskieCount": 4577,
+  "curatedPresets": {
+    "melee_sword": "jb2a.sword.melee.01.white.0",
+    "melee_greatsword": "jb2a.greatsword.melee.standard.white",
+    "melee_axe": "jb2a.handaxe.melee.standard.white",
+    "melee_dagger": "jb2a.dagger.melee.02.white",
+    "melee_spear": "jb2a.spear.melee.01.white.0",
+    "melee_mace": "jb2a.mace.melee.01.white.0",
+    "melee_club": "jb2a.club.melee.01.white.0",
+    "melee_unarmed": "jb2a.unarmed_strike.magical.01.blue",
+    "melee_claw": "jb2a.claws.200px.red",
+    "melee_bite": "jb2a.bite.200px.red",
+    "range_arrow": "jb2a.arrow.physical.white.01.05ft",
+    "range_bolt": "jb2a.bolt.physical.white.05ft",
+    "range_bullet": "jb2a.bullet.01.orange.05ft",
+    "range_laser": "jb2a.lasershot.blue.05ft",
+    "range_thrown_dagger": "jb2a.dagger.throw.01.white.15ft",
+    "range_thrown_axe": "jb2a.handaxe.throw.01.15ft",
+    "range_thrown_spear": "jb2a.spear.throw.01.15ft",
+    "spell_bolt_fire": "jb2a.fire_bolt.orange.05ft",
+    "spell_bolt_ice": "jb2a.ray_of_frost.blue.05ft",
+    "spell_bolt_lightning": "jb2a.chain_lightning.primary.blue.05ft",
+    "spell_bolt_arcane": "jb2a.eldritch_blast.purple.05ft",
+    "spell_fireball": "jb2a.fireball.explosion.orange",
+    "spell_explosion": "jb2a.explosion.01.orange",
+    "spell_heal": "jb2a.healing_generic.400px.green",
+    "spell_shield": "jb2a.shield.01.loop.blue",
+    "spell_aura_bless": "jb2a.bless.400px.intro.yellow",
+    "spell_darkness": "jb2a.darkness.black",
+    "spell_entangle": "jb2a.entangle.green",
+    "spell_fear": "jb2a.toll_the_dead.green.bell",
+    "spell_cone_fire": "jb2a.burning_hands.01.orange",
+    "spell_telekinesis": "jb2a.gust_of_wind.default",
+    "spell_invisibility": "jb2a.misty_step.01.blue",
+    "spell_teleport": "jb2a.misty_step.01.blue",
+    "spell_stun": "jb2a.markers.stun.purple.01",
+    "spell_summon": "jb2a.magic_signs.circle.02.conjuration.complete.blue",
+    "spell_detect": "jb2a.detect_magic.circle.blue",
+    "spell_dispel": "jb2a.shatter.blue"
+  },
+  "sounds": [
+    {
+      "key": "campfirelargeloop",
+      "file": "assets/fx/sounds/CampFireLargeLoop.ogg"
+    },
+    {
+      "key": "fx_walla_horde_rally_cheers_lrg_01",
+      "file": "assets/fx/sounds/FX_Walla_Horde_Rally_Cheers_LRG_01.ogg"
+    },
+    {
+      "key": "ra_piratetavern2a",
+      "file": "assets/fx/sounds/RA_PirateTavern2A.mp3"
+    },
+    {
+      "key": "taverncrowded",
+      "file": "assets/fx/sounds/TavernCrowded.ogg"
+    },
+    {
+      "key": "adaga_1",
+      "file": "assets/fx/sounds/adaga_1.ogg"
+    },
+    {
+      "key": "adaga_2",
+      "file": "assets/fx/sounds/adaga_2.ogg"
+    },
+    {
+      "key": "adaga_3",
+      "file": "assets/fx/sounds/adaga_3.ogg"
+    },
+    {
+      "key": "armadura_001",
+      "file": "assets/fx/sounds/armadura_001.ogg"
+    },
+    {
+      "key": "armadura_002",
+      "file": "assets/fx/sounds/armadura_002.ogg"
+    },
+    {
+      "key": "armadura_003",
+      "file": "assets/fx/sounds/armadura_003.ogg"
+    },
+    {
+      "key": "armadura_004",
+      "file": "assets/fx/sounds/armadura_004.ogg"
+    },
+    {
+      "key": "armadura_correntes_001",
+      "file": "assets/fx/sounds/armadura_correntes_001.ogg"
+    },
+    {
+      "key": "armadura_correntes_002",
+      "file": "assets/fx/sounds/armadura_correntes_002.ogg"
+    },
+    {
+      "key": "armadura_correntes_003",
+      "file": "assets/fx/sounds/armadura_correntes_003.ogg"
+    },
+    {
+      "key": "armadura_couro_001",
+      "file": "assets/fx/sounds/armadura_couro_001.ogg"
+    },
+    {
+      "key": "armadura_couro_002",
+      "file": "assets/fx/sounds/armadura_couro_002.ogg"
+    },
+    {
+      "key": "armadura_couro_003",
+      "file": "assets/fx/sounds/armadura_couro_003.ogg"
+    },
+    {
+      "key": "armadura_placas_001",
+      "file": "assets/fx/sounds/armadura_placas_001.ogg"
+    },
+    {
+      "key": "armadura_placas_002",
+      "file": "assets/fx/sounds/armadura_placas_002.ogg"
+    },
+    {
+      "key": "ataque_desarmado_001",
+      "file": "assets/fx/sounds/ataque_desarmado_001.ogg"
+    },
+    {
+      "key": "ataque_desarmado_002",
+      "file": "assets/fx/sounds/ataque_desarmado_002.ogg"
+    },
+    {
+      "key": "ataque_desarmado_003",
+      "file": "assets/fx/sounds/ataque_desarmado_003.ogg"
+    },
+    {
+      "key": "ataque_desarmado_004",
+      "file": "assets/fx/sounds/ataque_desarmado_004.ogg"
+    },
+    {
+      "key": "ataque_desarmado_005",
+      "file": "assets/fx/sounds/ataque_desarmado_005.ogg"
+    },
+    {
+      "key": "ataque_desarmado_006",
+      "file": "assets/fx/sounds/ataque_desarmado_006.ogg"
+    },
+    {
+      "key": "ataque_desarmado_007",
+      "file": "assets/fx/sounds/ataque_desarmado_007.ogg"
+    },
+    {
+      "key": "ataque_homem_cc_01",
+      "file": "assets/fx/sounds/ataque_homem_cc_01.ogg"
+    },
+    {
+      "key": "ataque_homem_cc_02",
+      "file": "assets/fx/sounds/ataque_homem_cc_02.ogg"
+    },
+    {
+      "key": "ataque_homem_cc_03",
+      "file": "assets/fx/sounds/ataque_homem_cc_03.ogg"
+    },
+    {
+      "key": "ataque_homem_cc_04",
+      "file": "assets/fx/sounds/ataque_homem_cc_04.ogg"
+    },
+    {
+      "key": "ataque_homem_cc_08",
+      "file": "assets/fx/sounds/ataque_homem_cc_08.ogg"
+    },
+    {
+      "key": "ataque_urso_01",
+      "file": "assets/fx/sounds/ataque_urso_01.ogg"
+    },
+    {
+      "key": "ataque_urso_02",
+      "file": "assets/fx/sounds/ataque_urso_02.ogg"
+    },
+    {
+      "key": "ataque_urso_03",
+      "file": "assets/fx/sounds/ataque_urso_03.ogg"
+    },
+    {
+      "key": "cajado_01",
+      "file": "assets/fx/sounds/cajado_01.ogg"
+    },
+    {
+      "key": "cajado_02",
+      "file": "assets/fx/sounds/cajado_02.ogg"
+    },
+    {
+      "key": "cajado_03",
+      "file": "assets/fx/sounds/cajado_03.ogg"
+    },
+    {
+      "key": "cajado_04",
+      "file": "assets/fx/sounds/cajado_04.ogg"
+    },
+    {
+      "key": "calor_terremoto",
+      "file": "assets/fx/sounds/calor_terremoto.ogg"
+    },
+    {
+      "key": "cast_heal",
+      "file": "assets/fx/sounds/cast_heal.mp3"
+    },
+    {
+      "key": "chicote_001",
+      "file": "assets/fx/sounds/chicote_001.ogg"
+    },
+    {
+      "key": "chicote_002",
+      "file": "assets/fx/sounds/chicote_002.ogg"
+    },
+    {
+      "key": "colher_erva",
+      "file": "assets/fx/sounds/colher_erva.ogg"
+    },
+    {
+      "key": "criatura_pequena",
+      "file": "assets/fx/sounds/criatura_pequena.ogg"
+    },
+    {
+      "key": "cura_001",
+      "file": "assets/fx/sounds/cura_001.ogg"
+    },
+    {
+      "key": "cura_002",
+      "file": "assets/fx/sounds/cura_002.ogg"
+    },
+    {
+      "key": "cura_003",
+      "file": "assets/fx/sounds/cura_003.ogg"
+    },
+    {
+      "key": "cura_area_01",
+      "file": "assets/fx/sounds/cura_area_01.ogg"
+    },
+    {
+      "key": "cura_area_02",
+      "file": "assets/fx/sounds/cura_area_02.ogg"
+    },
+    {
+      "key": "cura_area_03",
+      "file": "assets/fx/sounds/cura_area_03.ogg"
+    },
+    {
+      "key": "cura_natural",
+      "file": "assets/fx/sounds/cura_natural.ogg"
+    },
+    {
+      "key": "desarmar_armadilha_01",
+      "file": "assets/fx/sounds/desarmar_armadilha_01.ogg"
+    },
+    {
+      "key": "desenbanhar",
+      "file": "assets/fx/sounds/desenbanhar.ogg"
+    },
+    {
+      "key": "desmoronar_01",
+      "file": "assets/fx/sounds/desmoronar_01.ogg"
+    },
+    {
+      "key": "desmoronar_02",
+      "file": "assets/fx/sounds/desmoronar_02.ogg"
+    },
+    {
+      "key": "encantamento_01",
+      "file": "assets/fx/sounds/encantamento_01.ogg"
+    },
+    {
+      "key": "encantamento_02",
+      "file": "assets/fx/sounds/encantamento_02.ogg"
+    },
+    {
+      "key": "encantamento_03",
+      "file": "assets/fx/sounds/encantamento_03.ogg"
+    },
+    {
+      "key": "encantamento_04",
+      "file": "assets/fx/sounds/encantamento_04.ogg"
+    },
+    {
+      "key": "encantamento_05",
+      "file": "assets/fx/sounds/encantamento_05.ogg"
+    },
+    {
+      "key": "energia_impacto",
+      "file": "assets/fx/sounds/energia_impacto.ogg"
+    },
+    {
+      "key": "energia_nivel",
+      "file": "assets/fx/sounds/energia_nivel.ogg"
+    },
+    {
+      "key": "escudo_01",
+      "file": "assets/fx/sounds/escudo_01.ogg"
+    },
+    {
+      "key": "escudo_02",
+      "file": "assets/fx/sounds/escudo_02.ogg"
+    },
+    {
+      "key": "escudo_03",
+      "file": "assets/fx/sounds/escudo_03.ogg"
+    },
+    {
+      "key": "espada_001",
+      "file": "assets/fx/sounds/espada_001.ogg"
+    },
+    {
+      "key": "espada_002",
+      "file": "assets/fx/sounds/espada_002.ogg"
+    },
+    {
+      "key": "espada_003",
+      "file": "assets/fx/sounds/espada_003.ogg"
+    },
+    {
+      "key": "espada_004",
+      "file": "assets/fx/sounds/espada_004.ogg"
+    },
+    {
+      "key": "espada_005",
+      "file": "assets/fx/sounds/espada_005.ogg"
+    },
+    {
+      "key": "espada_006",
+      "file": "assets/fx/sounds/espada_006.ogg"
+    },
+    {
+      "key": "espada_curta_01",
+      "file": "assets/fx/sounds/espada_curta_01.ogg"
+    },
+    {
+      "key": "espada_curta_02",
+      "file": "assets/fx/sounds/espada_curta_02.ogg"
+    },
+    {
+      "key": "espada_curta_03",
+      "file": "assets/fx/sounds/espada_curta_03.ogg"
+    },
+    {
+      "key": "espirito_lobo",
+      "file": "assets/fx/sounds/espirito_lobo.ogg"
+    },
+    {
+      "key": "explosao_magica",
+      "file": "assets/fx/sounds/explosao_magica.ogg"
+    },
+    {
+      "key": "flecha",
+      "file": "assets/fx/sounds/flecha.ogg"
+    },
+    {
+      "key": "flecha_eletrica",
+      "file": "assets/fx/sounds/flecha_eletrica.ogg"
+    },
+    {
+      "key": "fogos_de_artificio_01",
+      "file": "assets/fx/sounds/fogos_de_artificio_01.ogg"
+    },
+    {
+      "key": "fogos_de_artificio_02",
+      "file": "assets/fx/sounds/fogos_de_artificio_02.ogg"
+    },
+    {
+      "key": "fogos_de_artificio_03",
+      "file": "assets/fx/sounds/fogos_de_artificio_03.ogg"
+    },
+    {
+      "key": "forja_a",
+      "file": "assets/fx/sounds/forja_a.ogg"
+    },
+    {
+      "key": "forja_b",
+      "file": "assets/fx/sounds/forja_b.ogg"
+    },
+    {
+      "key": "forja_c",
+      "file": "assets/fx/sounds/forja_c.ogg"
+    },
+    {
+      "key": "furia",
+      "file": "assets/fx/sounds/furia.ogg"
+    },
+    {
+      "key": "furia_01",
+      "file": "assets/fx/sounds/furia_01.ogg"
+    },
+    {
+      "key": "fx_lavastream_light03",
+      "file": "assets/fx/sounds/fx_lavastream_light03.ogg"
+    },
+    {
+      "key": "gato",
+      "file": "assets/fx/sounds/gato.ogg"
+    },
+    {
+      "key": "gato_",
+      "file": "assets/fx/sounds/gato_.ogg"
+    },
+    {
+      "key": "grito_zumbi_01",
+      "file": "assets/fx/sounds/grito_zumbi_01.ogg"
+    },
+    {
+      "key": "grito_zumbi_02",
+      "file": "assets/fx/sounds/grito_zumbi_02.ogg"
+    },
+    {
+      "key": "lamina_pesada_001",
+      "file": "assets/fx/sounds/lamina_pesada_001.ogg"
+    },
+    {
+      "key": "lamina_pesada_002",
+      "file": "assets/fx/sounds/lamina_pesada_002.ogg"
+    },
+    {
+      "key": "lamina_pesada_003",
+      "file": "assets/fx/sounds/lamina_pesada_003.ogg"
+    },
+    {
+      "key": "lamina_pesada_004",
+      "file": "assets/fx/sounds/lamina_pesada_004.ogg"
+    },
+    {
+      "key": "lamina_pesada_005",
+      "file": "assets/fx/sounds/lamina_pesada_005.ogg"
+    },
+    {
+      "key": "laser_gun_81720",
+      "file": "assets/fx/sounds/laser-gun-81720.mp3"
+    },
+    {
+      "key": "lobo_ataque_01",
+      "file": "assets/fx/sounds/lobo_ataque_01.ogg"
+    },
+    {
+      "key": "lobo_ataque_02",
+      "file": "assets/fx/sounds/lobo_ataque_02.ogg"
+    },
+    {
+      "key": "lobo_ataque_03",
+      "file": "assets/fx/sounds/lobo_ataque_03.ogg"
+    },
+    {
+      "key": "lobo_rosnado_01",
+      "file": "assets/fx/sounds/lobo_rosnado_01.ogg"
+    },
+    {
+      "key": "lobo_rosnado_02",
+      "file": "assets/fx/sounds/lobo_rosnado_02.ogg"
+    },
+    {
+      "key": "lobo_rosnado_03",
+      "file": "assets/fx/sounds/lobo_rosnado_03.ogg"
+    },
+    {
+      "key": "lobo_uivo_01",
+      "file": "assets/fx/sounds/lobo_uivo_01.ogg"
+    },
+    {
+      "key": "lobo_uivo_02",
+      "file": "assets/fx/sounds/lobo_uivo_02.ogg"
+    },
+    {
+      "key": "magia_001",
+      "file": "assets/fx/sounds/magia_001.ogg"
+    },
+    {
+      "key": "magia_002",
+      "file": "assets/fx/sounds/magia_002.ogg"
+    },
+    {
+      "key": "magia_003",
+      "file": "assets/fx/sounds/magia_003.ogg"
+    },
+    {
+      "key": "magia_004",
+      "file": "assets/fx/sounds/magia_004.ogg"
+    },
+    {
+      "key": "magia_005",
+      "file": "assets/fx/sounds/magia_005.ogg"
+    },
+    {
+      "key": "magia_006",
+      "file": "assets/fx/sounds/magia_006.ogg"
+    },
+    {
+      "key": "magia_007",
+      "file": "assets/fx/sounds/magia_007.ogg"
+    },
+    {
+      "key": "magia_008",
+      "file": "assets/fx/sounds/magia_008.ogg"
+    },
+    {
+      "key": "magia_009",
+      "file": "assets/fx/sounds/magia_009.ogg"
+    },
+    {
+      "key": "magia_010",
+      "file": "assets/fx/sounds/magia_010.ogg"
+    },
+    {
+      "key": "magia_011",
+      "file": "assets/fx/sounds/magia_011.ogg"
+    },
+    {
+      "key": "magia_aben_oar_01",
+      "file": "assets/fx/sounds/magia_abençoar_01.ogg"
+    },
+    {
+      "key": "magia_aben_oar_02",
+      "file": "assets/fx/sounds/magia_abençoar_02.ogg"
+    },
+    {
+      "key": "magia_aben_oar_03",
+      "file": "assets/fx/sounds/magia_abençoar_03.ogg"
+    },
+    {
+      "key": "magia_agua_01",
+      "file": "assets/fx/sounds/magia_agua_01.ogg"
+    },
+    {
+      "key": "magia_agua_02",
+      "file": "assets/fx/sounds/magia_agua_02.ogg"
+    },
+    {
+      "key": "magia_agua_03",
+      "file": "assets/fx/sounds/magia_agua_03.ogg"
+    },
+    {
+      "key": "magia_agua_04",
+      "file": "assets/fx/sounds/magia_agua_04.ogg"
+    },
+    {
+      "key": "magia_agua_05",
+      "file": "assets/fx/sounds/magia_agua_05.ogg"
+    },
+    {
+      "key": "magia_ajuda",
+      "file": "assets/fx/sounds/magia_ajuda.ogg"
+    },
+    {
+      "key": "magia_banir_01",
+      "file": "assets/fx/sounds/magia_banir_01.ogg"
+    },
+    {
+      "key": "magia_banir_02",
+      "file": "assets/fx/sounds/magia_banir_02.ogg"
+    },
+    {
+      "key": "magia_banir_03",
+      "file": "assets/fx/sounds/magia_banir_03.ogg"
+    },
+    {
+      "key": "magia_banir_04",
+      "file": "assets/fx/sounds/magia_banir_04.ogg"
+    },
+    {
+      "key": "magia_banir_05",
+      "file": "assets/fx/sounds/magia_banir_05.ogg"
+    },
+    {
+      "key": "magia_divina_01",
+      "file": "assets/fx/sounds/magia_divina_01.ogg"
+    },
+    {
+      "key": "magia_divina_02",
+      "file": "assets/fx/sounds/magia_divina_02.ogg"
+    },
+    {
+      "key": "magia_divina_03",
+      "file": "assets/fx/sounds/magia_divina_03.ogg"
+    },
+    {
+      "key": "magia_divina_04",
+      "file": "assets/fx/sounds/magia_divina_04.ogg"
+    },
+    {
+      "key": "magia_divina_05",
+      "file": "assets/fx/sounds/magia_divina_05.ogg"
+    },
+    {
+      "key": "magia_divina_06",
+      "file": "assets/fx/sounds/magia_divina_06.ogg"
+    },
+    {
+      "key": "magia_divina_07",
+      "file": "assets/fx/sounds/magia_divina_07.ogg"
+    },
+    {
+      "key": "magia_divina_08",
+      "file": "assets/fx/sounds/magia_divina_08.ogg"
+    },
+    {
+      "key": "magia_divina_09",
+      "file": "assets/fx/sounds/magia_divina_09.ogg"
+    },
+    {
+      "key": "magia_eletrica_01",
+      "file": "assets/fx/sounds/magia_eletrica_01.ogg"
+    },
+    {
+      "key": "magia_eletrica_02",
+      "file": "assets/fx/sounds/magia_eletrica_02.ogg"
+    },
+    {
+      "key": "magia_eletrica_03",
+      "file": "assets/fx/sounds/magia_eletrica_03.ogg"
+    },
+    {
+      "key": "magia_energia_01",
+      "file": "assets/fx/sounds/magia_energia_01.ogg"
+    },
+    {
+      "key": "magia_energia_02",
+      "file": "assets/fx/sounds/magia_energia_02.ogg"
+    },
+    {
+      "key": "magia_energia_03",
+      "file": "assets/fx/sounds/magia_energia_03.ogg"
+    },
+    {
+      "key": "magia_energia_a",
+      "file": "assets/fx/sounds/magia_energia_a.ogg"
+    },
+    {
+      "key": "magia_energia_b",
+      "file": "assets/fx/sounds/magia_energia_b.ogg"
+    },
+    {
+      "key": "magia_energia_c",
+      "file": "assets/fx/sounds/magia_energia_c.ogg"
+    },
+    {
+      "key": "magia_fogo_01",
+      "file": "assets/fx/sounds/magia_fogo_01.ogg"
+    },
+    {
+      "key": "magia_fogo_02",
+      "file": "assets/fx/sounds/magia_fogo_02.ogg"
+    },
+    {
+      "key": "magia_fogo_03",
+      "file": "assets/fx/sounds/magia_fogo_03.ogg"
+    },
+    {
+      "key": "magia_fogo_04",
+      "file": "assets/fx/sounds/magia_fogo_04.ogg"
+    },
+    {
+      "key": "magia_forma_animal",
+      "file": "assets/fx/sounds/magia_forma_animal.ogg"
+    },
+    {
+      "key": "magia_maldi_o_01",
+      "file": "assets/fx/sounds/magia_maldição_01.ogg"
+    },
+    {
+      "key": "magia_mudar_forma_01",
+      "file": "assets/fx/sounds/magia_mudar_forma_01.ogg"
+    },
+    {
+      "key": "magia_mudar_forma_02",
+      "file": "assets/fx/sounds/magia_mudar_forma_02.ogg"
+    },
+    {
+      "key": "magia_mudar_forma_03",
+      "file": "assets/fx/sounds/magia_mudar_forma_03.ogg"
+    },
+    {
+      "key": "magia_mudar_forma_04",
+      "file": "assets/fx/sounds/magia_mudar_forma_04.ogg"
+    },
+    {
+      "key": "magia_mudar_forma_05",
+      "file": "assets/fx/sounds/magia_mudar_forma_05.ogg"
+    },
+    {
+      "key": "magia_natural_01",
+      "file": "assets/fx/sounds/magia_natural_01.ogg"
+    },
+    {
+      "key": "magia_natural_02",
+      "file": "assets/fx/sounds/magia_natural_02.ogg"
+    },
+    {
+      "key": "magia_natural_03",
+      "file": "assets/fx/sounds/magia_natural_03.ogg"
+    },
+    {
+      "key": "magia_natural_04",
+      "file": "assets/fx/sounds/magia_natural_04.ogg"
+    },
+    {
+      "key": "magia_natural_05",
+      "file": "assets/fx/sounds/magia_natural_05.ogg"
+    },
+    {
+      "key": "magia_natural_06",
+      "file": "assets/fx/sounds/magia_natural_06.ogg"
+    },
+    {
+      "key": "magia_natural_07",
+      "file": "assets/fx/sounds/magia_natural_07.ogg"
+    },
+    {
+      "key": "magia_natural_08",
+      "file": "assets/fx/sounds/magia_natural_08.ogg"
+    },
+    {
+      "key": "magia_natureza_dimens_o_01",
+      "file": "assets/fx/sounds/magia_natureza_dimensão_01.ogg"
+    },
+    {
+      "key": "magia_natureza_dimens_o_02",
+      "file": "assets/fx/sounds/magia_natureza_dimensão_02.ogg"
+    },
+    {
+      "key": "magia_natureza_dimens_o_03",
+      "file": "assets/fx/sounds/magia_natureza_dimensão_03.ogg"
+    },
+    {
+      "key": "magia_teleporte",
+      "file": "assets/fx/sounds/magia_teleporte.ogg"
+    },
+    {
+      "key": "magia_teleporte_02",
+      "file": "assets/fx/sounds/magia_teleporte_02.ogg"
+    },
+    {
+      "key": "magia_teleporte_demoniaco_01",
+      "file": "assets/fx/sounds/magia_teleporte_demoniaco_01.ogg"
+    },
+    {
+      "key": "magia_teleporte_demoniaco_02",
+      "file": "assets/fx/sounds/magia_teleporte_demoniaco_02.ogg"
+    },
+    {
+      "key": "magia_teleporte_demoniaco_03",
+      "file": "assets/fx/sounds/magia_teleporte_demoniaco_03.ogg"
+    },
+    {
+      "key": "magia_terra_01",
+      "file": "assets/fx/sounds/magia_terra_01.ogg"
+    },
+    {
+      "key": "magia_terra_02",
+      "file": "assets/fx/sounds/magia_terra_02.ogg"
+    },
+    {
+      "key": "magia_terra_03",
+      "file": "assets/fx/sounds/magia_terra_03.ogg"
+    },
+    {
+      "key": "ma_a_metal_001",
+      "file": "assets/fx/sounds/maça_metal_001.ogg"
+    },
+    {
+      "key": "ma_a_metal_002",
+      "file": "assets/fx/sounds/maça_metal_002.ogg"
+    },
+    {
+      "key": "ma_a_metal_003",
+      "file": "assets/fx/sounds/maça_metal_003.ogg"
+    },
+    {
+      "key": "ma_a_metal_004",
+      "file": "assets/fx/sounds/maça_metal_004.ogg"
+    },
+    {
+      "key": "ma_a_metal_005",
+      "file": "assets/fx/sounds/maça_metal_005.ogg"
+    },
+    {
+      "key": "mensagem",
+      "file": "assets/fx/sounds/mensagem.ogg"
+    },
+    {
+      "key": "murloc",
+      "file": "assets/fx/sounds/murloc.ogg"
+    },
+    {
+      "key": "passaros_01",
+      "file": "assets/fx/sounds/passaros_01.ogg"
+    },
+    {
+      "key": "passaros_02",
+      "file": "assets/fx/sounds/passaros_02.ogg"
+    },
+    {
+      "key": "passaros_03",
+      "file": "assets/fx/sounds/passaros_03.ogg"
+    },
+    {
+      "key": "passaros_04",
+      "file": "assets/fx/sounds/passaros_04.ogg"
+    },
+    {
+      "key": "passaros_05",
+      "file": "assets/fx/sounds/passaros_05.ogg"
+    },
+    {
+      "key": "passaros_06",
+      "file": "assets/fx/sounds/passaros_06.ogg"
+    },
+    {
+      "key": "passaros_07",
+      "file": "assets/fx/sounds/passaros_07.ogg"
+    },
+    {
+      "key": "passaros_08",
+      "file": "assets/fx/sounds/passaros_08.ogg"
+    },
+    {
+      "key": "passaros_09",
+      "file": "assets/fx/sounds/passaros_09.ogg"
+    },
+    {
+      "key": "passaros_10",
+      "file": "assets/fx/sounds/passaros_10.ogg"
+    },
+    {
+      "key": "passaros_11",
+      "file": "assets/fx/sounds/passaros_11.ogg"
+    },
+    {
+      "key": "passaros_12",
+      "file": "assets/fx/sounds/passaros_12.ogg"
+    },
+    {
+      "key": "passaros_13",
+      "file": "assets/fx/sounds/passaros_13.ogg"
+    },
+    {
+      "key": "passaros_14",
+      "file": "assets/fx/sounds/passaros_14.ogg"
+    },
+    {
+      "key": "perfuracao",
+      "file": "assets/fx/sounds/perfuracao.ogg"
+    },
+    {
+      "key": "portao_fechado",
+      "file": "assets/fx/sounds/portao_fechado.ogg"
+    },
+    {
+      "key": "portao_ferro_fechado",
+      "file": "assets/fx/sounds/portao_ferro_fechado.ogg"
+    },
+    {
+      "key": "portao_grande_pedra",
+      "file": "assets/fx/sounds/portao_grande_pedra.ogg"
+    },
+    {
+      "key": "port_o_al_ap_o_01",
+      "file": "assets/fx/sounds/portão_alçapão_01.ogg"
+    },
+    {
+      "key": "port_o_ferro",
+      "file": "assets/fx/sounds/portão_ferro.ogg"
+    },
+    {
+      "key": "port_o_ferro_fechado",
+      "file": "assets/fx/sounds/portão_ferro_fechado.ogg"
+    },
+    {
+      "key": "port_o_grande_pedra",
+      "file": "assets/fx/sounds/portão_grande_pedra.ogg"
+    },
+    {
+      "key": "projetil_001",
+      "file": "assets/fx/sounds/projetil_001.ogg"
+    },
+    {
+      "key": "projetil_002",
+      "file": "assets/fx/sounds/projetil_002.ogg"
+    },
+    {
+      "key": "projetil_003",
+      "file": "assets/fx/sounds/projetil_003.ogg"
+    },
+    {
+      "key": "projetil_004",
+      "file": "assets/fx/sounds/projetil_004.ogg"
+    },
+    {
+      "key": "projetil_magico_001",
+      "file": "assets/fx/sounds/projetil_magico_001.ogg"
+    },
+    {
+      "key": "projetil_magico_002",
+      "file": "assets/fx/sounds/projetil_magico_002.ogg"
+    },
+    {
+      "key": "projetil_magico_003",
+      "file": "assets/fx/sounds/projetil_magico_003.ogg"
+    },
+    {
+      "key": "projetil_magico_004",
+      "file": "assets/fx/sounds/projetil_magico_004.ogg"
+    },
+    {
+      "key": "projetil_magico_005",
+      "file": "assets/fx/sounds/projetil_magico_005.ogg"
+    },
+    {
+      "key": "prote_o",
+      "file": "assets/fx/sounds/proteção.ogg"
+    },
+    {
+      "key": "prote_o_02",
+      "file": "assets/fx/sounds/proteção_02.ogg"
+    },
+    {
+      "key": "prote_o_03",
+      "file": "assets/fx/sounds/proteção_03.ogg"
+    },
+    {
+      "key": "quest_finalizada",
+      "file": "assets/fx/sounds/quest_finalizada.ogg"
+    },
+    {
+      "key": "raio",
+      "file": "assets/fx/sounds/raio.ogg"
+    },
+    {
+      "key": "raio_energia",
+      "file": "assets/fx/sounds/raio_energia.ogg"
+    },
+    {
+      "key": "rugido",
+      "file": "assets/fx/sounds/rugido.ogg"
+    },
+    {
+      "key": "rugido_02",
+      "file": "assets/fx/sounds/rugido_02.ogg"
+    },
+    {
+      "key": "rugido_03",
+      "file": "assets/fx/sounds/rugido_03.ogg"
+    },
+    {
+      "key": "rugido_04",
+      "file": "assets/fx/sounds/rugido_04.ogg"
+    },
+    {
+      "key": "rugido_05",
+      "file": "assets/fx/sounds/rugido_05.ogg"
+    },
+    {
+      "key": "tapa_01",
+      "file": "assets/fx/sounds/tapa_01.ogg"
+    },
+    {
+      "key": "tapa_02",
+      "file": "assets/fx/sounds/tapa_02.ogg"
+    },
+    {
+      "key": "urso_01",
+      "file": "assets/fx/sounds/urso_01.ogg"
+    },
+    {
+      "key": "urso_02",
+      "file": "assets/fx/sounds/urso_02.ogg"
+    },
+    {
+      "key": "urso_03",
+      "file": "assets/fx/sounds/urso_03.ogg"
+    },
+    {
+      "key": "urso_04",
+      "file": "assets/fx/sounds/urso_04.ogg"
+    },
+    {
+      "key": "urso_05",
+      "file": "assets/fx/sounds/urso_05.ogg"
+    },
+    {
+      "key": "veeno_impato_01",
+      "file": "assets/fx/sounds/veeno_impato_01.ogg"
+    },
+    {
+      "key": "veeno_impato_02",
+      "file": "assets/fx/sounds/veeno_impato_02.ogg"
+    },
+    {
+      "key": "veeno_impato_03",
+      "file": "assets/fx/sounds/veeno_impato_03.ogg"
+    },
+    {
+      "key": "veneno_01",
+      "file": "assets/fx/sounds/veneno_01.ogg"
+    },
+    {
+      "key": "veneno_02",
+      "file": "assets/fx/sounds/veneno_02.ogg"
+    },
+    {
+      "key": "veneno_03",
+      "file": "assets/fx/sounds/veneno_03.ogg"
+    },
+    {
+      "key": "veneno_04",
+      "file": "assets/fx/sounds/veneno_04.ogg"
+    },
+    {
+      "key": "veneno_05",
+      "file": "assets/fx/sounds/veneno_05.ogg"
+    }
+  ],
+  "weaponSounds": [
+    {
+      "key": "acid_spray_cast_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Acid_Spray_cast.mp3-_1_.mp3"
+    },
+    {
+      "key": "acid_spray_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Acid_Spray_cast.mp3.mp3"
+    },
+    {
+      "key": "alacrity_mp3",
+      "file": "assets/fx/Weapon Sounds/Alacrity.mp3.mp3"
+    },
+    {
+      "key": "arrow_impact",
+      "file": "assets/fx/Weapon Sounds/Arrow impact.mp3"
+    },
+    {
+      "key": "astral_imprisonment_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Astral_Imprisonment_target.mp3.mp3"
+    },
+    {
+      "key": "augury",
+      "file": "assets/fx/Weapon Sounds/Augury.mp3"
+    },
+    {
+      "key": "big_heal",
+      "file": "assets/fx/Weapon Sounds/BIG Heal.wav"
+    },
+    {
+      "key": "bruh_oh_no_no_no_no_funny_laugh_meme_sound_sound_effect_hd",
+      "file": "assets/fx/Weapon Sounds/BRUH OH NO NO NO NO Funny LAUGH  meme sound  sound effect HD.mp3"
+    },
+    {
+      "key": "bane",
+      "file": "assets/fx/Weapon Sounds/Bane.wav"
+    },
+    {
+      "key": "bless",
+      "file": "assets/fx/Weapon Sounds/Bless.wav"
+    },
+    {
+      "key": "blinding_light_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Blinding_Light.mp3 (1).mp3"
+    },
+    {
+      "key": "blindnessdeafness",
+      "file": "assets/fx/Weapon Sounds/BlindnessDeafness.wav"
+    },
+    {
+      "key": "blink_long_mp3",
+      "file": "assets/fx/Weapon Sounds/Blink_long.mp3.mp3"
+    },
+    {
+      "key": "blur",
+      "file": "assets/fx/Weapon Sounds/Blur.wav"
+    },
+    {
+      "key": "bramble_maze_spawnmp3",
+      "file": "assets/fx/Weapon Sounds/Bramble-Maze-spawnmp3.mp3"
+    },
+    {
+      "key": "breathe_fire_mp3",
+      "file": "assets/fx/Weapon Sounds/Breathe_Fire.mp3.mp3"
+    },
+    {
+      "key": "bullwhip_whip_2_mp3",
+      "file": "assets/fx/Weapon Sounds/Bullwhip_Whip_2.mp3.mp3"
+    },
+    {
+      "key": "burning_spear_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Burning_Spear_target.mp3.mp3"
+    },
+    {
+      "key": "burrow_mp3",
+      "file": "assets/fx/Weapon Sounds/Burrow.mp3.mp3"
+    },
+    {
+      "key": "call_down_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Call_Down_target.mp3.mp3"
+    },
+    {
+      "key": "calmness",
+      "file": "assets/fx/Weapon Sounds/Calmness.wav"
+    },
+    {
+      "key": "cancel_dark_riftmp3",
+      "file": "assets/fx/Weapon Sounds/Cancel-Dark-Riftmp3.mp3"
+    },
+    {
+      "key": "cartoon_bite_sound_effect",
+      "file": "assets/fx/Weapon Sounds/Cartoon Bite sound effect.mp3"
+    },
+    {
+      "key": "chain_person",
+      "file": "assets/fx/Weapon Sounds/Chain Person.wav"
+    },
+    {
+      "key": "channal_divinity_turn_undead",
+      "file": "assets/fx/Weapon Sounds/Channal Divinity Turn Undead.wav"
+    },
+    {
+      "key": "chaos_meteormp3",
+      "file": "assets/fx/Weapon Sounds/Chaos-Meteormp3.mp3"
+    },
+    {
+      "key": "chaos_bolt_mp3",
+      "file": "assets/fx/Weapon Sounds/Chaos_Bolt.mp3.mp3"
+    },
+    {
+      "key": "chaotic_offeringmp3",
+      "file": "assets/fx/Weapon Sounds/Chaotic-Offeringmp3.mp3"
+    },
+    {
+      "key": "chronospheremp3",
+      "file": "assets/fx/Weapon Sounds/Chronospheremp3.mp3"
+    },
+    {
+      "key": "clash_clash",
+      "file": "assets/fx/Weapon Sounds/Clash clash.mp3"
+    },
+    {
+      "key": "cold_embrace_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Cold_Embrace_target.mp3.mp3"
+    },
+    {
+      "key": "concussive_shot_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Concussive_Shot_target.mp3.mp3"
+    },
+    {
+      "key": "corruptionmp3",
+      "file": "assets/fx/Weapon Sounds/Corruptionmp3.mp3"
+    },
+    {
+      "key": "crippling_fear_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Crippling_Fear_target.mp3.mp3"
+    },
+    {
+      "key": "curse_mp3",
+      "file": "assets/fx/Weapon Sounds/Curse.mp3.mp3"
+    },
+    {
+      "key": "dagger",
+      "file": "assets/fx/Weapon Sounds/Dagger.mp3"
+    },
+    {
+      "key": "dawnbreaker_solar_guardian_2_mp3",
+      "file": "assets/fx/Weapon Sounds/Dawnbreaker_Solar_Guardian_2.mp3.mp3"
+    },
+    {
+      "key": "deafening_blast_mp3",
+      "file": "assets/fx/Weapon Sounds/Deafening_Blast.mp3.mp3"
+    },
+    {
+      "key": "decay_transfer2_mp3",
+      "file": "assets/fx/Weapon Sounds/Decay_transfer2.mp3.mp3"
+    },
+    {
+      "key": "detect_evil_and_good",
+      "file": "assets/fx/Weapon Sounds/Detect Evil and Good.wav"
+    },
+    {
+      "key": "devour_mp3",
+      "file": "assets/fx/Weapon Sounds/Devour.mp3.mp3"
+    },
+    {
+      "key": "dire_siege_projectile_launch1_mp3",
+      "file": "assets/fx/Weapon Sounds/Dire_siege_projectile_launch1.mp3.mp3"
+    },
+    {
+      "key": "doom_preattack3_mp3",
+      "file": "assets/fx/Weapon Sounds/Doom_preattack3.mp3.mp3"
+    },
+    {
+      "key": "dragon_knight_preattack1_mp3",
+      "file": "assets/fx/Weapon Sounds/Dragon_Knight_preattack1.mp3.mp3"
+    },
+    {
+      "key": "drunken_haze_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Drunken_Haze_cast.mp3.mp3"
+    },
+    {
+      "key": "dual_breath_castmp3",
+      "file": "assets/fx/Weapon Sounds/Dual-Breath-castmp3.mp3"
+    },
+    {
+      "key": "duel_castmp3",
+      "file": "assets/fx/Weapon Sounds/Duel-castmp3.mp3"
+    },
+    {
+      "key": "dust_of_appearance_mp3",
+      "file": "assets/fx/Weapon Sounds/Dust_of_Appearance.mp3.mp3"
+    },
+    {
+      "key": "earth_spirit_attack1_mp3",
+      "file": "assets/fx/Weapon Sounds/Earth_Spirit_attack1.mp3.mp3"
+    },
+    {
+      "key": "earthshaker_preattack2_mp3",
+      "file": "assets/fx/Weapon Sounds/Earthshaker_preattack2.mp3.mp3"
+    },
+    {
+      "key": "echo_slammp3",
+      "file": "assets/fx/Weapon Sounds/Echo-Slammp3.mp3"
+    },
+    {
+      "key": "echo_stomp_castmp3",
+      "file": "assets/fx/Weapon Sounds/Echo-Stomp-castmp3.mp3"
+    },
+    {
+      "key": "eclipse_targetmp3",
+      "file": "assets/fx/Weapon Sounds/Eclipse-targetmp3.mp3"
+    },
+    {
+      "key": "elder_rune_mp3",
+      "file": "assets/fx/Weapon Sounds/Elder Rune.mp3.mp3"
+    },
+    {
+      "key": "eldritch_blast",
+      "file": "assets/fx/Weapon Sounds/Eldritch BLAST.mp3"
+    },
+    {
+      "key": "enchant_target_control_mp3",
+      "file": "assets/fx/Weapon Sounds/Enchant_target_control.mp3.mp3"
+    },
+    {
+      "key": "enchant_target_slow_mp3",
+      "file": "assets/fx/Weapon Sounds/Enchant_target_slow.mp3.mp3"
+    },
+    {
+      "key": "enchantress_projectile_impact1_mp3",
+      "file": "assets/fx/Weapon Sounds/Enchantress_projectile_impact1.mp3.mp3"
+    },
+    {
+      "key": "enhance",
+      "file": "assets/fx/Weapon Sounds/Enhance.wav"
+    },
+    {
+      "key": "eul_s_scepter_of_divinity_mp3",
+      "file": "assets/fx/Weapon Sounds/Eul's_Scepter_of_Divinity.mp3.mp3"
+    },
+    {
+      "key": "eye_of_the_storm_target4_mp3",
+      "file": "assets/fx/Weapon Sounds/Eye_of_the_Storm_target4.mp3.mp3"
+    },
+    {
+      "key": "faceless_void_attack1mp3",
+      "file": "assets/fx/Weapon Sounds/Faceless-Void-attack1mp3.mp3"
+    },
+    {
+      "key": "false_promise_castmp3",
+      "file": "assets/fx/Weapon Sounds/False-Promise-castmp3.mp3"
+    },
+    {
+      "key": "fiends_gripmp3",
+      "file": "assets/fx/Weapon Sounds/Fiends-Gripmp3.mp3"
+    },
+    {
+      "key": "fiery_soul_of_the_slayer_dragon_slave_mp3",
+      "file": "assets/fx/Weapon Sounds/Fiery_Soul_of_the_Slayer_Dragon_Slave.mp3.mp3"
+    },
+    {
+      "key": "find_trap",
+      "file": "assets/fx/Weapon Sounds/Find Trap.wav"
+    },
+    {
+      "key": "finger_of_death_mp3",
+      "file": "assets/fx/Weapon Sounds/Finger_of_Death.mp3.mp3"
+    },
+    {
+      "key": "fireball_cast",
+      "file": "assets/fx/Weapon Sounds/Fireball Cast.wav"
+    },
+    {
+      "key": "firestorm_wave_1_mp3",
+      "file": "assets/fx/Weapon Sounds/Firestorm_wave_1.mp3.mp3"
+    },
+    {
+      "key": "flame_guardmp3",
+      "file": "assets/fx/Weapon Sounds/Flame-Guardmp3.mp3"
+    },
+    {
+      "key": "freezing_fieldmp3",
+      "file": "assets/fx/Weapon Sounds/Freezing-Fieldmp3.mp3"
+    },
+    {
+      "key": "freezing_field_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Freezing_Field_cast.mp3.mp3"
+    },
+    {
+      "key": "frostbitemp3",
+      "file": "assets/fx/Weapon Sounds/Frostbitemp3.mp3"
+    },
+    {
+      "key": "ghost_scepter_mp3",
+      "file": "assets/fx/Weapon Sounds/Ghost_Scepter.mp3.mp3"
+    },
+    {
+      "key": "gnome_meme_sound_effect",
+      "file": "assets/fx/Weapon Sounds/Gnome Meme Sound Effect.mp3"
+    },
+    {
+      "key": "god_s_strength_mp3",
+      "file": "assets/fx/Weapon Sounds/God's_Strength.mp3.mp3"
+    },
+    {
+      "key": "gods_strengthmp3_1",
+      "file": "assets/fx/Weapon Sounds/Gods-Strengthmp3-1.mp3"
+    },
+    {
+      "key": "guidance",
+      "file": "assets/fx/Weapon Sounds/Guidance.wav"
+    },
+    {
+      "key": "guiding_bolt",
+      "file": "assets/fx/Weapon Sounds/Guiding Bolt.wav"
+    },
+    {
+      "key": "gunshotsnglshotex_pe1097508",
+      "file": "assets/fx/Weapon Sounds/GunShotSnglShotEx PE1097508.mp3"
+    },
+    {
+      "key": "hex",
+      "file": "assets/fx/Weapon Sounds/HEX.mp3"
+    },
+    {
+      "key": "halster_rune",
+      "file": "assets/fx/Weapon Sounds/Halster Rune.mp3"
+    },
+    {
+      "key": "healing_hands",
+      "file": "assets/fx/Weapon Sounds/Healing Hands.wav"
+    },
+    {
+      "key": "heroism",
+      "file": "assets/fx/Weapon Sounds/Heroism.wav"
+    },
+    {
+      "key": "hexblade_curse",
+      "file": "assets/fx/Weapon Sounds/Hexblade Curse.mp3"
+    },
+    {
+      "key": "homing_missile_destroy_mp3_mpeg",
+      "file": "assets/fx/Weapon Sounds/Homing_Missile_destroy.mp3.mpeg.mp3"
+    },
+    {
+      "key": "hookshot_impact_mp3",
+      "file": "assets/fx/Weapon Sounds/Hookshot_impact.mp3.mp3"
+    },
+    {
+      "key": "illusion_spawn_mp3",
+      "file": "assets/fx/Weapon Sounds/Illusion_spawn.mp3.mp3"
+    },
+    {
+      "key": "inflict_wounds",
+      "file": "assets/fx/Weapon Sounds/Inflict Wounds.wav"
+    },
+    {
+      "key": "infused_raindrop_mp3",
+      "file": "assets/fx/Weapon Sounds/Infused_Raindrop.mp3.mp3"
+    },
+    {
+      "key": "items_rune_haste_mp3",
+      "file": "assets/fx/Weapon Sounds/Items_rune_haste.mp3.mp3"
+    },
+    {
+      "key": "light_mp3",
+      "file": "assets/fx/Weapon Sounds/LIGHT.mp3.mp3"
+    },
+    {
+      "key": "laser_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Laser_cast.mp3.mp3"
+    },
+    {
+      "key": "life_drain",
+      "file": "assets/fx/Weapon Sounds/Life Drain.wav"
+    },
+    {
+      "key": "life_drain_castmp3",
+      "file": "assets/fx/Weapon Sounds/Life-Drain-castmp3.mp3"
+    },
+    {
+      "key": "lifestealer_attack2_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Lifestealer_attack2.mp3 (1).mp3"
+    },
+    {
+      "key": "lightning_boltmp3",
+      "file": "assets/fx/Weapon Sounds/Lightning-Boltmp3.mp3"
+    },
+    {
+      "key": "lightning_storm_target2_mp3",
+      "file": "assets/fx/Weapon Sounds/Lightning_Storm_target2.mp3.mp3"
+    },
+    {
+      "key": "lina_projectile_launch_mp3",
+      "file": "assets/fx/Weapon Sounds/Lina_projectile_launch.mp3.mp3"
+    },
+    {
+      "key": "linkens_sphere_mp3",
+      "file": "assets/fx/Weapon Sounds/Linkens_Sphere.mp3.mp3"
+    },
+    {
+      "key": "lotus_orb_proc_mp3",
+      "file": "assets/fx/Weapon Sounds/Lotus_Orb_proc.mp3.mp3"
+    },
+    {
+      "key": "magic_missile",
+      "file": "assets/fx/Weapon Sounds/MAGIC MISSILE.wav"
+    },
+    {
+      "key": "macropyremp3",
+      "file": "assets/fx/Weapon Sounds/Macropyremp3.mp3"
+    },
+    {
+      "key": "magnetic_field_mp3",
+      "file": "assets/fx/Weapon Sounds/Magnetic_Field.mp3.mp3"
+    },
+    {
+      "key": "magnetize_castmp3",
+      "file": "assets/fx/Weapon Sounds/Magnetize-castmp3.mp3"
+    },
+    {
+      "key": "manifold_paradox_coup_de_grace_alt_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Manifold_Paradox_Coup_de_Grace_alt.mp3-_1_.mp3"
+    },
+    {
+      "key": "manta_style_alt_mp3",
+      "file": "assets/fx/Weapon Sounds/Manta_Style_alt.mp3.mp3"
+    },
+    {
+      "key": "mask_of_madness_mp3",
+      "file": "assets/fx/Weapon Sounds/Mask_of_Madness.mp3.mp3"
+    },
+    {
+      "key": "medallion_of_courage_mp3",
+      "file": "assets/fx/Weapon Sounds/Medallion_of_Courage.mp3.mp3"
+    },
+    {
+      "key": "muh_keen_gun_shrapnel_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Muh_Keen_Gun_Shrapnel_target.mp3.mp3"
+    },
+    {
+      "key": "nether_swap_mp3",
+      "file": "assets/fx/Weapon Sounds/Nether_Swap.mp3.mp3"
+    },
+    {
+      "key": "nightmare_mp3",
+      "file": "assets/fx/Weapon Sounds/Nightmare.mp3.mp3"
+    },
+    {
+      "key": "nimbus_mp3",
+      "file": "assets/fx/Weapon Sounds/Nimbus.mp3.mp3"
+    },
+    {
+      "key": "nullifier_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Nullifier_cast.mp3.mp3"
+    },
+    {
+      "key": "phase_shift_mp3",
+      "file": "assets/fx/Weapon Sounds/Phase_Shift.mp3.mp3"
+    },
+    {
+      "key": "plague_ward_projectile_launch1_mp3",
+      "file": "assets/fx/Weapon Sounds/Plague_Ward_projectile_launch1.mp3.mp3"
+    },
+    {
+      "key": "plague_ward_projectile_launch2_mp3",
+      "file": "assets/fx/Weapon Sounds/Plague_Ward_projectile_launch2.mp3.mp3"
+    },
+    {
+      "key": "poison_nova_mp3",
+      "file": "assets/fx/Weapon Sounds/Poison_Nova.mp3.mp3"
+    },
+    {
+      "key": "powershot_launch_mp3",
+      "file": "assets/fx/Weapon Sounds/Powershot_launch.mp3.mp3"
+    },
+    {
+      "key": "powershot_target3_mp3",
+      "file": "assets/fx/Weapon Sounds/Powershot_target3.mp3.mp3"
+    },
+    {
+      "key": "pyrexaec_floe_ice_pathmp3",
+      "file": "assets/fx/Weapon Sounds/Pyrexaec-Floe-Ice-Pathmp3.mp3"
+    },
+    {
+      "key": "rage",
+      "file": "assets/fx/Weapon Sounds/RAGE.wav"
+    },
+    {
+      "key": "ravage_mp3",
+      "file": "assets/fx/Weapon Sounds/Ravage.mp3.mp3"
+    },
+    {
+      "key": "ray_of_frost",
+      "file": "assets/fx/Weapon Sounds/Ray of Frost.wav"
+    },
+    {
+      "key": "reincarnation_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Reincarnation_cast.mp3.mp3"
+    },
+    {
+      "key": "rollermawster_march_of_the_machines_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Rollermawster_March_of_the_Machines_cast.mp3.mp3"
+    },
+    {
+      "key": "rot_loopmp3",
+      "file": "assets/fx/Weapon Sounds/Rot-loopmp3.mp3"
+    },
+    {
+      "key": "searching",
+      "file": "assets/fx/Weapon Sounds/SEARCHING.wav"
+    },
+    {
+      "key": "smite_3",
+      "file": "assets/fx/Weapon Sounds/SMITE 3.wav"
+    },
+    {
+      "key": "smite2",
+      "file": "assets/fx/Weapon Sounds/SMITE2.wav"
+    },
+    {
+      "key": "sacrifice_mp3",
+      "file": "assets/fx/Weapon Sounds/Sacrifice.mp3.mp3"
+    },
+    {
+      "key": "sanctuary",
+      "file": "assets/fx/Weapon Sounds/Sanctuary.wav"
+    },
+    {
+      "key": "sand_king_attack2_mp3",
+      "file": "assets/fx/Weapon Sounds/Sand_King_attack2.mp3.mp3"
+    },
+    {
+      "key": "scorched_earth_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Scorched_Earth_cast.mp3.mp3"
+    },
+    {
+      "key": "scream_of_pain_mp3",
+      "file": "assets/fx/Weapon Sounds/Scream_of_Pain.mp3.mp3"
+    },
+    {
+      "key": "seer_stone_revealmp3",
+      "file": "assets/fx/Weapon Sounds/Seer-Stone-Revealmp3.mp3"
+    },
+    {
+      "key": "shackleshot_mp3",
+      "file": "assets/fx/Weapon Sounds/Shackleshot.mp3.mp3"
+    },
+    {
+      "key": "shadow_strikemp3",
+      "file": "assets/fx/Weapon Sounds/Shadow-Strikemp3.mp3"
+    },
+    {
+      "key": "shadow_word_cast_damage_mp3",
+      "file": "assets/fx/Weapon Sounds/Shadow_Word_cast_damage.mp3.mp3"
+    },
+    {
+      "key": "shadow_word_incant3_mp3",
+      "file": "assets/fx/Weapon Sounds/Shadow_Word_incant3.mp3.mp3"
+    },
+    {
+      "key": "shadow_word_loop_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Shadow_Word_loop.mp3 (1).mp3"
+    },
+    {
+      "key": "shallow_grave_mp3",
+      "file": "assets/fx/Weapon Sounds/Shallow_Grave.mp3.mp3"
+    },
+    {
+      "key": "shared_damage_rip1mp3",
+      "file": "assets/fx/Weapon Sounds/Shared-damage-rip1mp3.mp3"
+    },
+    {
+      "key": "shared_large_blade_whoosh3mp3",
+      "file": "assets/fx/Weapon Sounds/Shared-large-blade-whoosh3mp3.mp3"
+    },
+    {
+      "key": "shared_large_blade_thump2_mp3",
+      "file": "assets/fx/Weapon Sounds/Shared_large_blade_thump2.mp3.mp3"
+    },
+    {
+      "key": "shared_sword_impact3_mp3",
+      "file": "assets/fx/Weapon Sounds/Shared_sword_impact3.mp3.mp3"
+    },
+    {
+      "key": "shatter_mp3",
+      "file": "assets/fx/Weapon Sounds/Shatter.mp3.mp3"
+    },
+    {
+      "key": "shield_create",
+      "file": "assets/fx/Weapon Sounds/Shield Create.wav"
+    },
+    {
+      "key": "shield_",
+      "file": "assets/fx/Weapon Sounds/Shield!!!.mp3"
+    },
+    {
+      "key": "silencer_projectile_launch2_mp3",
+      "file": "assets/fx/Weapon Sounds/Silencer_projectile_launch2.mp3.mp3"
+    },
+    {
+      "key": "sleight_of_fist_mp3",
+      "file": "assets/fx/Weapon Sounds/Sleight_of_Fist.mp3.mp3"
+    },
+    {
+      "key": "smoke_of_deceit_mp3",
+      "file": "assets/fx/Weapon Sounds/Smoke_of_Deceit.mp3.mp3"
+    },
+    {
+      "key": "sniper_projectile_launch_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Sniper_projectile_launch.mp3 (1).mp3"
+    },
+    {
+      "key": "solar_forge_sun_ray_mp3",
+      "file": "assets/fx/Weapon Sounds/Solar_Forge_Sun_Ray.mp3.mp3"
+    },
+    {
+      "key": "spear_stab",
+      "file": "assets/fx/Weapon Sounds/Spear Stab.wav"
+    },
+    {
+      "key": "spell_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Spell Cast.mp3.mp3"
+    },
+    {
+      "key": "spell_shield_block_mp3",
+      "file": "assets/fx/Weapon Sounds/Spell_Shield_block.mp3.mp3"
+    },
+    {
+      "key": "spider_legs_skittermp3",
+      "file": "assets/fx/Weapon Sounds/Spider-Legs-Skittermp3.mp3"
+    },
+    {
+      "key": "splinter_blast_projectile_mp3",
+      "file": "assets/fx/Weapon Sounds/Splinter_Blast_projectile.mp3.mp3"
+    },
+    {
+      "key": "splinter_blast_secondary_target1_mp3",
+      "file": "assets/fx/Weapon Sounds/Splinter_Blast_secondary_target1.mp3.mp3"
+    },
+    {
+      "key": "static_charge_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Static_Charge_cast.mp3.mp3"
+    },
+    {
+      "key": "static_link_mp3",
+      "file": "assets/fx/Weapon Sounds/Static_Link.mp3.mp3"
+    },
+    {
+      "key": "stygian_desolator_greater_corruption_mp3",
+      "file": "assets/fx/Weapon Sounds/Stygian_Desolator_Greater_Corruption.mp3.mp3"
+    },
+    {
+      "key": "suggestion",
+      "file": "assets/fx/Weapon Sounds/Suggestion.wav"
+    },
+    {
+      "key": "sun_ray_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Sun_Ray_cast.mp3.mp3"
+    },
+    {
+      "key": "tango_mp3",
+      "file": "assets/fx/Weapon Sounds/Tango.mp3.mp3"
+    },
+    {
+      "key": "techies_projectile_launch_mp3",
+      "file": "assets/fx/Weapon Sounds/Techies_projectile_launch.mp3.mp3"
+    },
+    {
+      "key": "telekinesis_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Telekinesis_target.mp3.mp3"
+    },
+    {
+      "key": "teleport_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Teleport.mp3 (1).mp3"
+    },
+    {
+      "key": "teleport_end_mp3",
+      "file": "assets/fx/Weapon Sounds/Teleport_end.mp3.mp3"
+    },
+    {
+      "key": "the_swarm_mp3",
+      "file": "assets/fx/Weapon Sounds/The_Swarm.mp3.mp3"
+    },
+    {
+      "key": "the_swarm_target_mp3",
+      "file": "assets/fx/Weapon Sounds/The_Swarm_target.mp3.mp3"
+    },
+    {
+      "key": "thunderwave_mp3",
+      "file": "assets/fx/Weapon Sounds/Thunderwave.mp3.mp3"
+    },
+    {
+      "key": "tidebringer_splash1mp3",
+      "file": "assets/fx/Weapon Sounds/Tidebringer-splash1mp3.mp3"
+    },
+    {
+      "key": "timbersaw_flamethrower_1mp3",
+      "file": "assets/fx/Weapon Sounds/Timbersaw-Flamethrower-1mp3.mp3"
+    },
+    {
+      "key": "timbersaw_flamethrower_2mp3",
+      "file": "assets/fx/Weapon Sounds/Timbersaw-Flamethrower-2mp3.mp3"
+    },
+    {
+      "key": "time_dilationmp3",
+      "file": "assets/fx/Weapon Sounds/Time-Dilationmp3.mp3"
+    },
+    {
+      "key": "tornado_castmp3",
+      "file": "assets/fx/Weapon Sounds/Tornado-castmp3.mp3"
+    },
+    {
+      "key": "tornado_travelmp3",
+      "file": "assets/fx/Weapon Sounds/Tornado-travelmp3.mp3"
+    },
+    {
+      "key": "toss_mp3",
+      "file": "assets/fx/Weapon Sounds/Toss.mp3.mp3"
+    },
+    {
+      "key": "toss_cast_mp3",
+      "file": "assets/fx/Weapon Sounds/Toss_cast.mp3.mp3"
+    },
+    {
+      "key": "track_mp3",
+      "file": "assets/fx/Weapon Sounds/Track.mp3.mp3"
+    },
+    {
+      "key": "true_formmp3",
+      "file": "assets/fx/Weapon Sounds/True-Formmp3.mp3"
+    },
+    {
+      "key": "ursa_attack1_mp3",
+      "file": "assets/fx/Weapon Sounds/Ursa_attack1.mp3.mp3"
+    },
+    {
+      "key": "venomous_gale_mp3",
+      "file": "assets/fx/Weapon Sounds/Venomous_Gale.mp3.mp3"
+    },
+    {
+      "key": "viscous_nasal_goo_impact_mp3",
+      "file": "assets/fx/Weapon Sounds/Viscous_Nasal_Goo_impact.mp3.mp3"
+    },
+    {
+      "key": "voodoo_restoration_mp3",
+      "file": "assets/fx/Weapon Sounds/Voodoo_Restoration.mp3.mp3"
+    },
+    {
+      "key": "warcrymp3",
+      "file": "assets/fx/Weapon Sounds/Warcrymp3.mp3"
+    },
+    {
+      "key": "warhammer",
+      "file": "assets/fx/Weapon Sounds/Warhammer.wav"
+    },
+    {
+      "key": "water",
+      "file": "assets/fx/Weapon Sounds/Water.mp3"
+    },
+    {
+      "key": "weapons_hero_marci_attack02_mp3_1_",
+      "file": "assets/fx/Weapon Sounds/Weapons_hero_marci_attack02.mp3 (1).mp3"
+    },
+    {
+      "key": "weapons_hero_marci_unleash_charged_3d_mp3",
+      "file": "assets/fx/Weapon Sounds/Weapons_hero_marci_unleash_charged_3d.mp3.mp3"
+    },
+    {
+      "key": "weapons_hero_mars_shield_bash_mp3",
+      "file": "assets/fx/Weapon Sounds/Weapons_hero_mars_shield_bash.mp3.mp3"
+    },
+    {
+      "key": "weapons_hero_mars_spear_target_mp3",
+      "file": "assets/fx/Weapon Sounds/Weapons_hero_mars_spear_target.mp3.mp3"
+    },
+    {
+      "key": "whirling_death_mp3",
+      "file": "assets/fx/Weapon Sounds/Whirling_Death.mp3.mp3"
+    },
+    {
+      "key": "wild_axes_mp3",
+      "file": "assets/fx/Weapon Sounds/Wild_Axes.mp3.mp3"
+    },
+    {
+      "key": "windrun_mp3",
+      "file": "assets/fx/Weapon Sounds/Windrun.mp3.mp3"
+    },
+    {
+      "key": "_yt2mp3_info_catapult_sound_effect_hd_no_copyright_320kbps_",
+      "file": "assets/fx/Weapon Sounds/[YT2mp3.info] - Catapult Sound Effect HD _ No Copyright (320kbps).mp3"
+    },
+    {
+      "key": "_yt2mp3_info_mario_jump_gaming_sound_effect_hd_320kbps_",
+      "file": "assets/fx/Weapon Sounds/[YT2mp3.info] - Mario Jump - Gaming Sound Effect (HD) (320kbps).mp3"
+    },
+    {
+      "key": "axe_impact",
+      "file": "assets/fx/Weapon Sounds/axe impact.mp3"
+    },
+    {
+      "key": "clash_01",
+      "file": "assets/fx/Weapon Sounds/clash 01.mp3"
+    },
+    {
+      "key": "command",
+      "file": "assets/fx/Weapon Sounds/command.wav"
+    },
+    {
+      "key": "crossbow_shoot",
+      "file": "assets/fx/Weapon Sounds/crossbow shoot.mp3"
+    },
+    {
+      "key": "darkness",
+      "file": "assets/fx/Weapon Sounds/darkness.wav"
+    },
+    {
+      "key": "dissappear",
+      "file": "assets/fx/Weapon Sounds/dissappear.mp3"
+    },
+    {
+      "key": "door_knock_47175",
+      "file": "assets/fx/Weapon Sounds/door-knock-47175.mp3"
+    },
+    {
+      "key": "fan_of_knives",
+      "file": "assets/fx/Weapon Sounds/fan of knives.mp3"
+    },
+    {
+      "key": "fire_ball_boom",
+      "file": "assets/fx/Weapon Sounds/fire ball boom.wav"
+    },
+    {
+      "key": "haunt",
+      "file": "assets/fx/Weapon Sounds/haunt.wav"
+    },
+    {
+      "key": "heal",
+      "file": "assets/fx/Weapon Sounds/heal.wav"
+    },
+    {
+      "key": "healing_touch_heal",
+      "file": "assets/fx/Weapon Sounds/healing_touch_heal.wav"
+    },
+    {
+      "key": "luck",
+      "file": "assets/fx/Weapon Sounds/luck.mp3"
+    },
+    {
+      "key": "mage_armor",
+      "file": "assets/fx/Weapon Sounds/mage armor.mp3"
+    },
+    {
+      "key": "magic_missile1",
+      "file": "assets/fx/Weapon Sounds/magic_missile1.wav"
+    },
+    {
+      "key": "magic_missile_impact",
+      "file": "assets/fx/Weapon Sounds/magic_missile_impact.wav"
+    },
+    {
+      "key": "mixkit_cinematic_church_bell_hit_619",
+      "file": "assets/fx/Weapon Sounds/mixkit-cinematic-church-bell-hit-619.wav"
+    },
+    {
+      "key": "oraoraoraoraora_sound_effect",
+      "file": "assets/fx/Weapon Sounds/oraoraoraoraora-sound-effect.mp3"
+    },
+    {
+      "key": "overgrowth_cast",
+      "file": "assets/fx/Weapon Sounds/overgrowth_cast.wav"
+    },
+    {
+      "key": "parry_",
+      "file": "assets/fx/Weapon Sounds/parry!.mp3"
+    },
+    {
+      "key": "prayer_of_healing",
+      "file": "assets/fx/Weapon Sounds/prayer of healing.wav"
+    },
+    {
+      "key": "sacred_flame_developing",
+      "file": "assets/fx/Weapon Sounds/sacred flame developing.mp3"
+    },
+    {
+      "key": "sacred_flame_mp3",
+      "file": "assets/fx/Weapon Sounds/sacred flame.mp3.mp3"
+    },
+    {
+      "key": "self_heal",
+      "file": "assets/fx/Weapon Sounds/self heal.mp3"
+    },
+    {
+      "key": "shackle_cast",
+      "file": "assets/fx/Weapon Sounds/shackle_cast.wav"
+    },
+    {
+      "key": "shocking_grasp",
+      "file": "assets/fx/Weapon Sounds/shocking grasp.wav"
+    },
+    {
+      "key": "shotgun_firing_4_6746",
+      "file": "assets/fx/Weapon Sounds/shotgun-firing-4-6746.mp3"
+    },
+    {
+      "key": "silence",
+      "file": "assets/fx/Weapon Sounds/silence.wav"
+    },
+    {
+      "key": "smite",
+      "file": "assets/fx/Weapon Sounds/smite.wav"
+    },
+    {
+      "key": "some_cool_shit",
+      "file": "assets/fx/Weapon Sounds/some cool shit.wav"
+    },
+    {
+      "key": "spear_projectile",
+      "file": "assets/fx/Weapon Sounds/spear_projectile.wav"
+    },
+    {
+      "key": "spirit_guardian_mp3",
+      "file": "assets/fx/Weapon Sounds/spirit guardian.mp3.mp3"
+    },
+    {
+      "key": "web_cast",
+      "file": "assets/fx/Weapon Sounds/web_cast.wav"
+    },
+    {
+      "key": "wrathful_smite_mp3",
+      "file": "assets/fx/Weapon Sounds/wrathful smite.mp3.mp3"
+    }
+  ]
+}

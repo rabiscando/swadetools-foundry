@@ -1,0 +1,24 @@
+# Dependencies & test artifacts
+node_modules/
+dist/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# Logs & release archives
+*.log
+npm-debug.log*
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.agent/
+*.bak
+*.tmp

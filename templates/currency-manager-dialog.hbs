@@ -1,0 +1,151 @@
+<div class="st-currency-mgr-wrap">
+  <header class="st-currency-mgr-header">
+    <div>
+      <strong>{{actorName}}</strong>
+      <div class="st-muted">Total Consolidado: <strong>{{totalCurrency}} {{baseSymbol}}</strong>{{#if hasWeightedCoins}} · Peso das Moedas: <strong>{{totalWeight}} kg</strong>{{/if}}</div>
+    </div>
+    <button type="button" class="st-btn st-btn-xs" data-action="consolidateAll" title="Converter todo o saldo para a menor quantidade de moedas">
+      <i class="fa-solid fa-compress"></i> Otimizar Moedas
+    </button>
+  </header>
+
+  <nav class="st-currency-mgr-tabs">
+    <button type="button" class="st-pill {{#if isManageTab}}active{{/if}}" data-action="switchTab" data-tab="manage">
+      <i class="fa-solid fa-coins"></i> Adicionar / Remover
+    </button>
+    {{#if canConvert}}
+      <button type="button" class="st-pill {{#if isConvertTab}}active{{/if}}" data-action="switchTab" data-tab="convert">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i> Conversor / Câmbio
+      </button>
+    {{/if}}
+    <button type="button" class="st-pill {{#if isSummaryTab}}active{{/if}}" data-action="switchTab" data-tab="summary">
+      <i class="fa-solid fa-scale-balanced"></i> Resumo &amp; Peso
+    </button>
+  </nav>
+
+  {{#if isManageTab}}
+    <div class="st-currency-mode-bar">
+      <label class="st-muted">Modo:</label>
+      <button type="button" class="st-pill {{#if isCoinsInputMode}}active{{/if}}" data-action="setManageMode" data-mode="coins">Por Moeda</button>
+      <button type="button" class="st-pill {{#if isTotalInputMode}}active{{/if}}" data-action="setManageMode" data-mode="currency">Por Valor ({{baseSymbol}})</button>
+    </div>
+
+    {{#if isCoinsInputMode}}
+      <div class="st-bank-list">
+        {{#each currencies}}
+          <div class="st-bank-row" data-currency-id="{{this.id}}">
+            <div class="st-currency-mgr-curr">
+              <img src="{{this.img}}" alt="{{this.name}}" class="st-coin-icon" />
+              <div>
+                <strong>{{this.name}} ({{this.symbol}})</strong>
+                <div class="st-bank-balances">
+                  <span>Atual: <strong>{{this.carried}}</strong></span>
+                  <span>Val: {{this.value}} {{../baseSymbol}}</span>
+                  {{#if this.weight}}<span>Peso: {{this.weight}} kg</span>{{/if}}
+                </div>
+              </div>
+            </div>
+            <div class="st-bank-controls">
+              <input type="number" class="st-bank-amount st-coin-delta-input" data-currency-id="{{this.id}}" min="0" step="any" value="0" />
+            </div>
+          </div>
+        {{/each}}
+      </div>
+      <div class="st-currency-mgr-actions">
+        <button type="button" class="st-btn st-btn-primary" data-action="addCoins">
+          <i class="fa-solid fa-plus"></i> Adicionar Moedas
+        </button>
+        <button type="button" class="st-btn" data-action="removeCoins">
+          <i class="fa-solid fa-minus"></i> Remover / Gastar
+        </button>
+      </div>
+    {{else}}
+      <div class="st-bank-row">
+        <div>
+          <strong>Valor na moeda base ({{baseSymbol}})</strong>
+          <div class="st-muted">Ao adicionar, distribui pelas maiores denominações; ao gastar, faz o troco automático.</div>
+        </div>
+        <input type="number" class="st-bank-amount" data-role="currency-total-delta" min="0" step="any" value="1" />
+      </div>
+      <div class="st-currency-mgr-actions">
+        <button type="button" class="st-btn st-btn-primary" data-action="addCoins">
+          <i class="fa-solid fa-plus"></i> Receber Valor
+        </button>
+        <button type="button" class="st-btn" data-action="removeCoins">
+          <i class="fa-solid fa-minus"></i> Gastar Valor (c/ Troco)
+        </button>
+      </div>
+    {{/if}}
+  {{/if}}
+
+  {{#if isConvertTab}}
+    <div class="st-currency-convert-box">
+      <div class="st-currency-convert-grid">
+        <div>
+          <label class="st-muted">De Moeda:</label>
+          <select class="st-input" data-role="exchange-from">
+            {{#each currencies}}
+              <option value="{{this.id}}" {{#if this.isFromSelected}}selected{{/if}}>{{this.name}} ({{this.symbol}}) · Saldo: {{this.carried}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div>
+          <label class="st-muted">Para Moeda:</label>
+          <select class="st-input" data-role="exchange-to">
+            {{#each currencies}}
+              <option value="{{this.id}}" {{#if this.isToSelected}}selected{{/if}}>{{this.name}} ({{this.symbol}}) · Val: {{this.value}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+
+      <div class="st-currency-convert-amount-row">
+        <div class="st-currency-convert-field">
+          <label class="st-muted">Quantidade a converter:</label>
+          <input type="number" class="st-input" data-role="exchange-amount" min="0" step="any" value="{{exchangeAmount}}" />
+        </div>
+        <button type="button" class="st-btn st-btn-xs" data-action="setMaxExchange">Máx</button>
+      </div>
+
+      <div class="st-currency-preview-box {{#if exchangePreviewValid}}is-valid{{else}}is-invalid{{/if}}">
+        <i class="fa-solid fa-calculator"></i>
+        <span>{{exchangePreviewText}}</span>
+      </div>
+
+      <div class="st-currency-mgr-actions">
+        <button type="button" class="st-btn st-btn-primary" data-action="convertCoins" {{#unless exchangePreviewValid}}disabled{{/unless}}>
+          <i class="fa-solid fa-arrow-right-arrow-left"></i> Converter Moedas
+        </button>
+        <button type="button" class="st-btn" data-action="consolidateAll">
+          <i class="fa-solid fa-coins"></i> Trocar Tudo p/ Maiores Moedas
+        </button>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isSummaryTab}}
+    <div class="st-bank-list">
+      {{#each currencies}}
+        <div class="st-bank-row">
+          <div class="st-currency-mgr-curr">
+            <img src="{{this.img}}" alt="{{this.name}}" class="st-coin-icon" />
+            <div>
+              <strong>{{this.name}} ({{this.symbol}})</strong>
+              <div class="st-bank-balances">
+                <span>Em mãos: <strong>{{this.carried}}</strong></span>
+                <span>Banco: <strong>{{this.banked}}</strong></span>
+                <span>Subtotal: <strong>{{this.subtotalValue}} {{../baseSymbol}}</strong></span>
+                <span>Peso: <strong>{{this.totalWeight}} kg</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+    <div class="st-currency-mgr-actions">
+      <button type="button" class="st-btn" data-action="syncPhysicalItems">
+        <i class="fa-solid fa-rotate"></i> Sincronizar Itens Físicos de Moeda
+      </button>
+    </div>
+  {{/if}}
+</div>

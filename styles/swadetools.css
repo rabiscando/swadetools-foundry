@@ -1,0 +1,3442 @@
+.swadetools-app .window-content {
+  padding: 0;
+  background: #141210;
+  color: #e8dfd3;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.swadetools-app [data-application-part="shell"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.swadetools-app .st-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.swadetools-app .st-login-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 24px;
+}
+
+.swadetools-app .st-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #1d1915;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swadetools-app .st-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e0b94b;
+}
+
+.swadetools-app .st-brand h2 {
+  margin: 0;
+  border: none;
+  font-size: 18px;
+}
+
+.swadetools-app .st-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swadetools-app .st-login-form label,
+.swadetools-app .st-settings-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #cbbba6;
+}
+
+.swadetools-app input,
+.swadetools-app select {
+  background: #0f0d0b;
+  color: #f3ece2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+
+.swadetools-app .st-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #1c1814;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swadetools-app .st-tab {
+  background: transparent;
+  color: #bfb09c;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-app .st-tab.active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #f3d26a;
+  font-weight: 600;
+}
+
+.swadetools-app .st-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-app .st-user-pill {
+  font-size: 12px;
+  color: #9be0a5;
+  padding: 3px 8px;
+  background: rgba(66, 175, 91, 0.12);
+  border-radius: 999px;
+}
+
+.swadetools-app .st-icon-btn {
+  background: #26201b;
+  color: #dfd3c3;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.swadetools-app .st-alert {
+  padding: 8px 12px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-alert-error {
+  background: rgba(190, 46, 46, 0.22);
+  border-bottom: 1px solid rgba(235, 87, 87, 0.45);
+  color: #ffb8b8;
+}
+
+.swadetools-app .st-alert-ok {
+  background: rgba(46, 160, 87, 0.2);
+  border-bottom: 1px solid rgba(76, 200, 120, 0.45);
+  color: #b5f5c8;
+}
+
+.swadetools-app .st-workspace {
+  display: grid;
+  grid-template-columns: 230px minmax(360px, 1.3fr) minmax(280px, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.swadetools-app .st-workspace.st-workspace-2col {
+  grid-template-columns: minmax(420px, 1.35fr) minmax(300px, 1fr);
+}
+
+.swadetools-app .st-col-sources,
+.swadetools-app .st-col-items,
+.swadetools-app .st-col-preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px;
+  gap: 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.swadetools-app .st-col-preview {
+  border-right: none;
+  overflow-y: auto;
+}
+
+.swadetools-app .st-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #d4af37;
+}
+
+.swadetools-app .st-source-list,
+.swadetools-app .st-item-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swadetools-app .st-source-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  padding: 6px 8px;
+  background: #1b1713;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #ded2c2;
+  cursor: pointer;
+}
+
+.swadetools-app .st-source-btn.active {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: #d4af37;
+  color: #fff;
+}
+
+.swadetools-app .st-source-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swadetools-app .st-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.swadetools-app .st-pill {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #1f1a16;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbbba6;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swadetools-app .st-pill.active {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #14110e;
+  font-weight: 700;
+}
+
+.swadetools-app .st-toolbar,
+.swadetools-app .st-bulk-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swadetools-app .st-toolbar .st-input {
+  flex: 1;
+}
+
+.swadetools-app .st-btn-xs {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: #231e19;
+  color: #dfd3c3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.swadetools-app .st-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: #1a1612;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.swadetools-app .st-item-row.previewing {
+  border-color: #d4af37;
+  background: #231d16;
+}
+
+.swadetools-app .st-thumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #0d0b09;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.swadetools-app .st-item-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swadetools-app .st-item-meta {
+  font-size: 11px;
+  color: #9e9180;
+}
+
+.swadetools-app .st-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #d8ccb8;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-status {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-status-new {
+  background: rgba(74, 158, 255, 0.16);
+  color: #8cc2ff;
+}
+
+.swadetools-app .st-status-exists {
+  background: rgba(76, 175, 80, 0.18);
+  color: #9de2a0;
+}
+
+.swadetools-app .st-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swadetools-app .st-preview-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swadetools-app .st-preview-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.swadetools-app .st-preview-head h3 {
+  margin: 0 0 4px 0;
+  border: none;
+  font-size: 15px;
+}
+
+.swadetools-app .st-preview-badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.swadetools-app .st-prop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  background: #1b1713;
+  border-radius: 6px;
+}
+
+.swadetools-app .st-prop-grid dt {
+  font-size: 10px;
+  color: #a69885;
+  text-transform: uppercase;
+}
+
+.swadetools-app .st-prop-grid dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.swadetools-app .st-preview-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d7cbba;
+  background: #181410;
+  padding: 8px;
+  border-radius: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.swadetools-app .st-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #1c1814;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.swadetools-app .st-footer-options,
+.swadetools-app .st-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.swadetools-app .st-inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.swadetools-app .st-btn {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #25201a;
+  color: #ece3d5;
+  cursor: pointer;
+}
+
+.swadetools-app .st-btn-primary {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #14110e;
+  font-weight: 700;
+}
+
+.swadetools-app .st-btn-danger {
+  background: #7c2323;
+  border-color: #9e3131;
+}
+
+.swadetools-app .st-btn-full {
+  width: 100%;
+}
+
+.swadetools-app .st-settings-panel {
+  padding: 18px 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.swadetools-app .st-settings-panel > * {
+  max-width: 900px;
+  flex-shrink: 0;
+}
+
+.swadetools-app .st-settings-panel h3,
+.swadetools-app .st-settings-panel h4,
+.swadetools-app .st-settings-panel p {
+  margin: 0;
+}
+
+.swadetools-app .st-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #1a1612;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.swadetools-app .st-rule-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.swadetools-app .st-rule-desc {
+  font-size: 11px;
+  color: #9e9180;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.swadetools-app .st-currency-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swadetools-bank-dialog .st-bank-wrap {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swadetools-bank-dialog .st-bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swadetools-bank-dialog .st-bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.swadetools-bank-dialog .st-bank-balances {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.swadetools-bank-dialog .st-bank-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-bank-dialog .st-bank-amount {
+  width: 72px;
+}
+
+.swadetools-item-rules-box {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px dashed rgba(212, 175, 55, 0.5);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.swadetools-item-rules-box h4 {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+}
+
+.swadetools-bank-btn {
+  margin-top: 6px;
+  width: 100%;
+  font-size: 11px;
+}
+
+.swadetools-comfort-badge {
+  margin-left: 6px;
+  color: #d4af37;
+  font-size: 11px;
+}
+
+.swadetools-container-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #e6cf8b;
+}
+
+.swadetools-mount-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  font-size: 10px;
+  line-height: 1.45;
+  border-radius: 999px;
+  background: rgba(76, 175, 80, 0.16);
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  color: #9de2a0;
+  cursor: pointer;
+}
+
+.swadetools-nested-row {
+  margin-left: calc(var(--st-depth, 1) * 14px) !important;
+  border-left: 2px solid rgba(212, 175, 55, 0.45);
+  padding-left: 6px !important;
+}
+
+.swadetools-nested-row.swadetools-nested-comfortable {
+  border-left-color: #d4af37;
+}
+
+.swadetools-item-submeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 4px 34px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #d8ccb8;
+  grid-column: 1 / -1;
+  flex: 1 0 100%;
+}
+
+.vehicle .item-list .item.swadetools-has-submeta {
+  flex-wrap: wrap;
+}
+
+.swadetools-nest-label {
+  color: #e6cf8b;
+}
+
+.swadetools-container-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10.5px;
+}
+
+.swadetools-container-summary.is-comfortable,
+.swadetools-rule-pill.is-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #f6dc82;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.swadetools-rule-pill {
+  font-size: 10.5px;
+  color: #b7aa96;
+}
+
+.swadetools-rule-pill.is-inactive {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+.swadetools-weight-adjusted {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9de2a0;
+}
+
+.swadetools-item-container-summary {
+  margin: 6px 0 0 0;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.swadetools-enc-savings {
+  font-size: 11px;
+  color: #9de2a0;
+}
+
+.swadetools-ammo-die-select {
+  margin-left: 6px;
+  font-size: 10px;
+  padding: 1px 4px;
+  height: 20px;
+}
+
+.swadetools-app .st-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swadetools-app .st-empty,
+.swadetools-app .st-empty-small,
+.swadetools-app .st-loading {
+  padding: 16px;
+  text-align: center;
+  color: #9e9180;
+}
+
+.swadetools-app .st-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.swadetools-app .st-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.swadetools-app .st-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #201b16;
+  color: #cfbfa8;
+}
+
+.swadetools-app .st-sync-pill.st-sync-connected {
+  border-color: rgba(76, 175, 80, 0.45);
+  background: rgba(76, 175, 80, 0.14);
+  color: #9de2a0;
+}
+
+.swadetools-app .st-sync-pill.st-sync-connecting {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #f3d778;
+}
+
+.swadetools-app .st-sync-pill.st-sync-error {
+  border-color: rgba(229, 83, 83, 0.5);
+  background: rgba(229, 83, 83, 0.14);
+  color: #f59c9c;
+}
+
+.swadetools-app .st-sync-text-connected { color: #9de2a0; }
+.swadetools-app .st-sync-text-connecting { color: #f3d778; }
+.swadetools-app .st-sync-text-error,
+.swadetools-app .st-text-error { color: #f59c9c; }
+
+.swadetools-dir-actions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.swadetools-dir-actions-grid > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  flex: none !important;
+  min-height: 30px;
+  height: auto;
+  padding: 5px 6px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+}
+
+.swadetools-dir-actions-grid.is-odd-count > button:last-child {
+  grid-column: 1 / -1;
+}
+
+.swadetools-api-dir-btn {
+  margin: 0;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 8px;
+}
+
+.swadetools-sheet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(76, 175, 80, 0.16);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #9de2a0;
+  cursor: pointer;
+}
+
+.swadetools-app .st-preview-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swadetools-app .st-btn-accent {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.25), rgba(168, 128, 28, 0.22));
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #f6dc82;
+}
+
+.swadetools-app .st-btn-accent:hover {
+  background: rgba(212, 175, 55, 0.34);
+}
+
+.swadetools-builder-app {
+  --accent: #d4af37;
+  --border-color: rgba(255, 255, 255, 0.14);
+  --text-primary: #f3ece2;
+  --text-secondary: #cbbba6;
+  --text-muted: #9e9180;
+}
+
+.swadetools-app button:disabled,
+.swadetools-app .st-btn:disabled,
+.swadetools-app .st-btn-xs:disabled,
+.swadetools-app .st-pill:disabled,
+.swadetools-app .st-tab:disabled {
+  opacity: 0.32 !important;
+  filter: grayscale(0.75);
+  cursor: not-allowed !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #847868 !important;
+  box-shadow: none !important;
+}
+
+.swadetools-builder-app .st-builder-topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #1c1814;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-builder-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.swadetools-builder-app .st-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-builder-budgets,
+.swadetools-builder-app .st-builder-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-badge.is-complete {
+  border-color: rgba(76, 175, 80, 0.55);
+  background: rgba(76, 175, 80, 0.14);
+  color: #a9e6ac;
+}
+
+.swadetools-builder-app .st-tab.is-valid:not(.active) {
+  color: #a8e2ad;
+  border-color: rgba(76, 175, 80, 0.25);
+}
+
+.swadetools-builder-app .st-builder-offline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  flex: 1;
+}
+
+.swadetools-builder-app .st-builder-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swadetools-builder-app .st-builder-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  align-items: start;
+}
+
+.swadetools-builder-app .st-builder-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #cbbba6;
+  min-width: 0;
+}
+
+.swadetools-builder-app textarea,
+.swadetools-builder-app .st-input,
+.swadetools-builder-app .st-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0f0d0b;
+  color: #f3ece2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-family: inherit;
+}
+
+.swadetools-builder-app .st-builder-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 10px;
+}
+
+.swadetools-builder-app .st-builder-attrs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .swadetools-builder-app .st-builder-attrs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+
+.swadetools-builder-app .st-attr-card {
+  align-items: center;
+  text-align: center;
+  padding: 14px 10px;
+  gap: 10px;
+}
+
+.swadetools-builder-app .st-builder-full {
+  grid-column: 1 / -1;
+}
+
+.swadetools-builder-app .st-builder-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 10px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.swadetools-builder-app .st-builder-sources-grid .st-checkbox-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.swadetools-builder-app .st-builder-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.swadetools-builder-app .st-builder-pane,
+.swadetools-builder-app .st-builder-card {
+  background: #1b1713;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.swadetools-builder-app .st-builder-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.swadetools-builder-app .st-builder-card-badges {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-builder-scroll-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.swadetools-builder-app .st-builder-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.swadetools-builder-app .st-builder-card.is-selected {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+
+.swadetools-builder-app .st-builder-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+}
+
+.swadetools-builder-app .st-builder-btn-pair {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-builder-btn-pair .st-btn-xs {
+  min-width: 28px;
+  justify-content: center;
+}
+
+.swadetools-builder-app .st-builder-die-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f3d778;
+}
+
+.swadetools-builder-app .st-race-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swadetools-builder-app .st-race-toolbar .st-input {
+  flex: 1 1 220px;
+}
+
+.swadetools-builder-app .st-builder-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #1c1814;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-step-hint {
+  font-size: 12px;
+  color: #f4b77b;
+  flex: 1;
+  text-align: center;
+}
+
+.swadetools-builder-app .st-step-hint.is-valid {
+  color: #9de2a0;
+}
+
+.swadetools-builder-app .st-builder-picker-host {
+  background: #181411;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.swadetools-builder-app .adv-picker-header-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.swadetools-builder-app .adv-picker-sync-hidden {
+  display: none !important;
+}
+
+.swadetools-builder-app .adv-picker-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.swadetools-builder-app .adv-picker-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.swadetools-builder-app .adv-picker-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.swadetools-builder-app .adv-picker-search-wrap > i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.swadetools-builder-app .adv-picker-search-input {
+  width: 100%;
+  padding: 6px 10px 6px 28px !important;
+  font-size: 12px !important;
+}
+
+.swadetools-builder-app .adv-picker-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.swadetools-builder-app .adv-picker-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swadetools-builder-app .adv-picker-pill.active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.swadetools-builder-app .adv-picker-pill .cnt {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.swadetools-builder-app .adv-picker-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swadetools-builder-app .adv-picker-select {
+  flex: 1 1 140px;
+  font-size: 11.5px !important;
+}
+
+.swadetools-builder-app .adv-picker-shell {
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  min-height: 360px;
+}
+
+.swadetools-builder-app .adv-picker-list-col,
+.swadetools-builder-app .adv-picker-detail-col {
+  max-height: 520px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.swadetools-builder-app .adv-picker-list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.swadetools-builder-app button.adv-picker-item,
+.swadetools-builder-app button.adv-picker-subpower-item,
+.swadetools-builder-app button.st-master-item {
+  width: 100%;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  height: auto !important;
+  min-height: 50px;
+  margin: 0 !important;
+  line-height: 1.35;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  overflow: visible;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.swadetools-builder-app button.adv-picker-item:hover,
+.swadetools-builder-app button.adv-picker-subpower-item:hover,
+.swadetools-builder-app button.st-master-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.swadetools-builder-app button.adv-picker-item.is-selected,
+.swadetools-builder-app button.adv-picker-subpower-item.is-selected,
+.swadetools-builder-app button.st-master-item.is-selected {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+
+.swadetools-builder-app button.adv-picker-item.is-inspected,
+.swadetools-builder-app button.adv-picker-subpower-item.is-inspected,
+.swadetools-builder-app button.st-master-item.is-inspected {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(212, 175, 55, 0.72);
+}
+
+.swadetools-builder-app button.adv-picker-item.status-blocked,
+.swadetools-builder-app button.adv-picker-subpower-item.status-blocked {
+  opacity: 0.7;
+}
+
+.swadetools-builder-app button.adv-picker-item.status-unmet,
+.swadetools-builder-app button.adv-picker-subpower-item.status-unmet,
+.swadetools-builder-app button.st-master-item.is-unmet {
+  border-left: 3px solid #f39c12;
+}
+
+.swadetools-builder-app .adv-picker-item-top,
+.swadetools-builder-app .st-master-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.swadetools-builder-app .adv-picker-item-title,
+.swadetools-builder-app .st-master-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+
+.swadetools-builder-app .adv-picker-item-badges,
+.swadetools-builder-app .st-master-item-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.swadetools-builder-app .adv-badge-rank,
+.swadetools-builder-app .adv-badge-src {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.swadetools-builder-app .adv-badge-src {
+  color: var(--accent);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.swadetools-builder-app .adv-picker-slot-tag,
+.swadetools-builder-app .st-slot-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #111;
+  white-space: nowrap;
+}
+
+.swadetools-builder-app .adv-picker-slot-tag.sec {
+  background: #74b9ff;
+  color: #111;
+}
+
+.swadetools-builder-app .adv-picker-item-sub,
+.swadetools-builder-app .st-master-item-sub {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.swadetools-builder-app .adv-picker-detail-placeholder {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px;
+  gap: 8px;
+}
+
+.swadetools-builder-app .adv-picker-detail-header,
+.swadetools-builder-app .st-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.swadetools-builder-app .adv-picker-detail-title,
+.swadetools-builder-app .st-detail-title {
+  margin: 0 0 5px 0;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.swadetools-builder-app .adv-picker-detail-badges,
+.swadetools-builder-app .st-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.swadetools-builder-app .adv-detail-chip,
+.swadetools-builder-app .st-detail-chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.swadetools-builder-app .adv-detail-chip.accent,
+.swadetools-builder-app .st-detail-chip.accent {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.38);
+  color: var(--accent);
+}
+
+.swadetools-builder-app .adv-detail-chip.purple {
+  background: rgba(155, 89, 182, 0.2);
+  border-color: rgba(155, 89, 182, 0.45);
+  color: #d7bde2;
+}
+
+.swadetools-builder-app .st-detail-chip.complete {
+  background: rgba(76, 175, 80, 0.16);
+  border-color: rgba(76, 175, 80, 0.45);
+  color: #a9e6ac;
+}
+
+.swadetools-builder-app .st-detail-chip.danger {
+  background: rgba(231, 76, 60, 0.16);
+  border-color: rgba(231, 76, 60, 0.45);
+  color: #fab1a0;
+}
+
+.swadetools-builder-app .adv-picker-status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.swadetools-builder-app .adv-picker-meta-line,
+.swadetools-builder-app .st-detail-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.swadetools-builder-app .adv-picker-rich-body,
+.swadetools-builder-app .st-rich-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  padding-top: 9px;
+  margin-top: 8px;
+  word-break: break-word;
+}
+
+.swadetools-builder-app .adv-picker-rich-body p,
+.swadetools-builder-app .st-rich-desc p {
+  margin: 0 0 8px 0;
+}
+
+.swadetools-builder-app .adv-picker-rich-body table,
+.swadetools-builder-app .st-rich-desc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.swadetools-builder-app .adv-picker-rich-body th,
+.swadetools-builder-app .adv-picker-rich-body td,
+.swadetools-builder-app .st-rich-desc th,
+.swadetools-builder-app .st-rich-desc td {
+  border: 1px solid var(--border-color);
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.swadetools-builder-app .adv-picker-summary-callout {
+  background: rgba(52, 152, 219, 0.1);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.swadetools-builder-app .adv-picker-subhead {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 10px 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-builder-app .adv-picker-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.swadetools-builder-app .adv-picker-mini-pill {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.swadetools-builder-app .adv-picker-mini-pill.has {
+  border-color: rgba(46, 204, 113, 0.38);
+  color: #a9dfbf;
+}
+
+.swadetools-builder-app .adv-picker-mini-pill.above {
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #f8c471;
+}
+
+.swadetools-builder-app .adv-picker-slots-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 6px;
+}
+
+.swadetools-builder-app .adv-picker-slot-chip {
+  flex: 1 1 170px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 10.5px;
+}
+
+.swadetools-builder-app .adv-picker-slot-chip.filled {
+  border-style: solid;
+  border-color: var(--accent);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.swadetools-builder-app .adv-picker-slot-chip .slot-lbl {
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.swadetools-builder-app .adv-picker-slot-chip .slot-val {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.swadetools-builder-app .adv-picker-slot-chip button.slot-clear {
+  background: none;
+  border: none;
+  color: #ff7675;
+  font-size: 14px;
+  line-height: 1;
+  height: auto;
+  min-height: 0;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.swadetools-builder-app .adv-picker-slot-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.swadetools-builder-app button.adv-slot-assign-btn {
+  height: auto;
+  min-height: 0;
+  line-height: 1.25;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.swadetools-builder-app button.adv-slot-assign-btn.active {
+  background: var(--accent);
+  color: #111;
+}
+
+.swadetools-builder-app .adv-picker-new-powers-box {
+  margin-top: 10px;
+  background: rgba(155, 89, 182, 0.08);
+  border: 1px solid rgba(162, 155, 254, 0.35);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.swadetools-builder-app .adv-picker-new-powers-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dcd6f7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.swadetools-builder-app .adv-picker-subpower-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.swadetools-builder-app .adv-picker-subpower-grid {
+  display: grid;
+  grid-template-columns: minmax(195px, 44%) 1fr;
+  gap: 8px;
+  min-height: 220px;
+}
+
+.swadetools-builder-app .adv-picker-subpower-list {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+
+.swadetools-builder-app .adv-picker-subpower-detail {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+
+.swadetools-builder-app .adv-picker-subpower-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.swadetools-builder-app .adv-picker-power-mods ul,
+.swadetools-builder-app .st-detail-bullets {
+  margin: 4px 0 0 16px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.swadetools-builder-app .adv-picker-trapping {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 5px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.swadetools-builder-app button.adv-picker-desc-toggle {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  height: auto;
+  min-height: 0;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.swadetools-builder-app .adv-picker-warn-inline {
+  font-size: 11px;
+  color: #fab1a0;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  background: rgba(231, 76, 60, 0.14);
+  border: 1px solid rgba(231, 76, 60, 0.35);
+  border-radius: 4px;
+}
+
+.swadetools-builder-app .adv-picker-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.swadetools-builder-app .st-badge-gold {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #f6dc82;
+}
+
+/* Builder Master-Detail & New Powers Step */
+.swadetools-builder-app .st-tab.is-skipped {
+  opacity: 0.45;
+}
+
+.swadetools-builder-app .st-tab-pill {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.22);
+  color: #f6dc82;
+  font-weight: 700;
+}
+
+.swadetools-builder-app .st-master-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 42%) 1fr;
+  gap: 12px;
+  min-height: 360px;
+  flex: 0 0 auto;
+}
+
+.swadetools-builder-app .st-master-list,
+.swadetools-builder-app .st-detail-pane {
+  min-height: 360px;
+  max-height: 460px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #171410;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.swadetools-builder-app .st-master-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swadetools-builder-app .st-skills-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 34%) minmax(230px, 30%) 1fr;
+  gap: 10px;
+  min-height: 400px;
+  flex: 0 0 auto;
+}
+
+.swadetools-builder-app .st-skills-layout .st-master-list,
+.swadetools-builder-app .st-skills-layout .st-builder-scroll-pane,
+.swadetools-builder-app .st-skills-layout .st-detail-pane {
+  min-height: 360px;
+  max-height: 460px;
+}
+
+.swadetools-builder-app .st-tall-scroll {
+  min-height: 320px;
+  max-height: 440px;
+}
+
+.swadetools-builder-app .st-compact-top {
+  flex-shrink: 0;
+}
+
+.swadetools-builder-app .st-chip-wrap,
+.swadetools-builder-app .st-owned-equip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swadetools-builder-app .st-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 11.5px;
+}
+
+.swadetools-builder-app .st-selected-chip.is-warning {
+  border-color: rgba(243, 156, 18, 0.75);
+  background: rgba(243, 156, 18, 0.14);
+}
+
+.swadetools-builder-app .st-edge-choice-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swadetools-builder-app .st-edge-choice-box.is-pending {
+  border-color: rgba(243, 156, 18, 0.7);
+  background: rgba(243, 156, 18, 0.1);
+}
+
+.swadetools-builder-app .st-edge-choice-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #f6dc82;
+}
+
+.swadetools-builder-app .st-edge-choice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.swadetools-builder-app .st-veteran-box-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.swadetools-builder-app .st-veteran-effects-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.swadetools-builder-app .st-badge-warn {
+  background: rgba(231, 76, 60, 0.16);
+  border-color: rgba(231, 76, 60, 0.45);
+  color: #fab1a0;
+}
+
+.swadetools-builder-app .st-edge-weapon-input {
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+
+.swadetools-builder-app button.st-chip-link,
+.swadetools-builder-app button.st-row-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  justify-content: flex-start;
+}
+
+.swadetools-builder-app button.st-chip-link:hover,
+.swadetools-builder-app button.st-row-link:hover {
+  color: var(--accent);
+}
+
+.swadetools-builder-app .st-builder-row.is-inspected {
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.swadetools-builder-app .st-builder-row.is-fixed {
+  border-style: dashed;
+  border-color: rgba(212, 175, 55, 0.35);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.swadetools-builder-app .st-badge-fixed {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.38);
+  color: #f4d47c;
+  white-space: nowrap;
+}
+
+.swadetools-builder-app button.st-chip-remove {
+  background: none;
+  border: none;
+  color: #ff7675;
+  font-size: 14px;
+  line-height: 1;
+  height: auto;
+  min-height: 0;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.swadetools-builder-app .st-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.swadetools-builder-app .st-detail-subcard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 11.5px;
+}
+
+.swadetools-builder-app .st-stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.swadetools-builder-app .st-inline-actions,
+.swadetools-builder-app .st-mandatory-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swadetools-builder-app .st-select-compact {
+  width: auto;
+  min-width: 170px;
+}
+
+.swadetools-builder-app .st-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.swadetools-builder-app .st-muted {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .swadetools-builder-app .st-master-detail,
+  .swadetools-builder-app .st-skills-layout,
+  .swadetools-builder-app .adv-picker-shell,
+  .swadetools-builder-app .adv-picker-subpower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .swadetools-builder-app .st-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Veteran Weird West / Dark World Modals & Companion Picker */
+.swadetools-builder-app .veterano-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(6, 5, 10, 0.88);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.swadetools-builder-app .veterano-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+  perspective: 1100px;
+}
+
+.swadetools-builder-app .veterano-card {
+  width: 170px;
+  height: 245px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.swadetools-builder-app .veterano-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.swadetools-builder-app .veterano-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  border: 2px solid #d4af37;
+}
+
+.swadetools-builder-app .veterano-card-back {
+  background: radial-gradient(circle at center, #2d1e2f 0%, #120d15 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swadetools-builder-app .veterano-card-back-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #f6dc82;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px dashed rgba(212, 175, 55, 0.55);
+  border-radius: 8px;
+  padding: 24px 16px;
+}
+
+.swadetools-builder-app .veterano-card-back-inner i {
+  font-size: 38px;
+}
+
+.swadetools-builder-app .veterano-card-front {
+  background: linear-gradient(155deg, #fbf7ec 0%, #ede3c9 100%);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  color: #1a1a2e;
+}
+
+.swadetools-builder-app .veterano-card.is-red .veterano-card-front {
+  color: #b71c1c;
+}
+
+.swadetools-builder-app .veterano-card-corner {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.swadetools-builder-app .veterano-card-corner.bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.swadetools-builder-app .veterano-card-center {
+  font-size: 36px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.swadetools-builder-app .veterano-horror-dialog {
+  max-width: 500px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.swadetools-builder-app .veterano-horror-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(169, 50, 38, 0.9) 0%, rgba(74, 18, 18, 0.95) 100%);
+  border: 2px solid #d4af37;
+  color: #fff6db;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.swadetools-builder-app .veterano-horror-title {
+  margin: 0;
+  color: #f6dc82;
+  font-size: 16px;
+}
+
+.swadetools-builder-app .veterano-text-box {
+  width: 100%;
+  background: rgba(20, 18, 25, 0.96);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-align: center;
+  opacity: 0.92;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swadetools-builder-app .veterano-text-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.swadetools-builder-app .veterano-text-box h4 {
+  margin: 0;
+  color: #f6dc82;
+  font-size: 15px;
+}
+
+.swadetools-builder-app .veterano-text-box p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.swadetools-builder-app .veterano-hindrance-tag {
+  font-size: 11.5px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(231, 76, 60, 0.16);
+  border: 1px solid rgba(231, 76, 60, 0.45);
+  color: #fab1a0;
+}
+
+.swadetools-builder-app .veterano-advance-tag {
+  font-size: 11.5px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #f6dc82;
+}
+
+.swadetools-builder-app .st-veteran-major-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.swadetools-builder-app .veterano-close-btn {
+  align-self: center;
+  padding: 8px 20px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d4af37, #a88220);
+  border: none;
+  color: #16120c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.swadetools-builder-app .st-companion-modal {
+  width: 92%;
+  max-width: 680px;
+  max-height: 82vh;
+  background: rgba(18, 16, 22, 0.98);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.swadetools-builder-app .st-companion-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.swadetools-builder-app .st-companion-modal-head h3 {
+  margin: 0;
+  color: #f6dc82;
+  font-size: 15px;
+}
+
+.swadetools-builder-app .st-companion-modal-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 56vh;
+  padding-right: 4px;
+}
+
+.swadetools-builder-app .st-companion-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.swadetools-builder-app .st-companion-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.swadetools-builder-app .st-companion-row-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Foundry v14 / SWADE v6+ Sheet Readability, Texture & Compact Compat Layer
+   ========================================================================== */
+
+/* 1. Native SWADE v6 Dark/Light contrast polish (all .swade-official sheets) */
+body.theme-dark .swade-official:not(.theme-light),
+.swade-official.themed.theme-dark {
+  --section-header-color: #f27462;
+  --add-button-color: #cbd5e1;
+}
+
+body.theme-dark .swade-official:not(.theme-light) #conviction,
+.swade-official.themed.theme-dark #conviction {
+  color: #f27462;
+}
+
+body.theme-dark .swade-official:not(.theme-light) #conviction .conviction-counterinput[type],
+.swade-official.themed.theme-dark #conviction .conviction-counterinput[type] {
+  background-color: rgba(37, 48, 68, 0.94);
+  color: #f6f1e7;
+  border: 1px solid rgba(180, 198, 224, 0.28);
+  border-radius: 4px;
+}
+
+body.theme-dark .swade-official:not(.theme-light) .tabs .active,
+body.theme-dark .swade-official:not(.theme-light) .tabs [data-action="tab"].active,
+.swade-official.themed.theme-dark .tabs .active,
+.swade-official.themed.theme-dark .tabs [data-action="tab"].active {
+  color: #ff8370;
+}
+
+body.theme-dark .swade-official:not(.theme-light) .item-create:hover,
+body.theme-dark .swade-official:not(.theme-light) .item-create:focus,
+body.theme-dark .swade-official:not(.theme-light) .add-effect:hover,
+body.theme-dark .swade-official:not(.theme-light) .add-effect:focus,
+.swade-official.themed.theme-dark .item-create:hover,
+.swade-official.themed.theme-dark .item-create:focus,
+.swade-official.themed.theme-dark .add-effect:hover,
+.swade-official.themed.theme-dark .add-effect:focus {
+  color: #ffffff;
+}
+
+body.theme-dark .swade-official:not(.theme-light) .armor-display::before,
+body.theme-dark .swade-official:not(.theme-light) .parry-display::before,
+.swade-official.themed.theme-dark .armor-display::before,
+.swade-official.themed.theme-dark .parry-display::before {
+  filter: brightness(1.06);
+}
+
+body.theme-dark .swade-official:not(.theme-light) .armor-display,
+body.theme-dark .swade-official:not(.theme-light) .parry-display,
+.swade-official.themed.theme-dark .armor-display,
+.swade-official.themed.theme-dark .parry-display {
+  color: #12151c;
+  font-weight: 800;
+  isolation: isolate;
+  z-index: 1;
+}
+
+body.theme-light .swade-official:not(.theme-dark),
+.swade-official.themed.theme-light {
+  --section-header-color: #972824;
+  --add-button-color: #403021;
+}
+
+body.theme-light .swade-official:not(.theme-dark) #conviction,
+.swade-official.themed.theme-light #conviction {
+  color: #972824;
+}
+
+body.theme-light .swade-official:not(.theme-dark) .armor-display::before,
+body.theme-light .swade-official:not(.theme-dark) .parry-display::before,
+.swade-official.themed.theme-light .armor-display::before,
+.swade-official.themed.theme-light .parry-display::before {
+  filter: brightness(0.24) contrast(1.15);
+}
+
+body.theme-light .swade-official:not(.theme-dark) .armor-display,
+body.theme-light .swade-official:not(.theme-dark) .parry-display,
+.swade-official.themed.theme-light .armor-display,
+.swade-official.themed.theme-light .parry-display {
+  color: #faf6ed;
+  font-weight: 800;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.swade-official .note-box .note-main {
+  background-size: 100% auto;
+}
+
+/* 2. Compatibility layer when swade-compact-sheet (v13) is active on Foundry v14 / SWADE v6+ */
+body.theme-dark.swadetools-compact-compat .swade-official:not(.theme-light):not(.deadlands-sheet):not(.swpf-sheet),
+body.theme-dark .swade-official.swadetools-compact-compat:not(.theme-light):not(.deadlands-sheet):not(.swpf-sheet),
+.swadetools-compact-compat .swade-official.themed.theme-dark:not(.deadlands-sheet):not(.swpf-sheet),
+.swade-official.swadetools-compact-compat.themed.theme-dark:not(.deadlands-sheet):not(.swpf-sheet) {
+  --color-scheme: dark;
+  --color-text-emphatic: #f6f1e7;
+  --color-text-primary: #eae3d5;
+  --color-text-secondary: #cdd5e2;
+  --color-text-subtle: #a7b2c4;
+  --section-header-color: #f27462;
+  --add-button-color: #d2dbe8;
+  --input-background: #253044;
+  --input-text-color: #f6f1e7;
+  --invert-if-dark: invert(1);
+  --st-window-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+  --st-sheet-surface: linear-gradient(180deg, rgba(17, 22, 34, 0.72) 0%, rgba(12, 16, 26, 0.80) 100%);
+  --st-sheet-surface-border: rgba(255, 255, 255, 0.14);
+  --st-sheet-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.45);
+  --st-tab-bg: rgba(28, 36, 54, 0.88);
+  --st-tab-hover-bg: rgba(42, 53, 78, 0.96);
+  --st-tab-active-bg: rgba(20, 26, 40, 0.96);
+  --st-tab-border: rgba(255, 255, 255, 0.14);
+  --st-tab-active-border: rgba(255, 255, 255, 0.22);
+  --st-tab-fg: #cdd5e2;
+  --st-tab-hover-fg: #f6f1e7;
+  --st-tab-active-fg: #ff8370;
+  --st-tab-active-shadow: 0 -2px 8px rgba(0, 0, 0, 0.35);
+  --st-subtab-bg: rgba(255, 255, 255, 0.04);
+  --st-subtab-active-bg: rgba(242, 116, 98, 0.14);
+  --st-subtab-active-border: rgba(242, 116, 98, 0.45);
+  --st-note-bg: #141820;
+  --st-paperboard-img: url("../../../systems/swade/assets/paperboard-texture-dark.webp");
+  --st-note-img: url("../../../systems/swade/assets/skills_bg_dark.webp");
+  --st-note-border: rgba(255, 255, 255, 0.15);
+  --st-row-odd: rgba(255, 255, 255, 0.04);
+  --st-row-even: rgba(0, 0, 0, 0.28);
+  --st-row-border: rgba(255, 255, 255, 0.10);
+  --st-card-bg: rgba(21, 28, 42, 0.84);
+  --st-card-border: rgba(255, 255, 255, 0.16);
+  --st-counter-input-bg: rgba(255, 255, 255, 0.08);
+  --st-counter-input-border: rgba(255, 255, 255, 0.22);
+  --st-badge-bg: rgba(29, 37, 54, 0.90);
+  --st-badge-border: rgba(255, 255, 255, 0.20);
+  --st-badge-icon: #dce3ef;
+  --st-badge-hover-bg: rgba(46, 58, 82, 0.96);
+  --st-badge-hover-border: rgba(255, 255, 255, 0.34);
+  --st-badge-hover-icon: #ffffff;
+  --st-ink-emphatic: #f6f1e7;
+  --st-ink-primary: #eae3d5;
+  --st-ink-secondary: #cdd5e2;
+  --st-ink-muted: #a7b2c4;
+  --st-divider: rgba(210, 219, 232, 0.28);
+  --st-crimson: #f27462;
+  --st-fatigue-fg: #f6ad49;
+  --st-wounds-fg: #ff7373;
+  --st-input-bg: #253044;
+  --st-input-readonly-bg: rgba(26, 34, 49, 0.88);
+  --st-input-border: rgba(180, 198, 224, 0.30);
+  --st-control-ink: #d2dbe8;
+  --st-control-hover-ink: #ffffff;
+  --st-die-filter: invert(1) brightness(1.06);
+  --st-shield-filter: brightness(1.06);
+  --st-shield-ink: #12151c;
+}
+
+body.theme-light.swadetools-compact-compat .swade-official:not(.theme-dark):not(.deadlands-sheet):not(.swpf-sheet),
+body.theme-light .swade-official.swadetools-compact-compat:not(.theme-dark):not(.deadlands-sheet):not(.swpf-sheet),
+.swadetools-compact-compat .swade-official.themed.theme-light:not(.deadlands-sheet):not(.swpf-sheet),
+.swade-official.swadetools-compact-compat.themed.theme-light:not(.deadlands-sheet):not(.swpf-sheet) {
+  --color-scheme: light;
+  --color-text-emphatic: #1b140d;
+  --color-text-primary: #241b12;
+  --color-text-secondary: #3b2d1f;
+  --color-text-subtle: #5c4a38;
+  --section-header-color: #972824;
+  --add-button-color: #403021;
+  --input-background: #d3c6af;
+  --input-text-color: #1b140d;
+  --invert-if-dark: none;
+  --st-window-shadow: inset 0 0 24px rgba(84, 62, 34, 0.16);
+  --st-sheet-surface: linear-gradient(180deg, rgba(250, 246, 237, 0.68) 0%, rgba(243, 236, 222, 0.78) 100%);
+  --st-sheet-surface-border: rgba(110, 84, 54, 0.28);
+  --st-sheet-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 4px 12px rgba(58, 42, 24, 0.16);
+  --st-tab-bg: rgba(222, 210, 186, 0.90);
+  --st-tab-hover-bg: rgba(238, 229, 209, 0.96);
+  --st-tab-active-bg: rgba(249, 245, 236, 0.96);
+  --st-tab-border: rgba(110, 84, 54, 0.28);
+  --st-tab-active-border: rgba(110, 84, 54, 0.36);
+  --st-tab-fg: #35271a;
+  --st-tab-hover-fg: #1b140d;
+  --st-tab-active-fg: #972824;
+  --st-tab-active-shadow: 0 -2px 6px rgba(58, 42, 24, 0.12);
+  --st-subtab-bg: rgba(120, 92, 58, 0.08);
+  --st-subtab-active-bg: rgba(151, 40, 36, 0.12);
+  --st-subtab-active-border: rgba(151, 40, 36, 0.38);
+  --st-note-bg: #f3efe5;
+  --st-paperboard-img: url("../../../systems/swade/assets/paperboard-texture.webp");
+  --st-note-img: url("../../../systems/swade/assets/skills_bg.webp");
+  --st-note-border: rgba(110, 84, 54, 0.26);
+  --st-row-odd: rgba(255, 255, 255, 0.36);
+  --st-row-even: rgba(120, 92, 58, 0.11);
+  --st-row-border: rgba(110, 84, 54, 0.20);
+  --st-card-bg: rgba(247, 242, 232, 0.86);
+  --st-card-border: rgba(126, 98, 66, 0.34);
+  --st-counter-input-bg: rgba(120, 92, 58, 0.10);
+  --st-counter-input-border: rgba(110, 84, 54, 0.30);
+  --st-badge-bg: rgba(247, 242, 231, 0.88);
+  --st-badge-border: rgba(120, 74, 34, 0.36);
+  --st-badge-icon: #3b2a1b;
+  --st-badge-hover-bg: rgba(255, 252, 245, 0.96);
+  --st-badge-hover-border: rgba(120, 74, 34, 0.52);
+  --st-badge-hover-icon: #1b140d;
+  --st-ink-emphatic: #1b140d;
+  --st-ink-primary: #241b12;
+  --st-ink-secondary: #3b2d1f;
+  --st-ink-muted: #5c4a38;
+  --st-divider: rgba(88, 65, 42, 0.38);
+  --st-crimson: #972824;
+  --st-fatigue-fg: #9c5100;
+  --st-wounds-fg: #a81c1c;
+  --st-input-bg: #d3c6af;
+  --st-input-readonly-bg: rgba(218, 206, 185, 0.88);
+  --st-input-border: rgba(96, 72, 46, 0.34);
+  --st-control-ink: #403021;
+  --st-control-hover-ink: #972824;
+  --st-die-filter: none;
+  --st-shield-filter: brightness(0.24) contrast(1.15);
+  --st-shield-ink: #faf6ed;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) {
+  background-image: var(--st-paperboard-img);
+  background-repeat: repeat;
+  background-position: left top;
+  color: var(--st-ink-primary);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .window-content,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .window-content {
+  background: transparent;
+  box-shadow: var(--st-window-shadow);
+  color: var(--st-ink-primary);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .sheet-body,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .sheet-body {
+  background: var(--st-sheet-surface);
+  border: 1px solid var(--st-sheet-surface-border);
+  box-shadow: var(--st-sheet-shadow);
+  border-radius: 0 6px 8px 8px;
+  color: var(--st-ink-primary);
+}
+
+/* Primary tabs: fix Font Awesome 7 icons, active state & readable contrast */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs:not(.sub-tabs):not(:has([data-group="about"])),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs:not(.sub-tabs):not(:has([data-group="about"])) {
+  border-bottom: 1px solid var(--st-sheet-surface-border);
+  gap: 3px;
+  padding: 0 2px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 0;
+  color: var(--st-tab-fg);
+  background: var(--st-tab-bg);
+  border: 1px solid var(--st-tab-border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  box-shadow: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"] span,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"] span {
+  display: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"]:hover:not(.active),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"]:hover:not(.active) {
+  background: var(--st-tab-hover-bg);
+  color: var(--st-tab-hover-fg);
+  box-shadow: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"].active,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"].active {
+  position: relative;
+  margin-bottom: -1px;
+  padding-bottom: 7px;
+  background: var(--st-tab-active-bg);
+  color: var(--st-tab-active-fg);
+  border-color: var(--st-tab-active-border);
+  border-top: 2px solid var(--st-tab-active-fg);
+  box-shadow: var(--st-tab-active-shadow);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"]::after,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="primary"]::after {
+  font-family: var(--font-awesome, "Font Awesome 7 Pro");
+  font-weight: 900;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* About sub-tabs (Advances / Background / Notes): restore text labels & readability */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .about-body > nav.tabs,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .about-body > nav.tabs {
+  border-top: 1px solid var(--st-divider);
+  border-bottom: 1px solid var(--st-divider);
+  margin: 4px 0 8px;
+  padding: 4px;
+  gap: 6px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"] {
+  font-size: 1.05em;
+  font-family: var(--section-header-font);
+  line-height: 1.4;
+  padding: 5px 10px;
+  background: var(--st-subtab-bg);
+  color: var(--st-ink-secondary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transform: none;
+  box-shadow: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"]::after,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"]::after {
+  content: none;
+  display: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"] span,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"] span {
+  display: inline;
+  margin: 0;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"]:hover:not(.active),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"]:hover:not(.active) {
+  background: var(--st-tab-hover-bg);
+  color: var(--st-ink-emphatic);
+  transform: none;
+  box-shadow: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"].active,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .tabs [data-group="about"].active {
+  background: var(--st-subtab-active-bg);
+  color: var(--st-crimson);
+  border-color: var(--st-subtab-active-border);
+}
+
+/* Header, Conviction & Derived Inputs */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .window-content .main-grid > .header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .window-content .main-grid > .header {
+  border-bottom: none;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .charname-container input[type],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .charname-container input[type] {
+  color: var(--st-ink-emphatic);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--st-divider);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .character-detail,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .character-detail {
+  margin: 2px 5px;
+  border-bottom: 2px solid var(--st-divider);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .character-detail button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .character-detail input[type],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .character-detail button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .character-detail input[type] {
+  color: var(--st-ink-primary);
+  background: transparent;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .charname-container input::placeholder,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .character-detail input::placeholder,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .charname-container input::placeholder,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .character-detail input::placeholder {
+  color: var(--st-ink-muted);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) #conviction .conviction-toggle,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) #conviction .conviction-toggle {
+  color: var(--st-crimson);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) #conviction .conviction-counterinput[type],
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .derived input,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .currency input,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .currency select,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .pp-counter input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) #conviction .conviction-counterinput[type],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .derived input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .currency input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .currency select,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .pp-counter input {
+  background: var(--st-input-bg);
+  color: var(--st-ink-emphatic);
+  border: 1px solid var(--st-input-border);
+  border-radius: 4px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .derived input[readonly],
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .derived input[readonly] {
+  background: var(--st-input-readonly-bg);
+  color: var(--st-ink-secondary);
+}
+
+/* Counters, Status Badges & Bennies */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .summary .wounds-wrapper,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .summary .fatigue-wrapper,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .summary .wounds-wrapper,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .summary .fatigue-wrapper {
+  background: var(--st-card-bg);
+  border: 1px solid var(--st-card-border);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .counter-header,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .counter-header,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .bennies .counter-header,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .adjust-counter,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .counter-header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .counter-header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .bennies .counter-header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .adjust-counter {
+  color: var(--st-ink-primary);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .wounds,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .wounds {
+  color: var(--st-wounds-fg);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .fatigue,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .fatigue {
+  color: var(--st-fatigue-fg);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .wounds .values,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .fatigue .values,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds-wrapper .wounds .values,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue-wrapper .fatigue .values {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds input,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input {
+  box-sizing: border-box;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  background: var(--st-counter-input-bg);
+  border: 1px solid var(--st-counter-input-border);
+  border-radius: 4px;
+  height: 1.4em;
+  line-height: 1.4em;
+  width: 2.8ch;
+  min-width: 2.6ch;
+  padding: 0 5px;
+  margin: 0;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds input::-webkit-outer-spin-button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds input::-webkit-inner-spin-button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input::-webkit-outer-spin-button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input::-webkit-inner-spin-button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds input::-webkit-outer-spin-button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds input::-webkit-inner-spin-button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input::-webkit-outer-spin-button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .wounds input:focus,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input:focus,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .wounds input:focus,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .fatigue input:focus {
+  outline: none;
+  border-color: currentColor;
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container {
+  background-color: var(--st-badge-bg);
+  border: 1px solid var(--st-badge-border);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container::before,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container::before {
+  background-color: var(--st-badge-icon);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:hover {
+  background-color: var(--st-badge-hover-bg);
+  border-color: var(--st-badge-hover-border);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:hover::before,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:hover::before {
+  background-color: var(--st-badge-hover-icon);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input:checked)::before,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input:checked)::before {
+  background-color: #ffffff;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="shaken"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="shaken"]:checked) {
+  background-color: #6d28d9;
+  border-color: #a78bfa;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="distracted"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="distracted"]:checked) {
+  background-color: #c2410c;
+  border-color: #fb923c;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="vulnerable"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="vulnerable"]:checked) {
+  background-color: #b91c1c;
+  border-color: #f87171;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="bound"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="bound"]:checked) {
+  background-color: #784b2a;
+  border-color: #c08c63;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="entangled"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="entangled"]:checked) {
+  background-color: #4d6322;
+  border-color: #a3be67;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="stunned"]:checked),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .check-container:has(input[data-id="stunned"]:checked) {
+  background-color: #334155;
+  border-color: #94a3b8;
+}
+
+/* Section Headers, Attributes, Dice, Derived Icons */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .section-header .name,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .inventory .header,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effect-header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .section-header .name,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .inventory .header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effect-header {
+  color: var(--st-crimson);
+  border-bottom-color: var(--st-crimson);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute-label,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute-value,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .primary .modifier,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .derived .stat-label,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .encumbrance,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .currency label,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .powers .pp-counter,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute-label,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute-value,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .primary .modifier,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .derived .stat-label,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .encumbrance,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .currency label,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .powers .pp-counter {
+  color: var(--st-ink-primary);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute .die,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .derived .running-die,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die .skill-die-icon,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .primary .attribute .die,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .derived .running-die,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die .skill-die-icon {
+  filter: var(--st-die-filter);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .armor-display::before,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .parry-display::before,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .armor-display::before,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .parry-display::before {
+  filter: var(--st-shield-filter);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .armor-display,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .parry-display,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .armor-display,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .parry-display {
+  color: var(--st-shield-ink);
+  font-weight: 800;
+  isolation: isolate;
+  z-index: 1;
+}
+
+/* Note Boxes (Skills & Quick Access): restore paper texture + high-contrast rows */
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .note-box,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .note-box {
+  margin-top: 2px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main {
+  background-color: var(--st-note-bg);
+  background-image: var(--st-note-img);
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  border: 1px solid var(--st-note-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > *,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > * {
+  border-bottom: 1px solid var(--st-row-border);
+  padding: 3px 6px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *:nth-child(odd),
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > *:nth-child(odd),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *:nth-child(odd),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > *:nth-child(odd) {
+  background-color: var(--st-row-odd);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *:nth-child(even),
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > *:nth-child(even),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .note-box .note-main ol > *:nth-child(even),
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effects-list > *:nth-child(even) {
+  background-color: var(--st-row-even);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-name,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die-modifier,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-name,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effect-label,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .inventory .item-wrapper,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .powers .power,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .description,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .power-details,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .trapping,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-name,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .skills .skill-die-modifier,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-name,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effect-label,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .inventory .item-wrapper,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .powers .power,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .description,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .power-details,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .trapping {
+  color: var(--st-ink-primary);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) details > summary::marker,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .advance-track .faded,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) details > summary::marker,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .advance-track .faded {
+  color: var(--st-ink-muted);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-controls button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effect-controls button,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .section-header .controls,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .attribute-manager,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-create,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .add-effect,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .advance-action,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-controls button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effect-controls button,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .section-header .controls,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .attribute-manager,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-create,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .add-effect,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .advance-action {
+  color: var(--st-control-ink);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-controls button:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .effect-controls button:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .section-header .controls:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .attribute-manager:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-create:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .add-effect:hover,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .advance-action:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-controls button:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .effect-controls button:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .section-header .controls:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .attribute-manager:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-create:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .add-effect:hover,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .advance-action:hover {
+  color: var(--st-control-hover-ink);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .item-unequipped,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .item-unequipped {
+  opacity: 0.62;
+  color: var(--st-ink-muted);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .about-body h2,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .about-body .section-header,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .about-body h2,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .about-body .section-header {
+  color: var(--st-crimson);
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .additional-stats input,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .additional-stats select,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .charges-summary input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .additional-stats input,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .additional-stats select,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .charges-summary input {
+  background: var(--st-input-bg);
+  color: var(--st-ink-emphatic);
+  border: 1px solid var(--st-input-border);
+  border-radius: 4px;
+}
+
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .about-body .editor,
+.swadetools-compact-compat .swade-official:not(.deadlands-sheet):not(.swpf-sheet) .about-body prose-mirror,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .about-body .editor,
+.swade-official.swadetools-compact-compat:not(.deadlands-sheet):not(.swpf-sheet) .about-body prose-mirror {
+  color: var(--st-ink-primary);
+  border-color: var(--st-input-border);
+}
+
+/* Native World Currency System (Sheet Panel, Inventory Badge & Converter Dialog) */
+.swadetools-app .st-badge.st-badge-warn {
+  background: rgba(196, 62, 43, 0.2);
+  border-color: rgba(235, 110, 90, 0.55);
+  color: #ffb8ac;
+}
+
+.swadetools-currency-panel {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--st-card-bg, rgba(0, 0, 0, 0.16));
+  border: 1px solid var(--st-card-border, rgba(212, 175, 55, 0.34));
+  color: var(--st-ink-primary, inherit);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swadetools-currency-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.swadetools-currency-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-currency-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--st-crimson, #d4af37);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swadetools-currency-total,
+.swadetools-currency-weight {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--st-badge-bg, rgba(0, 0, 0, 0.22));
+  border: 1px solid var(--st-badge-border, rgba(212, 175, 55, 0.32));
+  color: var(--st-ink-emphatic, inherit);
+}
+
+.swadetools-currency-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.swadetools-currency-actions .swadetools-bank-btn,
+.swadetools-currency-manage-btn {
+  margin-top: 0;
+  width: auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.swadetools-currency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 6px;
+}
+
+.swadetools-currency-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: var(--st-subtab-bg, rgba(0, 0, 0, 0.14));
+  border: 1px solid var(--st-card-border, rgba(212, 175, 55, 0.25));
+}
+
+.swadetools-currency-chip img {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.swadetools-currency-symbol {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--st-ink-secondary, inherit);
+  min-width: 24px;
+}
+
+.swadetools-currency-chip-input,
+.swadetools-currency-single-input {
+  flex: 1 1 auto;
+  min-width: 48px;
+  width: 60px;
+  height: 24px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-align: right;
+  font-weight: 600;
+  background: var(--st-input-bg, rgba(0, 0, 0, 0.24));
+  color: var(--st-ink-emphatic, inherit);
+  border: 1px solid var(--st-input-border, rgba(255, 255, 255, 0.22));
+}
+
+.swadetools-coin-item-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  font-size: 10px;
+  line-height: 1.45;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: var(--st-ink-emphatic, #f1da8c);
+}
+
+.swadetools-currency-dialog .st-currency-mgr-wrap {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swadetools-currency-dialog .st-currency-mgr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.swadetools-currency-dialog .st-currency-mgr-tabs,
+.swadetools-currency-dialog .st-currency-mode-bar,
+.swadetools-currency-dialog .st-currency-mgr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.swadetools-currency-dialog .st-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.swadetools-currency-dialog .st-pill.active {
+  border-color: rgba(212, 175, 55, 0.72);
+  background: rgba(212, 175, 55, 0.18);
+  font-weight: 600;
+}
+
+.swadetools-currency-dialog .st-bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swadetools-currency-dialog .st-bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.swadetools-currency-dialog .st-currency-mgr-curr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swadetools-currency-dialog .st-coin-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.swadetools-currency-dialog .st-bank-balances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
+.swadetools-currency-dialog .st-bank-amount {
+  width: 84px;
+}
+
+.swadetools-currency-dialog .st-currency-convert-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.swadetools-currency-dialog .st-currency-convert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.swadetools-currency-dialog .st-currency-convert-amount-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.swadetools-currency-dialog .st-currency-convert-field {
+  flex: 1 1 auto;
+}
+
+.swadetools-currency-dialog .st-input {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.swadetools-currency-dialog .st-currency-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.swadetools-currency-dialog .st-currency-preview-box.is-valid {
+  border-color: rgba(76, 175, 80, 0.55);
+  background: rgba(76, 175, 80, 0.12);
+}
+
+.swadetools-currency-dialog .st-currency-preview-box.is-invalid {
+  border-color: rgba(235, 110, 90, 0.45);
+  background: rgba(196, 62, 43, 0.12);
+}
+
+.swadetools-currency-dialog .st-muted {
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.swadetools-currency-dialog .st-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.swadetools-currency-dialog .st-btn.st-btn-primary {
+  border-color: rgba(212, 175, 55, 0.72);
+  background: rgba(212, 175, 55, 0.22);
+  font-weight: 600;
+}
+
+.swadetools-currency-dialog .st-btn.st-btn-xs {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+/* Inventory Drag & Drop visual highlights (containers & linked companions) */
+[data-item-id].swadetools-drop-hover-container {
+  outline: 2px dashed rgba(212, 175, 55, 0.85) !important;
+  outline-offset: -2px;
+  background: rgba(212, 175, 55, 0.14) !important;
+  border-radius: 5px;
+}
+
+.swadetools-mount-badge.swadetools-drop-hover-companion {
+  outline: 2px dashed #4caf50 !important;
+  background: rgba(76, 175, 80, 0.28) !important;
+  transform: scale(1.03);
+}
+
+.swadetools-extract-container-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-size: 10px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.16);
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  color: inherit;
+  cursor: pointer;
+}
+
+.swadetools-extract-container-btn:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  color: #d4af37;
+}
+
+.swadetools-ammo-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  border-radius: 4px;
+  background: rgba(80, 145, 220, 0.14);
+  border: 1px solid rgba(80, 145, 220, 0.35);
+  color: inherit;
+}
+
+.swadetools-chat-automation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.swadetools-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.14);
+  color: inherit;
+  cursor: pointer;
+}
+
+.swadetools-chat-btn:hover {
+  background: rgba(212, 175, 55, 0.28);
+}
+
+/* Sanity & Wealth Die Sheet Extensions */
+.swadetools-sanity-stat .swadetools-sanity-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.swadetools-sanity-btn,
+.swadetools-sanity-roll-btn,
+.swadetools-wealth-roll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.2;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  cursor: pointer;
+}
+
+.swadetools-sanity-btn:hover,
+.swadetools-sanity-roll-btn:hover,
+.swadetools-wealth-roll-btn:hover {
+  border-color: rgba(212, 175, 55, 0.75);
+  color: #d4af37;
+}
+
+.swadetools-sanity-value {
+  font-weight: 700;
+  font-size: 13px;
+  min-width: 34px;
+  text-align: center;
+}
+
+.swadetools-wealth-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  opacity: 0.85;
+  margin-left: 6px;
+}
+
+.swadetools-wealth-npc-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px 6px;
+  margin: 4px 0;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.swadetools-wealth-npc-box select,
+.swadetools-wealth-npc-box input {
+  max-width: 72px;
+}

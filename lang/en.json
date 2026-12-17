@@ -1,0 +1,143 @@
+{
+  "SWADETOOLS_API": {
+    "ModuleTitle": "RPGnautas - SWADETools",
+    "OpenImporter": "SwadeTools Importer",
+    "GMOnly": "Only a Gamemaster (GM) can use the SwadeTools importer.",
+    "Login": {
+      "Title": "Connect to SWADEtools",
+      "Subtitle": "Sign in with your SWADEtools account to access compendiums, characters, NPCs, campaigns, and homebrew.",
+      "Server": "API Server",
+      "ServerProd": "Production (apiswadetools.rpgnautas.com.br)",
+      "ServerLocal": "Local (localhost:3030)",
+      "ServerCustom": "Custom URL",
+      "CustomUrl": "Custom Base URL",
+      "Username": "Username or Email",
+      "Password": "Password",
+      "Submit": "Sign In",
+      "Logout": "Sign Out",
+      "ConnectedAs": "Connected as",
+      "SessionExpired": "Your SWADEtools session expired. Please sign in again.",
+      "LoginFailed": "Failed to sign in to SWADEtools."
+    },
+    "Tabs": {
+      "Compendiums": "Compendiums",
+      "Actors": "My Characters & NPCs",
+      "Campaigns": "Campaigns",
+      "Homebrew": "Homebrew",
+      "Settings": "Settings"
+    },
+    "Compendiums": {
+      "SelectSource": "1. Source / Setting",
+      "SelectType": "2. Content Type",
+      "SelectItems": "3. Items to Import",
+      "SelectAllType": "Select all in type",
+      "SelectFiltered": "Select filtered",
+      "ClearSelection": "Clear selection",
+      "SearchPlaceholder": "Search by name, description, or subcategory...",
+      "NoItems": "No items found for this Source and Type."
+    },
+    "Status": {
+      "New": "New",
+      "Exists": "In World"
+    },
+    "Import": {
+      "Destination": "Destination",
+      "DestWorld": "World Folders",
+      "DestCompendium": "World Compendium",
+      "CompendiumSelect": "Compendium",
+      "CompendiumAuto": "Auto-create/use SWADEtools compendium",
+      "ConflictPolicy": "On duplicate",
+      "PolicyUpdate": "Update existing",
+      "PolicySkip": "Skip existing",
+      "PolicyDuplicate": "Create duplicate",
+      "ImportSelected": "Import Selected",
+      "ImportSingle": "Import this item",
+      "PreviewTitle": "Preview",
+      "SelectItemHint": "Select an entry from the list to inspect properties, description, and artwork.",
+      "QueueSummary": "Queued items",
+      "Completed": "Import finished: {created} created, {updated} updated, {skipped} skipped, {failed} failed."
+    },
+    "Types": {
+      "equipment": "Equipment",
+      "powers": "Powers",
+      "edges": "Edges",
+      "hindrances": "Hindrances",
+      "skills": "Skills",
+      "races": "Ancestries",
+      "abilities": "Special Abilities",
+      "vehicles": "Vehicles",
+      "bestiary": "Bestiary / NPCs",
+      "tables": "Roll Tables",
+      "rules": "Rules / Journals",
+      "decks": "Decks"
+    },
+    "Sync": {
+      "EnableSetting": "Real-Time Sync (PCs / Player NPCs)",
+      "EnableHint": "Keeps linked PCs and campaign NPCs synchronized in real time between SWADEtools and Foundry VTT (Last-Write-Wins).",
+      "StatusConnected": "Live sync",
+      "StatusConnecting": "Connecting sync...",
+      "StatusDisconnected": "Sync offline",
+      "StatusDisabled": "Sync disabled",
+      "StatusError": "Sync error",
+      "Reconnect": "Reconnect Sync",
+      "ReconcileNow": "Sync Now",
+      "PanelTitle": "Real-Time Sync (Linked PCs & Player NPCs)",
+      "EnableCheckbox": "Enable automatic bi-directional sync (Last-Write-Wins)",
+      "LinkedSummary": "Linked actors in World",
+      "LastSync": "Last sync",
+      "PullFromSwadeTools": "Pull from SWADEtools",
+      "PushToSwadeTools": "Push to SWADEtools"
+    },
+    "Rules": {
+      "ComfortableContainerName": "Comfortable Container",
+      "ComfortableContainerHint": "Containers marked as Comfortable reduce stored item weight by 50%.",
+      "BankingSystemName": "Banking System",
+      "BankingSystemHint": "Characters can deposit currencies into a virtual bank with zero carried weight.",
+      "AmmoDieName": "Ammo Die",
+      "AmmoDieHint": "Reloading rolls the Ammo Die (d12>d10>d8>d6>d4>Empty) stepping down on 1-2 instead of consuming fixed inventory ammo.",
+      "BackgroundEdgesAdvanceName": "Background Edges on Advance",
+      "BackgroundEdgesAdvanceHint": "Allows acquiring Background Edges during advances after character creation (warns when disabled).",
+      "PtBrCoreSkillsName": "Portuguese Core Skills & Parry Base",
+      "PtBrCoreSkillsHint": "Sets swade.coreSkills to PT-BR core skills and parryBaseSwid = 'lutar' when applying campaign rules.",
+      "PhysicalCoinsName": "Physical Currency Items (Inventory Weight)",
+      "PhysicalCoinsHint": "When enabled and world currencies have weight (> 0), creates synced gear items in inventory (supports Encumbrance and Comfortable Container).",
+      "AutoConsumeAmmoName": "Linked Ammo & Auto Deduction",
+      "AutoConsumeAmmoHint": "Automatically links ranged weapons to compatible inventory ammunition and deducts shots per attack/RoF.",
+      "TargetEffectsChatName": "Target Effects Chat Buttons",
+      "TargetEffectsChatHint": "Adds 1-click chat card buttons to apply buffs, debuffs, SWADE statuses, and evocations to targeted tokens.",
+      "NativeAuraEngineName": "Hybrid Native Aura Runtime (v14)",
+      "NativeAuraEngineHint": "Evaluates radius auras for Edges and Powers natively on Foundry v14 when legacy aura modules are inactive.",
+      "AutoAnimationsFxName": "Automated Animations & Audio Presets",
+      "AutoAnimationsFxHint": "Automatically compiles AA v5 presets and local audio paths (JB2A/Eskie/PSFX) when converting weapons and powers.",
+      "SmartIconsName": "Smart Item Icons (Game-Icons)",
+      "SmartIconsHint": "Replaces generic placeholders with verified thematic icons for imported equipment, edges, and powers.",
+      "SanitySystemName": "Sanity System (Shadows of Cthulhu / Horror)",
+      "SanitySystemHint": "Computes max Sanity (2 + Spirit/2 − Corruption > d6 − Occult advances), adds a sheet tracker, and rolls checks with Spirit.",
+      "WealthSystemName": "Wealth System (Wealth Die)",
+      "WealthSystemHint": "Enables native SWADE v6+ Wealth Die (d6 default, d4 Poverty, d8 Rich, d10 Filthy Rich, +1/+2 Famous) with bi-directional sync."
+    },
+    "Currency": {
+      "ManageButton": "Exchange / Coins",
+      "OpenTitle": "Manage & Convert Coins",
+      "SfcConflictWarning": "Conflict: deactivate SWADE Fantasy Currencies (sfc) — multi-currency is now native in SWADEtools."
+    },
+    "Bank": {
+      "OpenButton": "Virtual Bank"
+    },
+    "World": {
+      "ImportAll": "Import Full Campaign",
+      "StoriesTab": "Story & Chapters",
+      "EncountersTab": "Encounters",
+      "WorldToolsTab": "Maps (Scenes), Audio & GM",
+      "LaunchEncounter": "Launch to Table / Combat",
+      "ImportEncounter": "Import Encounter"
+    },
+    "Builder": {
+      "OpenBuilder": "SWADEtools Builder",
+      "CreateActorBtn": "Create Character",
+      "EditInBuilder": "Edit in SWADEtools",
+      "AdvanceInBuilder": "Advances (SWADEtools)",
+      "OwnerOnly": "Only the GM or the character owner can edit this actor."
+    }
+  }
+}
